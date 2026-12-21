@@ -29,13 +29,14 @@
     toxic: '#4f8f2a', tech: '#6c7480', wasteland: '#9c6a42', dead: '#4b4f45', magic: '#6e2a33', island: '#5f9a4a', wall: '#8f8a80'
   };
 
-  function build(data, geo, style, W) {
-    W = W || 2048;
-    const S = W / geo.size;
-    const cv = document.createElement('canvas'); cv.width = cv.height = W;
+  // span = { x0, w }: rentang horizontal (unit peta) yang digambar — satu periode dunia, agar bisa diulang ke samping.
+  function build(data, geo, style, W, span) {
+    W = W || 2048; span = span || { x0: 0, w: geo.size };
+    const S = W / geo.size, WX = Math.round(span.w * S);
+    const cv = document.createElement('canvas'); cv.width = WX; cv.height = W;
     const ctx = cv.getContext('2d');
     const R = rng(data.generator.seed + (style === 'atlas' ? 7 : 3));
-    const toC = p => [p[0] * S, (geo.size - p[1]) * S];
+    const toC = p => [(p[0] - span.x0) * S, (geo.size - p[1]) * S];
 
     const paths = {};
     for (const d of data.domains) {
@@ -49,9 +50,9 @@
     if (style === 'political' || style === 'doom') return flat(ctx, cv, data, paths, land, style, S);
 
     // --- laut
-    if (atlas) { ctx.fillStyle = '#d9c79c'; ctx.fillRect(0, 0, W, W); }
+    if (atlas) { ctx.fillStyle = '#d9c79c'; ctx.fillRect(0, 0, WX, W); }
     else {
-      ctx.fillStyle = OCEAN.satellite; ctx.fillRect(0, 0, W, W);
+      ctx.fillStyle = OCEAN.satellite; ctx.fillRect(0, 0, WX, W);
     }
     // --- garis gelombang / landas kontinen
     ctx.save(); ctx.lineJoin = 'round';
@@ -60,7 +61,7 @@
       for (let k = 1; k <= 4; k++) { ctx.lineWidth = 1.2; ctx.setLineDash([2 + k * 2, 4 + k]); ctx.save(); ctx.lineWidth = k * 9 * S / 2; ctx.globalAlpha = 0.18; ctx.stroke(land); ctx.restore(); }
       ctx.setLineDash([]);
       ctx.strokeStyle = 'rgba(90,62,27,.25)'; ctx.lineWidth = 1;
-      for (let i = 0; i < 260; i++) { const x = R() * W, y = R() * W; ctx.beginPath(); ctx.arc(x, y, 6 + R() * 6, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
+      for (let i = 0; i < 260 * WX / W; i++) { const x = R() * WX, y = R() * W; ctx.beginPath(); ctx.arc(x, y, 6 + R() * 6, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); }
     } else {
       ctx.strokeStyle = 'rgba(60,170,190,.35)'; ctx.lineWidth = 26 * S; ctx.filter = 'blur(10px)'; ctx.stroke(land);
       ctx.strokeStyle = 'rgba(120,210,215,.45)'; ctx.lineWidth = 9 * S; ctx.filter = 'blur(4px)'; ctx.stroke(land);
@@ -95,8 +96,8 @@
       ctx.save(); ctx.clip(paths[sh.id]);
       ctx.fillStyle = atlas ? '#cdbb8f' : '#a39d92'; ctx.fill(paths[sh.id]);
       ctx.strokeStyle = atlas ? 'rgba(74,47,18,.6)' : 'rgba(40,36,30,.55)'; ctx.lineWidth = 1;
-      for (let y = 0; y < W; y += 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-        for (let x = (y / 6) % 2 ? 0 : 6; x < W; x += 12) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 6); ctx.stroke(); } }
+      for (let y = 0; y < W; y += 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(WX, y); ctx.stroke();
+        for (let x = (y / 6) % 2 ? 0 : 6; x < WX; x += 12) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 6); ctx.stroke(); } }
       ctx.restore();
     }
 
@@ -107,11 +108,14 @@
 
     // --- noise per piksel
     const noise = valueNoise(data.generator.seed);
-    const img = ctx.getImageData(0, 0, W, W), px = img.data;
-    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) {
-      const f = (noise(x / 90, y / 90) * 0.55 + noise(x / 22, y / 22) * 0.3 + noise(x / 5, y / 5) * 0.15);
+    // noise yang menyambung di tepi kiri-kanan (tileable) supaya sambungan antar-periode tidak terlihat
+    const F = (x, y) => noise(x / 90, y / 90) * 0.55 + noise(x / 22, y / 22) * 0.3 + noise(x / 5, y / 5) * 0.15;
+    const img = ctx.getImageData(0, 0, WX, W), px = img.data;
+    for (let y = 0; y < W; y++) for (let x = 0; x < WX; x++) {
+      const t = x / WX, s = t < 0.85 ? 0 : (t - 0.85) / 0.15, b = s * s * (3 - 2 * s);
+      const f = b ? F(x, y) * (1 - b) + F(x - WX, y) * b : F(x, y);
       const m = atlas ? 0.86 + f * 0.24 : 0.78 + f * 0.44;
-      const i = (y * W + x) * 4; px[i] *= m; px[i + 1] *= m; px[i + 2] *= m;
+      const i = (y * WX + x) * 4; px[i] *= m; px[i + 1] *= m; px[i + 2] *= m;
     }
     ctx.putImageData(img, 0, 0);
     return cv;
@@ -120,8 +124,8 @@
   const OCEAN = { satellite: '#0e3a56', atlas: '#d9c79c', political: '#a8d4ea', doom: '#06100c' };
 
   function flat(ctx, cv, data, paths, land, style, S) {
-    const W = cv.width, doom = style === 'doom';
-    ctx.fillStyle = OCEAN[style]; ctx.fillRect(0, 0, W, W);
+    const doom = style === 'doom';
+    ctx.fillStyle = OCEAN[style]; ctx.fillRect(0, 0, cv.width, cv.height);
     for (const d of data.domains) { const p = paths[d.id]; if (!p) continue;
       ctx.fillStyle = doom ? mix('#0b1712', d.color, d.zone === 'shield' ? 0.6 : 0.22) : d.zone === 'shield' ? '#8c8c8c' : d.color; ctx.fill(p);
       ctx.strokeStyle = doom ? d.color : '#ffffff'; ctx.lineWidth = 1.6 * S; ctx.stroke(p); }
@@ -129,27 +133,35 @@
     return cv;
   }
 
-  // Tekstur equirectangular 2:1 untuk globe: peta persegi di belahan tengah, sisanya laut.
-  function globe(src, oceanHex, size) {
+  // Tekstur equirectangular 2:1 untuk globe. Peta datar diperlakukan sebagai proyeksi Mercator
+  // satu periode dunia (world.P unit = 360°), jadi globe menyambung penuh tanpa sisi kosong.
+  //   src  : canvas/gambar peta datar, mencakup span {x0, w} (unit peta) × tinggi 0..1000
+  //   world: { P, cx } — keliling dunia & pusat bujur 0
+  function globe(src, span, oceanHex, size, world) {
     size = size || 1024;
-    const cv = document.createElement('canvas'); cv.width = size * 2; cv.height = size;
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = oceanHex; ctx.fillRect(0, 0, size * 2, size);
-    // tekstur laut halus agar sisi belakang planet tidak polos
-    const nz = valueNoise(77), img = ctx.getImageData(0, 0, size * 2, size), px = img.data;
-    for (let y = 0; y < size; y++) for (let x = 0; x < size * 2; x++) { const f = 0.88 + (nz(x / 70, y / 70) * 0.7 + nz(x / 9, y / 9) * 0.3) * 0.24, i = (y * size * 2 + x) * 4; px[i] *= f; px[i + 1] *= f; px[i + 2] *= f; }
+    const OW = size * 2, OH = size, R = world.P / (2 * Math.PI);
+    const sw = Math.min(src.width || src.naturalWidth, 3072), sh = Math.round(sw * ((src.height || src.naturalHeight) / (src.width || src.naturalWidth)));
+    const sc = document.createElement('canvas'); sc.width = sw; sc.height = sh; sc.getContext('2d').drawImage(src, 0, 0, sw, sh);
+    const sp = new Uint32Array(sc.getContext('2d').getImageData(0, 0, sw, sh).data.buffer);
+    const cv = document.createElement('canvas'); cv.width = OW; cv.height = OH;
+    const ctx = cv.getContext('2d'), img = ctx.createImageData(OW, OH), out = new Uint32Array(img.data.buffer);
+    const [or, og, ob] = hex(oceanHex), nz = valueNoise(77), wrapSpan = Math.abs(span.w - world.P) < 1;
+    const col = new Float32Array(OW);
+    for (let i = 0; i < OW; i++) { const lon = (i + 0.5) / OW * 360 - 180; let u = (world.cx + lon / 360 * world.P - span.x0) / span.w; if (wrapSpan) u -= Math.floor(u); col[i] = u; }
+    for (let j = 0; j < OH; j++) {
+      const lat = 90 - (j + 0.5) / OH * 180, la = Math.abs(lat);
+      const y = la > 89.5 ? 1e9 * Math.sign(lat) : 500 + R * Math.asinh(Math.tan(lat * Math.PI / 180)), v = 1 - y / 1000;
+      const sy = Math.floor(v * sh), rowOk = v >= 0 && v < 1, ice = la > 84 ? Math.min(1, (la - 84) / 3) : 0;
+      for (let i = 0; i < OW; i++) {
+        const u = col[i], k = j * OW + i;
+        if (rowOk && u >= 0 && u < 1) { out[k] = sp[sy * sw + Math.floor(u * sw)] | 0xff000000; continue; }
+        const f = 0.9 + (nz(i / 60, j / 60) * 0.7 + nz(i / 9, j / 9) * 0.3) * 0.2;
+        let r = or * f, g = og * f, b = ob * f;
+        if (ice) { r += (235 - r) * ice; g += (242 - g) * ice; b += (248 - b) * ice; }
+        out[k] = 0xff000000 | (Math.min(255, b) << 16) | (Math.min(255, g) << 8) | Math.min(255, r);
+      }
+    }
     ctx.putImageData(img, 0, 0);
-    // tempel peta dengan tepi memudar
-    const t = document.createElement('canvas'); t.width = t.height = size; const tc = t.getContext('2d');
-    tc.drawImage(src, 0, 0, size, size);
-    tc.globalCompositeOperation = 'destination-in';
-    const f = size * 0.06;
-    const m = document.createElement('canvas'); m.width = m.height = size; const mc = m.getContext('2d');
-    mc.fillStyle = '#000'; mc.fillRect(f, f, size - 2 * f, size - 2 * f);
-    const m2 = document.createElement('canvas'); m2.width = m2.height = size; const m2c = m2.getContext('2d');
-    m2c.filter = `blur(${f / 2}px)`; m2c.drawImage(m, 0, 0);
-    tc.drawImage(m2, 0, 0); tc.globalCompositeOperation = 'source-over';
-    ctx.drawImage(t, size / 2, 0);
     return cv;
   }
 

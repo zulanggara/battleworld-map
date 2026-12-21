@@ -3,8 +3,13 @@
 (function () {
   'use strict';
   const D = Math.PI / 180;
-  const toLL = (x, y) => [(x / 1000) * 180 - 90, (y / 1000) * 180 - 90];
-  const toXY = (lon, lat) => [((lon + 90) / 180) * 1000, ((lat + 90) / 180) * 1000];
+  // Dunia berbentuk silinder: peta datar = proyeksi Mercator, keliling P unit (= 360°), bujur 0 di x = cx.
+  const W = { P: 1250, cx: 500 };
+  const setWorld = (P, cx) => { W.P = P; W.cx = cx; };
+  const toLL = (x, y) => { const R = W.P / (2 * Math.PI); let lon = (x - W.cx) / W.P * 360; lon = ((lon + 540) % 360 + 360) % 360 - 180;
+    return [lon, Math.atan(Math.sinh((y - 500) / R)) / D]; };
+  const toXY = (lon, lat) => { const R = W.P / (2 * Math.PI); lon = ((lon + 540) % 360 + 360) % 360 - 180;
+    return [W.cx + lon / 360 * W.P, 500 + R * Math.asinh(Math.tan(Math.max(-89, Math.min(89, lat)) * D))]; };
 
   function create(host, cb) {
     const cv = document.createElement('canvas'); cv.className = 'globe-canvas'; host.appendChild(cv);
@@ -73,7 +78,6 @@
       const py = ny * cT + nz * sT, pz = -ny * sT + nz * cT;
       let lon = S.lon0 + Math.atan2(nx, pz) / D; lon = ((lon + 540) % 360) - 180;
       const lat = Math.asin(Math.max(-1, Math.min(1, py))) / D;
-      if (lon < -90 || lon > 90) return { ocean: true };
       const [x, y] = toXY(lon, lat); return { x, y };
     }
 
@@ -178,7 +182,7 @@
       S.tween = null; S.R = Math.max(S.Rbase * 0.55, S.R * f); S.cache = null; S.dirty = true;
       if (S.R > S.Rbase * 2.1) { const c = centerXY(); cb.onExit?.(c[0], c[1]); }
     }
-    function centerXY() { const lon = ((S.lon0 + 540) % 360) - 180; return toXY(Math.max(-88, Math.min(88, lon)), S.lat0).map(v => Math.max(40, Math.min(960, v))); }
+    function centerXY() { const [x, y] = toXY(S.lon0, S.lat0); return [x, Math.max(40, Math.min(960, y))]; }
 
     return {
       get active() { return S.active; },
@@ -197,5 +201,5 @@
       zoomBy, setDark(v) { S.dark = v; }
     };
   }
-  window.BWGlobe = { create, toLL, toXY };
+  window.BWGlobe = { create, toLL, toXY, setWorld, world: W };
 })();

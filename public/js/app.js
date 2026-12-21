@@ -50,6 +50,18 @@
   const safeUrl = u => /^https?:\/\//i.test(u) || /^data:image\//i.test(u) || /^blob:/i.test(u) || /^\/images\//.test(u) ? u : '';
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
+  // ---------- dunia melingkar: peta diulang ke samping (laut antar daratan 20%) ----------
+  const KS = [-2, -1, 0, 1, 2];
+  const offs = () => KS.map(k => k * (S.world ? S.world.P : 0));
+  const wrapX = x => S.world ? S.world.x0 + (((x - S.world.x0) % S.world.P) + S.world.P) % S.world.P : x;
+  const nearShift = x => S.world ? Math.round((map.getCenter().lng - x) / S.world.P) * S.world.P : 0;
+  function computeWorld() {
+    let mn = 1e9, mx = -1e9;
+    for (const g of Object.values(S.geo.domains)) for (const r of g.rings) for (const p of r) { if (p[0] < mn) mn = p[0]; if (p[0] > mx) mx = p[0]; }
+    const P = Math.round((mx - mn) / 0.8), cx = (mn + mx) / 2;
+    S.world = { P, cx, x0: cx - P / 2 }; BWGlobe.setWorld(P, cx);
+  }
+
   // ---------- gambar (manifest dari folder images/) ----------
   const gid = cid => S.shared?.glossary.aliases[cid] || cid;
   function images(kind, id) {
@@ -68,7 +80,7 @@
     crs: L.CRS.Simple, zoomControl: false, attributionControl: false, minZoom: -1.5, maxZoom: 3.5,
     zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, maxBoundsViscosity: 0.8
   });
-  map.setMaxBounds([[-450, -450], [1450, 1450]]);
+  map.setMaxBounds([[-450, -1e7], [1450, 1e7]]);
   ['texture', 'domains', 'grid', 'route', 'labels', 'markers'].forEach((p, i) => { map.createPane(p).style.zIndex = 350 + i * 10; });
   map.getPane('labels').style.pointerEvents = 'none';
   map.getPane('grid').style.pointerEvents = 'none';
@@ -91,7 +103,7 @@
     await refreshGlobeTexture();
     globe.setOverlay(globeOverlay());
     globe.setOffset(...panelOffset());
-    globe.show([Math.min(1000, Math.max(0, c.lng)), Math.min(1000, Math.max(0, c.lat))]);
+    globe.show([wrapX(c.lng), Math.min(1000, Math.max(0, c.lat))]);
     document.body.classList.add('globe-on'); $('#globeBtn').classList.add('on'); $('#globeBtn').title = t('flat');
     $('#globeHint').hidden = false; setTimeout(() => ($('#globeHint').hidden = true), 4000);
   }
@@ -117,10 +129,9 @@
   async function refreshGlobeTexture() {
     const st = currentStyle(), k = `${S.mapId}:${st.id}`;
     if (!S.globeTex[k]) {
-      let src;
-      if (st.custom) src = await loadImg(await customUrl(st));
-      else src = await buildTexture(st.id);
-      S.globeTex[k] = BWTexture.globe(src, st.ocean, innerWidth < 900 ? 768 : 1024);
+      const src = st.custom ? await loadImg(await customUrl(st)) : await buildTexture(st.id);
+      const span = st.custom ? { x0: 0, w: 1000 } : { x0: S.world.x0, w: S.world.P };
+      S.globeTex[k] = BWTexture.globe(src, span, st.ocean, innerWidth < 900 ? 768 : 1024, S.world);
     }
     globe.setTexture(S.globeTex[k], st.ocean); globe.setDark(!!st.dark);
   }
@@ -152,7 +163,7 @@
   async function loadMap(id, keepView) {
     S.mapId = id; localStorage.setItem('bw:map', id);
     const [data, geo] = await Promise.all([getJSON(`/data/${id}.json`), getJSON(`/data/${id}.geo.json`)]);
-    S.data = localize(data); S.geo = geo; S.selected = null; S.filter = null; S.issue = 0; stopPlay(); clearRoute();
+    S.data = localize(data); S.geo = geo; computeWorld(); S.selected = null; S.filter = null; S.issue = 0; stopPlay(); clearRoute();
     S.adj = {};
     for (const [a, b] of geo.adjacency) { (S.adj[a] ||= new Set()).add(b); (S.adj[b] ||= new Set()).add(a); }
     Object.values(groups).forEach(g => g.clearLayers());
@@ -195,12 +206,19 @@
     S.polys = {};
     for (const d of S.data.domains) {
       const g = S.geo.domains[d.id]; if (!g || !g.rings.length) continue;
-      const poly = L.polygon(g.rings.map(r => r.map(ll)), Object.assign({ pane: 'domains', smoothFactor: 0.6 }, domainStyle(d)));
-      poly.on('mouseover', () => { if (S.selected !== d.id) poly.setStyle(domainStyle(d, 'hov')); })
-        .on('mouseout', () => { poly.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); })
-        .on('click', e => { if (S.editMode) return addPinAt(e.latlng); L.DomEvent.stopPropagation(e); selectDomain(d.id); });
-      poly.bindTooltip(esc(d.name), { sticky: true, className: 'dom-tip', direction: 'top', offset: [0, -8] });
-      poly.addTo(groups.domains); S.polys[d.id] = poly;
+      let main;
+      const copies = offs().map(dx => {
+        const poly = L.polygon(g.rings.map(r => r.map(p => [p[1], p[0] + dx])), Object.assign({ pane: 'domains', smoothFactor: 0.6 }, domainStyle(d)));
+        poly.on('mouseover', () => { if (S.selected !== d.id) main.setStyle(domainStyle(d, 'hov')); })
+          .on('mouseout', () => { main.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); })
+          .on('click', e => { if (S.editMode) return addPinAt(e.latlng); L.DomEvent.stopPropagation(e); selectDomain(d.id); });
+        poly.bindTooltip(esc(d.name), { sticky: true, className: 'dom-tip', direction: 'top', offset: [0, -8] });
+        poly.addTo(groups.domains); return poly;
+      });
+      main = copies[KS.indexOf(0)];
+      main.setStyle = st => { copies.forEach(c => L.Polygon.prototype.setStyle.call(c, st)); return main; };
+      main.bringToFront = () => { copies.forEach(c => L.Polygon.prototype.bringToFront.call(c)); return main; };
+      S.polys[d.id] = main;
     }
   }
   function restyleDomains() { for (const d of S.data.domains) S.polys[d.id]?.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); }
@@ -216,8 +234,7 @@
       let nm = esc(d.name);
       if (d.name.length > 13 && words.length > 1) { let best = 1, bd = 1e9; for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' ').length, b = words.slice(i).join(' ').length; if (Math.abs(a - b) < bd) { bd = Math.abs(a - b); best = i; } } nm = esc(words.slice(0, best).join(' ')) + '<br>' + esc(words.slice(best).join(' ')); }
       const at = d.zone === 'shield' ? [880, 255] : (d.labelAt || g.label);
-      const m = L.marker(ll(at), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="dom-label ${minor ? 'minor' : ''}" style="--fs:${fs}px"><span>${nm}</span></div>`, iconSize: [0, 0] }) });
-      m.addTo(groups.labels); S.labels[d.id] = m;
+      S.labels[d.id] = offs().map(dx => L.marker(ll([at[0] + dx, at[1]]), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="dom-label ${minor ? 'minor' : ''}" style="--fs:${fs}px"><span>${nm}</span></div>`, iconSize: [0, 0] }) }).addTo(groups.labels));
     }
     updateLabelScale();
   }
@@ -227,7 +244,7 @@
     document.body.classList.toggle('lbl-small', z < -0.4);
   }
   function refreshLabelDim() {
-    for (const d of S.data.domains) { const el = S.labels[d.id]?.getElement()?.firstElementChild; if (el) el.classList.toggle('dim', !!S.filter && !d.category.includes(S.filter)); }
+    for (const d of S.data.domains) for (const m of S.labels[d.id] || []) { const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle('dim', !!S.filter && !d.category.includes(S.filter)); }
   }
 
   // ---------- landmarks / events / pins ----------
@@ -237,10 +254,10 @@
   function buildLandmarks() {
     S.landmarks = {};
     for (const lm of S.data.landmarks || []) {
-      const m = L.marker(ll(lm.at), { pane: 'markers', icon: pinIcon(LM_ICON[lm.icon] || '📍'), title: lm.name, riseOnHover: true });
-      m.on('click', e => { L.DomEvent.stopPropagation(e); selectLandmark(lm.id); });
-      m.bindTooltip(esc(lm.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
-      m.addTo(groups.landmarks); S.landmarks[lm.id] = m;
+      S.landmarks[lm.id] = offs().map(dx => { const m = L.marker(ll([lm.at[0] + dx, lm.at[1]]), { pane: 'markers', icon: pinIcon(LM_ICON[lm.icon] || '📍'), title: lm.name, riseOnHover: true });
+        m.on('click', e => { L.DomEvent.stopPropagation(e); selectLandmark(lm.id); });
+        m.bindTooltip(esc(lm.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
+        return m.addTo(groups.landmarks); });
     }
   }
   const lmById = id => (S.data.landmarks || []).find(l => l.id === id);
@@ -253,20 +270,19 @@
   function buildEvents() {
     S.events = []; const seen = {};
     for (const ev of S.data.events || []) {
-      let p = eventPos(ev); if (!p) { S.events.push({ ev, m: null }); continue; }
+      let p = eventPos(ev); if (!p) { S.events.push({ ev, ms: [] }); continue; }
       const k = p.join(','); const n = seen[k] = (seen[k] || 0) + 1;
       const onDomain = !lmById(ev.loc);
       const ang = onDomain ? -1.75 + (n - 1) * 0.6 : -0.6 + (n - 1) * 0.9, rad = onDomain ? 46 : 30;
       p = [p[0] + Math.cos(ang) * rad, p[1] + Math.sin(ang) * rad];
-      const m = L.marker(ll(p), { pane: 'markers', icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="ev-badge">${ev.issue}</div>` }), title: `#${ev.issue} ${ev.title}`, zIndexOffset: 500 });
-      m.on('click', e => { L.DomEvent.stopPropagation(e); showEvent(ev); });
-      m.addTo(groups.events); S.events.push({ ev, m });
+      const ms = offs().map(dx => { const m = L.marker(ll([p[0] + dx, p[1]]), { pane: 'markers', icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="ev-badge">${ev.issue}</div>` }), title: `#${ev.issue} ${ev.title}`, zIndexOffset: 500 });
+        m.on('click', e => { L.DomEvent.stopPropagation(e); showEvent(ev); }); return m.addTo(groups.events); });
+      S.events.push({ ev, ms });
     }
     filterEvents();
   }
   function filterEvents() {
-    for (const { ev, m } of S.events) {
-      if (!m) continue;
+    for (const { ev, ms } of S.events) for (const m of ms) {
       const vis = S.layers.events && (S.issue === 0 || ev.issue === S.issue);
       if (vis && !groups.events.hasLayer(m)) groups.events.addLayer(m);
       if (!vis && groups.events.hasLayer(m)) groups.events.removeLayer(m);
@@ -279,20 +295,20 @@
   function buildPins() {
     groups.pins.clearLayers(); S.pins = {};
     for (const p of getPins()) {
-      const m = L.marker(ll(p.at), { pane: 'markers', icon: pinIcon(p.emoji || '📌', true), title: p.name });
-      m.on('click', e => { L.DomEvent.stopPropagation(e); showPin(p.id); });
-      m.bindTooltip(esc(p.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
-      m.addTo(groups.pins); S.pins[p.id] = m;
+      S.pins[p.id] = offs().map(dx => { const m = L.marker(ll([p.at[0] + dx, p.at[1]]), { pane: 'markers', icon: pinIcon(p.emoji || '📌', true), title: p.name });
+        m.on('click', e => { L.DomEvent.stopPropagation(e); showPin(p.id); });
+        m.bindTooltip(esc(p.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
+        return m.addTo(groups.pins); });
     }
   }
   function buildGrid() {
     groups.grid.clearLayers();
-    for (let i = 0; i <= 1000; i += 100) {
-      L.polyline([[0, i], [1000, i]], { pane: 'grid', color: '#fff', weight: .6, opacity: .35, interactive: false }).addTo(groups.grid);
-      L.polyline([[i, 0], [i, 1000]], { pane: 'grid', color: '#fff', weight: .6, opacity: .35, interactive: false }).addTo(groups.grid);
+    for (const dx of offs()) for (let i = 0; i <= 1000; i += 100) {
+      L.polyline([[0, i + dx], [1000, i + dx]], { pane: 'grid', color: '#fff', weight: .6, opacity: .35, interactive: false }).addTo(groups.grid);
+      L.polyline([[i, dx], [i, 1000 + dx]], { pane: 'grid', color: '#fff', weight: .6, opacity: .35, interactive: false }).addTo(groups.grid);
       if (i < 1000) {
-        L.marker([1008, i + 50], { pane: 'grid', interactive: false, icon: L.divIcon({ className: 'grid-label', html: String.fromCharCode(65 + i / 100), iconSize: [10, 10] }) }).addTo(groups.grid);
-        L.marker([1000 - i - 50, -12], { pane: 'grid', interactive: false, icon: L.divIcon({ className: 'grid-label', html: String(i / 100 + 1), iconSize: [10, 10] }) }).addTo(groups.grid);
+        L.marker([1008, i + 50 + dx], { pane: 'grid', interactive: false, icon: L.divIcon({ className: 'grid-label', html: String.fromCharCode(65 + i / 100), iconSize: [10, 10] }) }).addTo(groups.grid);
+        L.marker([1000 - i - 50, -12 + dx], { pane: 'grid', interactive: false, icon: L.divIcon({ className: 'grid-label', html: String(i / 100 + 1), iconSize: [10, 10] }) }).addTo(groups.grid);
       }
     }
   }
@@ -301,7 +317,7 @@
   // ---------- styles ----------
   async function buildTexture(id) {
     const k = `${S.mapId}:${id}`;
-    if (!S.textures[k]) { await new Promise(r => setTimeout(r, 0)); S.textures[k] = BWTexture.build(S.data, S.geo, id, innerWidth < 900 ? 1536 : 2048); }
+    if (!S.textures[k]) { await new Promise(r => setTimeout(r, 0)); S.textures[k] = BWTexture.build(S.data, S.geo, id, innerWidth < 900 ? 1536 : 2048, { x0: S.world.x0, w: S.world.P }); }
     return S.textures[k];
   }
   async function customUrl(st) {
@@ -322,7 +338,7 @@
     if (st.custom) url = await customUrl(st);
     else if (id === 'satellite' || id === 'atlas') { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/jpeg', 0.86)); }
     else { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/png')); }
-    if (url) L.imageOverlay(url, [[0, 0], [1000, 1000]], { pane: 'texture', interactive: false }).addTo(groups.texture);
+    if (url) for (const dx of offs()) { const b = st.custom ? [[0, dx], [1000, 1000 + dx]] : [[0, S.world.x0 + dx], [1000, S.world.x0 + S.world.P + dx]]; L.imageOverlay(url, b, { pane: 'texture', interactive: false }).addTo(groups.texture); }
     const gridColor = id === 'political' ? '#335' : id === 'atlas' ? '#5a3e1b' : '#fff';
     groups.grid.eachLayer(l => l.setStyle && l.setStyle({ color: gridColor }));
     restyleDomains();
@@ -423,12 +439,14 @@
   }
   function flyToBounds(bounds, maxZoom = 1.5) {
     if (globe.active) { const c = bounds.getCenter(); return globe.focus(c.lng, c.lat, 1.3); }
+    const dx = nearShift(bounds.getCenter().lng); if (dx) bounds = L.latLngBounds([bounds.getSouth(), bounds.getWest() + dx], [bounds.getNorth(), bounds.getEast() + dx]);
     const mobile = innerWidth < 900, l = innerWidth >= 900 && !$('#panel').hidden ? 440 : 20;
     map.flyToBounds(bounds, { paddingTopLeft: mobile ? [20, 120] : [l, 90], paddingBottomRight: mobile ? [20, innerHeight * 0.62 + 10] : [40, 90], maxZoom, duration: 0.8 });
   }
   function flyToPoint(p, z) {
     if (globe.active) return globe.focus(p[0], p[1], 1.4);
     const zoom = z ?? Math.max(map.getZoom(), 1.25);
+    p = [p[0] + nearShift(p[0]), p[1]];
     const pt = map.project(ll(p), zoom);
     if (innerWidth >= 900 && !$('#panel').hidden) pt.x -= 210; else if (innerWidth < 900 && !$('#panel').hidden) pt.y += innerHeight * 0.28;
     map.flyTo(map.unproject(pt, zoom), zoom, { duration: 0.8 });
@@ -565,7 +583,7 @@
   // ---------- pins ----------
   function addPinAt(latlng) {
     setEdit(false);
-    const at = [Math.round(latlng.lng * 10) / 10, Math.round(latlng.lat * 10) / 10], inDom = domainAt(at);
+    const at = [Math.round(wrapX(latlng.lng) * 10) / 10, Math.round(latlng.lat * 10) / 10], inDom = domainAt(at);
     openPanel(`<div class="p-section pt"><h3>${t('newPin')}</h3><p class="muted" style="margin-bottom:10px">${t('coords')} ${coordText(at)}${inDom ? ` · ${esc(inDom.name)}` : ''}</p>
       <form class="form" id="pinForm"><input name="name" placeholder="${t('pinName')}" required maxlength="80">
         <select name="emoji">${['📌', '⭐', '⚔️', '💀', '🏰', '🔥', '💎', '🕷️', '🧪', '🗿'].map(e => `<option>${e}</option>`).join('')}</select>
@@ -797,8 +815,10 @@
   // ---------- wiring ----------
   map.on('zoomend', updateLabelScale);
   map.on('zoomend moveend', updateScaleBar);
-  map.on('mousemove', e => { const p = [e.latlng.lng, e.latlng.lat]; const d = p[0] >= 0 && p[0] <= 1000 && p[1] >= 0 && p[1] <= 1000 ? domainAt(p) : null; $('#coords').textContent = `${coordText(p)} · ${gridRef(...p)}${d ? ' · ' + d.name : ''}`; });
+  map.on('mousemove', e => { const p = [wrapX(e.latlng.lng), e.latlng.lat]; const d = p[0] >= 0 && p[0] <= 1000 && p[1] >= 0 && p[1] <= 1000 ? domainAt(p) : null; $('#coords').textContent = `${coordText(p)} · ${gridRef(...p)}${d ? ' · ' + d.name : ''}`; });
   map.on('click', e => { if (S.editMode) addPinAt(e.latlng); });
+  // pindah diam-diam ke salinan utama saat melewati batas satu putaran dunia (tampilan identik)
+  map.on('moveend', () => { if (!S.world) return; const c = map.getCenter(), w = wrapX(c.lng); if (Math.abs(w - c.lng) > 1) map.setView([c.lat, w], map.getZoom(), { animate: false }); });
   // zoom out melewati batas → globe
   let wheelAcc = 0, wheelT = 0;
   $('#map').addEventListener('wheel', e => {
