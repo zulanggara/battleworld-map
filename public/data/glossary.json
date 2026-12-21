@@ -1,0 +1,717 @@
+{
+ "note": {
+  "id": "Gambar diambil dari folder images/ (screenshot komik milikmu). Slot yang masih kosong menampilkan petunjuk gambar yang dibutuhkan — lihat Daftar Gambar.",
+  "en": "Images are loaded from the images/ folder (your own comic screenshots). Empty slots show what image is needed — see the Image List."
+ },
+ "aliases": {
+  "she-hulk-84": "she-hulk",
+  "colossus-84": "colossus",
+  "torch": "johnny"
+ },
+ "characters": {
+  "doom": {
+   "lore": {
+    "id": "Victor von Doom, penguasa Latveria — ilmuwan jenius sekaligus penyihir, dan musuh bebuyutan Fantastic Four. Di Secret Wars 2015 ia menjadi dewa; di 1984 ia sempat mencuri kekuatan Beyonder.",
+    "en": "Victor von Doom, ruler of Latveria — genius scientist, sorcerer, and archenemy of the Fantastic Four. In Secret Wars 2015 he becomes a god; in 1984 he briefly steals the Beyonder's power."
+   }
+  },
+  "sue": {
+   "lore": {
+    "id": "Susan Storm, Invisible Woman — anggota pendiri Fantastic Four yang bisa menjadi tak terlihat dan menciptakan medan gaya.",
+    "en": "Susan Storm, the Invisible Woman — founding Fantastic Four member who can turn invisible and project force fields."
+   }
+  },
+  "valeria": {
+   "lore": {
+    "id": "Putri Reed dan Sue, salah satu pikiran paling cerdas di semesta Marvel meski masih anak-anak.",
+    "en": "Daughter of Reed and Sue, one of the smartest minds in the Marvel Universe despite being a child."
+   }
+  },
+  "franklin": {
+   "lore": {
+    "id": "Putra Reed dan Sue, mutan tingkat Omega yang mampu menciptakan realitas.",
+    "en": "Son of Reed and Sue, an Omega-level mutant capable of creating realities."
+   }
+  },
+  "strange": {
+   "lore": {
+    "id": "Stephen Strange, Sorcerer Supreme — mantan ahli bedah yang menjadi pelindung Bumi dari ancaman mistis.",
+    "en": "Stephen Strange, the Sorcerer Supreme — a former surgeon turned protector of Earth against mystical threats."
+   }
+  },
+  "thor-corps": {
+   "lore": {
+    "id": "Korps polisi berisi berbagai versi Thor dari realitas yang berbeda, mengabdi pada Doom sebagai penegak hukum Battleworld.",
+    "en": "A police corps made of many Thors from different realities, serving Doom as Battleworld's law enforcers."
+   }
+  },
+  "ultimate-thor": {
+   "lore": {
+    "id": "Thor dari semesta Ultimate (Earth-1610), dewa petir yang menjadi detektif Thor Corps.",
+    "en": "Thor of the Ultimate universe (Earth-1610), the thunder god who serves as a Thor Corps detective."
+   }
+  },
+  "molecule-man": {
+   "lore": {
+    "id": "Owen Reece, pria yang mampu mengendalikan molekul apa pun. Ia adalah 'bom' para Beyonder dan kunci kekuatan Doom.",
+    "en": "Owen Reece, a man who can control any molecule. He is the Beyonders' 'bomb' and the key to Doom's power."
+   }
+  },
+  "reed": {
+   "lore": {
+    "id": "Reed Richards, Mister Fantastic — pemimpin Fantastic Four dengan tubuh elastis dan otak luar biasa.",
+    "en": "Reed Richards, Mister Fantastic — leader of the Fantastic Four, with an elastic body and a brilliant mind."
+   }
+  },
+  "black-panther": {
+   "lore": {
+    "id": "T'Challa, raja Wakanda dan pemegang gelar Black Panther; anggota Illuminati yang menghadapi Incursion.",
+    "en": "T'Challa, king of Wakanda and the Black Panther; an Illuminati member who confronted the Incursions."
+   }
+  },
+  "namor": {
+   "lore": {
+    "id": "Namor, Sub-Mariner — raja Atlantis yang angkuh, mutan pertama, dan rival T'Challa.",
+    "en": "Namor the Sub-Mariner — proud king of Atlantis, the first mutant, and T'Challa's rival."
+   }
+  },
+  "star-lord": {
+   "lore": {
+    "id": "Peter Quill, pemimpin Guardians of the Galaxy yang setengah manusia setengah Spartax.",
+    "en": "Peter Quill, half-human half-Spartax leader of the Guardians of the Galaxy."
+   }
+  },
+  "miles": {
+   "lore": {
+    "id": "Miles Morales, Spider-Man dari semesta Ultimate; setelah Secret Wars ia tinggal di Earth-616.",
+    "en": "Miles Morales, the Spider-Man of the Ultimate universe; after Secret Wars he lives on Earth-616."
+   }
+  },
+  "thanos": {
+   "lore": {
+    "id": "Titan Gila dari Titan, terobsesi pada Kematian dan kekuasaan kosmik.",
+    "en": "The Mad Titan, obsessed with Death and cosmic power."
+   }
+  },
+  "johnny": {
+   "lore": {
+    "id": "Johnny Storm, Human Torch — anggota Fantastic Four yang bisa terbakar dan terbang.",
+    "en": "Johnny Storm, the Human Torch — Fantastic Four member who can burst into flame and fly."
+   }
+  },
+  "thing": {
+   "lore": {
+    "id": "Ben Grimm, The Thing — berbadan batu jingga, berhati emas; sahabat Reed sejak muda.",
+    "en": "Ben Grimm, the Thing — orange rocky body, heart of gold; Reed's oldest friend."
+   }
+  },
+  "carol-corps": {
+   "lore": {
+    "id": "Carol Danvers alias Captain Marvel, pilot sekaligus pahlawan kosmik dengan kekuatan Kree.",
+    "en": "Carol Danvers, Captain Marvel — pilot and cosmic hero with Kree-derived powers."
+   }
+  },
+  "arkon": {
+   "lore": {
+    "id": "Arkon, raja-pejuang dari dunia Polemachus yang bersenjatakan petir.",
+    "en": "Arkon, warrior-king of Polemachus who wields lightning bolts."
+   }
+  },
+  "morgan": {
+   "lore": {
+    "id": "Morgan le Fay, penyihir legendaris dari kisah Arthur, musuh lama Avengers.",
+    "en": "Morgan le Fay, legendary sorceress of Arthurian myth and a longtime Avengers foe."
+   }
+  },
+  "kate-pryde": {
+   "lore": {
+    "id": "Kitty/Kate Pryde, mutan yang bisa menembus benda padat; dalam versi masa depan ia pemimpin perlawanan.",
+    "en": "Kitty/Kate Pryde, a mutant who can phase through matter; in the future timeline she leads the resistance."
+   }
+  },
+  "apocalypse": {
+   "lore": {
+    "id": "En Sabah Nur, mutan purba dari Mesir kuno yang percaya pada 'survival of the fittest'.",
+    "en": "En Sabah Nur, an ancient mutant from Egypt who believes in survival of the fittest."
+   }
+  },
+  "magneto": {
+   "lore": {
+    "id": "Max Eisenhardt, Master of Magnetism — penyintas Holocaust yang berjuang demi mutan dengan cara keras.",
+    "en": "Max Eisenhardt, Master of Magnetism — Holocaust survivor who fights for mutantkind by any means."
+   }
+  },
+  "sinister": {
+   "lore": {
+    "id": "Nathaniel Essex, ilmuwan era Victoria yang terobsesi pada genetika mutan.",
+    "en": "Nathaniel Essex, a Victorian-era scientist obsessed with mutant genetics."
+   }
+  },
+  "xmen-92": {
+   "lore": {
+    "id": "Tim X-Men klasik seperti di serial animasi 1992: Cyclops, Jean Grey, Wolverine, Storm, Gambit, Rogue, Jubilee, Beast.",
+    "en": "The classic X-Men of the 1992 animated series: Cyclops, Jean Grey, Wolverine, Storm, Gambit, Rogue, Jubilee, Beast."
+   }
+  },
+  "shang-chi": {
+   "lore": {
+    "id": "Shang-Chi, ahli kung fu terhebat di dunia, putra seorang penguasa kriminal.",
+    "en": "Shang-Chi, the world's greatest kung fu master, son of a criminal overlord."
+   }
+  },
+  "she-hulk": {
+   "lore": {
+    "id": "Jennifer Walters, pengacara sekaligus She-Hulk — sepupu Bruce Banner yang tetap cerdas dalam wujud raksasanya.",
+    "en": "Jennifer Walters, lawyer and She-Hulk — Bruce Banner's cousin who keeps her mind in her giant form."
+   }
+  },
+  "a-force": {
+   "lore": {
+    "id": "Tim Avengers yang seluruhnya perempuan, lahir di domain Arcadia.",
+    "en": "An all-female Avengers team born in the domain of Arcadia."
+   }
+  },
+  "singularity": {
+   "lore": {
+    "id": "Makhluk kosmik muda berwujud lubang ruang-waktu yang belajar tentang persahabatan.",
+    "en": "A young cosmic being shaped like a space-time hole who learns about friendship."
+   }
+  },
+  "america-chavez": {
+   "lore": {
+    "id": "America Chavez, Miss America — bisa terbang, sangat kuat, dan menendang lubang antar dimensi.",
+    "en": "America Chavez, Miss America — flies, super-strong, and kicks open holes between dimensions."
+   }
+  },
+  "angela": {
+   "lore": {
+    "id": "Aldrif Odinsdottir, putri Odin yang dibesarkan di Heven sebagai pemburu malaikat.",
+    "en": "Aldrif Odinsdottir, Odin's daughter raised in Heven as an angel hunter."
+   }
+  },
+  "sheriff-rogers": {
+   "lore": {
+    "id": "Versi Wild West dari Steve Rogers: sheriff jujur di kota yang korup.",
+    "en": "The Wild West version of Steve Rogers: an honest sheriff in a corrupt town."
+   }
+  },
+  "red-wolf": {
+   "lore": {
+    "id": "Pejuang Cheyenne dengan naluri dan kekuatan serigala.",
+    "en": "A Cheyenne warrior with wolf-like instincts and strength."
+   }
+  },
+  "gladiator-cap": {
+   "lore": {
+    "id": "Steve Rogers versi gladiator — tetap memegang teguh kehormatan di arena yang brutal.",
+    "en": "A gladiator Steve Rogers — still holding to honor in a brutal arena."
+   }
+  },
+  "devil-dinosaur": {
+   "lore": {
+    "id": "Tyrannosaurus merah cerdas ciptaan Jack Kirby, sahabat setia Moon-Boy dan kemudian Moon Girl.",
+    "en": "A smart red Tyrannosaurus created by Jack Kirby, loyal friend of Moon-Boy and later Moon Girl."
+   }
+  },
+  "howard-human": {
+   "lore": {
+    "id": "Kebalikan dari Howard the Duck: satu-satunya manusia di kota hewan.",
+    "en": "The inverse of Howard the Duck: the only human in a city of animals."
+   }
+  },
+  "hyperion": {
+   "lore": {
+    "id": "Pahlawan super kuat ala Superman; versi Squadron Sinister haus kekuasaan.",
+    "en": "A Superman-style powerhouse; the Squadron Sinister version is power-hungry."
+   }
+  },
+  "nighthawk": {
+   "lore": {
+    "id": "Kyle Richmond, vigilante bergaya Batman dari Squadron.",
+    "en": "Kyle Richmond, a Batman-style vigilante of the Squadron."
+   }
+  },
+  "tony-stark": {
+   "lore": {
+    "id": "Tony Stark, Iron Man — miliarder penemu yang bertarung dengan baju zirah berteknologi tinggi.",
+    "en": "Tony Stark, Iron Man — billionaire inventor who fights in high-tech armor."
+   }
+  },
+  "arno-stark": {
+   "lore": {
+    "id": "Saudara Tony Stark, sama jeniusnya, dengan agenda sendiri.",
+    "en": "Tony Stark's brother, equally brilliant, with his own agenda."
+   }
+  },
+  "faiza": {
+   "lore": {
+    "id": "Faiza Hussain, dokter Inggris yang mewarisi pedang Excalibur dan menjadi Captain Britain.",
+    "en": "Faiza Hussain, a British doctor who wields Excalibur and becomes Captain Britain."
+   }
+  },
+  "peter-mj": {
+   "lore": {
+    "id": "Peter Parker dan Mary Jane — pasangan ikonik Spider-Man, di sini bersama putri mereka, Annie.",
+    "en": "Peter Parker and Mary Jane — Spider-Man's iconic couple, here with their daughter Annie."
+   }
+  },
+  "regent": {
+   "lore": {
+    "id": "Augustus Roman, diktator yang menyerap kekuatan para superhero.",
+    "en": "Augustus Roman, a dictator who absorbs superheroes' powers."
+   }
+  },
+  "ultimates": {
+   "lore": {
+    "id": "Tim superhero semesta Ultimate (Earth-1610), versi modern dan militeristik dari Avengers.",
+    "en": "The superhero team of the Ultimate universe (Earth-1610), a modern, military take on the Avengers."
+   }
+  },
+  "colossus": {
+   "lore": {
+    "id": "Piotr Rasputin, mutan Rusia yang tubuhnya bisa berubah menjadi baja organik.",
+    "en": "Piotr Rasputin, a Russian mutant whose body turns into organic steel."
+   }
+  },
+  "goblin-queen": {
+   "lore": {
+    "id": "Madelyne Pryor, klon Jean Grey yang menjadi ratu iblis dalam peristiwa Inferno.",
+    "en": "Madelyne Pryor, Jean Grey's clone who became a demon queen during Inferno."
+   }
+  },
+  "deadpool": {
+   "lore": {
+    "id": "Wade Wilson, tentara bayaran dengan faktor penyembuhan dan mulut yang tak bisa berhenti bicara.",
+    "en": "Wade Wilson, a mercenary with a healing factor and a mouth that never stops."
+   }
+  },
+  "agent-venom": {
+   "lore": {
+    "id": "Flash Thompson, veteran perang yang bergabung dengan symbiote Venom sebagai agen rahasia.",
+    "en": "Flash Thompson, a war veteran bonded with the Venom symbiote as a covert agent."
+   }
+  },
+  "spider-gwen": {
+   "lore": {
+    "id": "Gwen Stacy dari Earth-65 yang digigit laba-laba radioaktif dan menjadi Spider-Woman.",
+    "en": "Gwen Stacy of Earth-65, bitten by the radioactive spider to become Spider-Woman."
+   }
+  },
+  "spider-ham": {
+   "lore": {
+    "id": "Peter Porker, laba-laba yang digigit babi radioaktif — parodi paling lucu dari Spider-Man.",
+    "en": "Peter Porker, a spider bitten by a radioactive pig — Spider-Man's funniest parody."
+   }
+  },
+  "brand": {
+   "lore": {
+    "id": "Abigail Brand, komandan S.W.O.R.D. yang keras kepala dan sangat cakap.",
+    "en": "Abigail Brand, the tough, highly capable commander of S.W.O.R.D."
+   }
+  },
+  "kate-bishop": {
+   "lore": {
+    "id": "Kate Bishop, Hawkeye muda — pemanah ulung tanpa kekuatan super.",
+    "en": "Kate Bishop, the young Hawkeye — an expert archer with no superpowers."
+   }
+  },
+  "elsa": {
+   "lore": {
+    "id": "Elsa Bloodstone, pemburu monster pewaris permata Bloodstone.",
+    "en": "Elsa Bloodstone, monster hunter and heir to the Bloodstone gem."
+   }
+  },
+  "zombies": {
+   "lore": {
+    "id": "Para superhero yang terinfeksi virus zombie dan kehilangan segalanya kecuali rasa lapar.",
+    "en": "Superheroes infected by a zombie virus, left with nothing but hunger."
+   }
+  },
+  "ultron": {
+   "lore": {
+    "id": "Kecerdasan buatan ciptaan Hank Pym yang ingin memusnahkan kehidupan organik.",
+    "en": "An artificial intelligence built by Hank Pym that seeks to wipe out organic life."
+   }
+  },
+  "hank-pym": {
+   "lore": {
+    "id": "Henry Pym, Ant-Man pertama dan pencipta Ultron.",
+    "en": "Henry Pym, the first Ant-Man and the creator of Ultron."
+   }
+  },
+  "cap": {
+   "lore": {
+    "id": "Steve Rogers, Captain America — prajurit super Perang Dunia II dan simbol keteguhan moral.",
+    "en": "Steve Rogers, Captain America — World War II super-soldier and a symbol of moral resolve."
+   }
+  },
+  "spider-man": {
+   "lore": {
+    "id": "Peter Parker, Spider-Man — di Battleworld 1984 ia mendapat kostum hitam yang ternyata symbiote.",
+    "en": "Peter Parker, Spider-Man — on the 1984 Battleworld he gains a black costume that turns out to be a symbiote."
+   }
+  },
+  "wolverine": {
+   "lore": {
+    "id": "Logan, mutan dengan faktor penyembuhan dan cakar adamantium.",
+    "en": "Logan, a mutant with a healing factor and adamantium claws."
+   }
+  },
+  "hulk": {
+   "lore": {
+    "id": "Bruce Banner, ilmuwan yang berubah menjadi raksasa hijau saat marah.",
+    "en": "Bruce Banner, a scientist who becomes a green giant when angry."
+   }
+  },
+  "captain-marvel-monica": {
+   "lore": {
+    "id": "Monica Rambeau, pemimpin Avengers yang bisa berubah menjadi energi apa pun.",
+    "en": "Monica Rambeau, Avengers leader who can transform into any form of energy."
+   }
+  },
+  "wasp": {
+   "lore": {
+    "id": "Janet van Dyne, anggota pendiri Avengers yang bisa mengecil dan menyengat.",
+    "en": "Janet van Dyne, founding Avenger who can shrink and sting."
+   }
+  },
+  "absorbing-man": {
+   "lore": {
+    "id": "Carl 'Crusher' Creel, penjahat yang menyerap sifat materi apa pun yang disentuhnya.",
+    "en": "Carl 'Crusher' Creel, a villain who absorbs the properties of anything he touches."
+   }
+  },
+  "enchantress": {
+   "lore": {
+    "id": "Amora, penyihir Asgard yang memikat dan berbahaya.",
+    "en": "Amora, an alluring and dangerous Asgardian sorceress."
+   }
+  },
+  "doc-ock": {
+   "lore": {
+    "id": "Otto Octavius, ilmuwan dengan empat lengan mekanis, musuh klasik Spider-Man.",
+    "en": "Otto Octavius, a scientist with four mechanical arms, a classic Spider-Man foe."
+   }
+  },
+  "wrecking-crew": {
+   "lore": {
+    "id": "Wrecker, Thunderball, Bulldozer, dan Piledriver — kawanan penjahat bersenjata linggis ajaib.",
+    "en": "Wrecker, Thunderball, Bulldozer, and Piledriver — a gang powered by an enchanted crowbar."
+   }
+  },
+  "titania": {
+   "lore": {
+    "id": "Mary MacPherran, warga Denver yang diberi kekuatan super oleh Doom dan kelak menjadi rival She-Hulk.",
+    "en": "Mary MacPherran, a Denver resident empowered by Doom who later becomes She-Hulk's rival."
+   }
+  },
+  "volcana": {
+   "lore": {
+    "id": "Marsha Rosenberg, warga Denver yang bisa berubah menjadi magma; kekasih Molecule Man.",
+    "en": "Marsha Rosenberg, a Denver resident who can turn into magma; Molecule Man's love."
+   }
+  },
+  "zsaji": {
+   "lore": {
+    "id": "Penyembuh dari desa alien di Battleworld 1984.",
+    "en": "A healer from an alien village on the 1984 Battleworld."
+   }
+  },
+  "lizard": {
+   "lore": {
+    "id": "Dr. Curt Connors, ilmuwan yang berubah menjadi kadal raksasa akibat serum regenerasi.",
+    "en": "Dr. Curt Connors, a scientist turned giant lizard by a regeneration serum."
+   }
+  },
+  "galactus": {
+   "lore": {
+    "id": "Galan, Pemakan Dunia — entitas kosmik yang harus melahap planet untuk bertahan hidup.",
+    "en": "Galan, the Devourer of Worlds — a cosmic entity who must consume planets to survive."
+   }
+  },
+  "kang": {
+   "lore": {
+    "id": "Kang sang Penakluk, tiran penjelajah waktu dari abad ke-31.",
+    "en": "Kang the Conqueror, a time-traveling tyrant from the 31st century."
+   }
+  },
+  "klaw": {
+   "lore": {
+    "id": "Ulysses Klaue, penjahat yang tubuhnya terbuat dari suara padat.",
+    "en": "Ulysses Klaue, a villain whose body is made of solid sound."
+   }
+  },
+  "beyonder": {
+   "lore": {
+    "id": "Entitas mahakuasa dari luar multiverse yang menciptakan Battleworld pertama karena penasaran pada manusia.",
+    "en": "An omnipotent entity from beyond the multiverse who made the first Battleworld out of curiosity about humanity."
+   }
+  }
+ },
+ "terms": [
+  {
+   "id": "battleworld",
+   "map": "both",
+   "term": {
+    "id": "Battleworld",
+    "en": "Battleworld"
+   },
+   "def": {
+    "id": "Nama planet tambal-sulam yang dirangkai dari potongan dunia lain. Versi pertama dibuat Beyonder (1984); versi kedua dibuat Doom dari sisa multiverse (2015).",
+    "en": "A patchwork planet stitched together from pieces of other worlds. The first was made by the Beyonder (1984); the second by Doom from the remains of the multiverse (2015)."
+   }
+  },
+  {
+   "id": "incursion",
+   "map": "bw2015",
+   "term": {
+    "id": "Incursion",
+    "en": "Incursion"
+   },
+   "def": {
+    "id": "Tabrakan dua Bumi dari semesta berbeda. Jika tidak dicegah, kedua semesta hancur. Rangkaian Incursion inilah yang mengakhiri multiverse sebelum Secret Wars 2015.",
+    "en": "A collision between two Earths from different universes. If not stopped, both universes are destroyed. These Incursions ended the multiverse before Secret Wars 2015."
+   }
+  },
+  {
+   "id": "multiverse",
+   "map": "both",
+   "term": {
+    "id": "Multiverse",
+    "en": "Multiverse"
+   },
+   "def": {
+    "id": "Kumpulan tak terhingga semesta paralel. Setelah Secret Wars 2015, Reed Richards dan keluarganya mulai membangunnya kembali.",
+    "en": "The infinite collection of parallel universes. After Secret Wars 2015, Reed Richards and his family begin rebuilding it."
+   }
+  },
+  {
+   "id": "earth-616",
+   "map": "bw2015",
+   "term": {
+    "id": "Earth-616",
+    "en": "Earth-616"
+   },
+   "def": {
+    "id": "Semesta utama Marvel, tempat sebagian besar komik berlangsung.",
+    "en": "The main Marvel universe, where most comics take place."
+   }
+  },
+  {
+   "id": "earth-1610",
+   "map": "bw2015",
+   "term": {
+    "id": "Earth-1610 (Ultimate)",
+    "en": "Earth-1610 (Ultimate)"
+   },
+   "def": {
+    "id": "Semesta Ultimate yang diluncurkan tahun 2000 — tabrakannya dengan 616 menjadi Incursion terakhir.",
+    "en": "The Ultimate universe launched in 2000 — its collision with 616 was the final Incursion."
+   }
+  },
+  {
+   "id": "beyonders",
+   "map": "bw2015",
+   "term": {
+    "id": "Para Beyonder",
+    "en": "The Beyonders"
+   },
+   "def": {
+    "id": "Ras entitas dari luar multiverse yang menghancurkan semesta-semesta sebagai eksperimen; kekuatan mereka dirampas Doom.",
+    "en": "A race of beings from beyond the multiverse who destroyed universes as an experiment; Doom stole their power."
+   }
+  },
+  {
+   "id": "beyonder-1984",
+   "map": "bw1984",
+   "term": {
+    "id": "Beyonder (1984)",
+    "en": "Beyonder (1984)"
+   },
+   "def": {
+    "id": "Entitas tunggal mahakuasa yang menculik pahlawan dan penjahat untuk bertarung di Battleworld pertama.",
+    "en": "A single omnipotent being who abducted heroes and villains to fight on the first Battleworld."
+   }
+  },
+  {
+   "id": "god-emperor",
+   "map": "bw2015",
+   "term": {
+    "id": "Dewa-Kaisar Doom",
+    "en": "God Emperor Doom"
+   },
+   "def": {
+    "id": "Gelar Doom di Battleworld 2015: pencipta, dewa, dan penguasa mutlak seluruh domain.",
+    "en": "Doom's title on the 2015 Battleworld: creator, god, and absolute ruler of every domain."
+   }
+  },
+  {
+   "id": "domain",
+   "map": "bw2015",
+   "term": {
+    "id": "Domain",
+    "en": "Domain"
+   },
+   "def": {
+    "id": "Wilayah di Battleworld 2015 yang berasal dari potongan realitas lama, masing-masing dipimpin seorang Baron.",
+    "en": "A region of the 2015 Battleworld made from a fragment of an old reality, each led by a Baron."
+   }
+  },
+  {
+   "id": "baron",
+   "map": "bw2015",
+   "term": {
+    "id": "Baron",
+    "en": "Baron"
+   },
+   "def": {
+    "id": "Penguasa sebuah domain. Baron bersumpah setia pada Doom dan sengketa mereka diadili di Doomstadt.",
+    "en": "The ruler of a domain. Barons swear loyalty to Doom and their disputes are judged in Doomstadt."
+   }
+  },
+  {
+   "id": "thor-corps-term",
+   "map": "bw2015",
+   "term": {
+    "id": "Thor Corps",
+    "en": "Thor Corps"
+   },
+   "def": {
+    "id": "Pasukan polisi Doom yang terdiri dari banyak Thor; mereka menegakkan hukum antar-domain.",
+    "en": "Doom's police force made of many Thors; they enforce the law between domains."
+   }
+  },
+  {
+   "id": "shield-term",
+   "map": "bw2015",
+   "term": {
+    "id": "The Shield",
+    "en": "The Shield"
+   },
+   "def": {
+    "id": "Tembok raksasa di selatan Battleworld yang menahan zombie, Ultron, dan gerombolan Annihilus. Tempat pembuangan para pelanggar hukum.",
+    "en": "The giant wall across southern Battleworld that holds back zombies, Ultrons, and Annihilus' horde. Lawbreakers are sent there."
+   }
+  },
+  {
+   "id": "life-raft",
+   "map": "bw2015",
+   "term": {
+    "id": "Rakit Penyelamat",
+    "en": "Life Raft"
+   },
+   "def": {
+    "id": "Kapal yang dibangun Reed Richards untuk menyelamatkan sebagian kecil pahlawan dari kehancuran multiverse.",
+    "en": "The vessel Reed Richards built to save a handful of heroes from the end of the multiverse."
+   }
+  },
+  {
+   "id": "cabal",
+   "map": "bw2015",
+   "term": {
+    "id": "Cabal",
+    "en": "The Cabal"
+   },
+   "def": {
+    "id": "Kelompok penjahat (termasuk Thanos dan Maximus) yang menghancurkan Bumi-Bumi lain demi menyelamatkan Bumi mereka; sebagian ikut selamat ke Battleworld.",
+    "en": "A group of villains (including Thanos and Maximus) who destroyed other Earths to save theirs; some survived into Battleworld."
+   }
+  },
+  {
+   "id": "illuminati",
+   "map": "bw2015",
+   "term": {
+    "id": "Illuminati",
+    "en": "Illuminati"
+   },
+   "def": {
+    "id": "Perkumpulan rahasia pemikir terhebat Bumi (Reed, T'Challa, Strange, Namor, dll.) yang berusaha menghentikan Incursion.",
+    "en": "A secret council of Earth's greatest minds (Reed, T'Challa, Strange, Namor, etc.) who tried to stop the Incursions."
+   }
+  },
+  {
+   "id": "warzones",
+   "map": "bw2015",
+   "term": {
+    "id": "Warzones!",
+    "en": "Warzones!"
+   },
+   "def": {
+    "id": "Nama lini tie-in Secret Wars 2015 — seri-seri yang masing-masing berlatar di satu domain.",
+    "en": "The name of the Secret Wars 2015 tie-in line — series each set in a single domain."
+   }
+  },
+  {
+   "id": "doomstadt-term",
+   "map": "bw2015",
+   "term": {
+    "id": "Doomstadt",
+    "en": "Doomstadt"
+   },
+   "def": {
+    "id": "Ibu kota Battleworld 2015, tempat Castle Doom, Killiseum, dan markas Thor Corps.",
+    "en": "Capital of the 2015 Battleworld, home of Castle Doom, the Killiseum, and the Thor Corps."
+   }
+  },
+  {
+   "id": "infinity",
+   "map": "bw2015",
+   "term": {
+    "id": "Batu Infinity",
+    "en": "Infinity Gems"
+   },
+   "def": {
+    "id": "Enam permata kosmik yang bila disatukan memberi kekuatan luar biasa; berperan di klimaks Secret Wars 2015.",
+    "en": "Six cosmic gems that grant immense power when united; they play a role in the Secret Wars 2015 climax."
+   }
+  },
+  {
+   "id": "symbiote",
+   "map": "bw1984",
+   "term": {
+    "id": "Kostum hitam (symbiote)",
+    "en": "Black costume (symbiote)"
+   },
+   "def": {
+    "id": "Makhluk alien yang menyamar sebagai kostum Spider-Man di Battleworld 1984 — cikal bakal Venom.",
+    "en": "An alien creature disguised as Spider-Man's costume on the 1984 Battleworld — the origin of Venom."
+   }
+  },
+  {
+   "id": "denver-term",
+   "map": "bw1984",
+   "term": {
+    "id": "Pinggiran Denver",
+    "en": "Denver suburb"
+   },
+   "def": {
+    "id": "Sepotong kota Denver yang ikut dipindahkan ke Battleworld 1984 beserta penduduknya.",
+    "en": "A piece of Denver, residents included, transported to the 1984 Battleworld."
+   }
+  },
+  {
+   "id": "secret-wars-1984",
+   "map": "bw1984",
+   "term": {
+    "id": "Secret Wars (1984)",
+    "en": "Secret Wars (1984)"
+   },
+   "def": {
+    "id": "Mini-seri 12 isu karya Jim Shooter, Mike Zeck & Bob Layton — crossover besar pertama Marvel.",
+    "en": "A 12-issue miniseries by Jim Shooter, Mike Zeck & Bob Layton — Marvel's first major crossover event."
+   }
+  },
+  {
+   "id": "secret-wars-2015",
+   "map": "bw2015",
+   "term": {
+    "id": "Secret Wars (2015)",
+    "en": "Secret Wars (2015)"
+   },
+   "def": {
+    "id": "Event 9 isu karya Jonathan Hickman & Esad Ribić yang mengakhiri dan memulai ulang multiverse Marvel.",
+    "en": "A 9-issue event by Jonathan Hickman & Esad Ribić that ended and restarted the Marvel multiverse."
+   }
+  }
+ ]
+}

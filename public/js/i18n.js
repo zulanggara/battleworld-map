@@ -1,0 +1,78 @@
+/* Kamus teks antarmuka. Bahasa ditentukan dari path: "/" = Indonesia, "/en/" = English. */
+(function () {
+  'use strict';
+  const LANGS = { id: { label: 'Bahasa Indonesia', short: 'ID', path: '/' }, en: { label: 'English', short: 'EN', path: '/en/' } };
+  const T = {
+    id: {
+      search: 'Cari domain, karakter, landmark…', menu: 'Menu', route: 'Rute antar domain', layers: 'Lapisan', mapStyle: 'Gaya peta', layerTitle: 'Lapisan',
+      lyLabels: 'Nama domain', lyLandmarks: 'Landmark', lyEvents: 'Event cerita', lyPins: 'Penanda saya', lyGrid: 'Grid koordinat', autoGlobe: 'Globe otomatis saat zoom out',
+      addStyle: '+ Gaya dari gambar…', addStyleShort: 'Gambar…', styleSatellite: 'Satelit', stylePolitical: 'Politik', styleAtlas: 'Atlas Kuno', styleDoom: 'Doom', removeStyle: 'Hapus gaya ini',
+      addPin: 'Tambah penanda', viewAll: 'Lihat seluruh Battleworld', zoomIn: 'Perbesar', zoomOut: 'Perkecil', globe: 'Mode globe', flat: 'Peta datar',
+      playStory: 'Putar alur cerita', all: 'SEMUA', issue: 'Isu', editHint: 'Klik di peta untuk menaruh penanda', cancel: 'Batal',
+      chooseMap: 'Pilih Peta', language: 'Bahasa', saved: '⭐ Tempat tersimpan', pins: '📍 Penanda saya', story: '📖 Alur cerita (per isu)', glossary: '📚 Glosarium: karakter, gambar & lore',
+      imageList: '🖼️ Daftar gambar', exportData: '⬇️ Ekspor data saya (JSON)', importData: '⬆️ Impor data saya (JSON)', sources: '🔗 Sumber & kredit', help: '❔ Cara pakai', layoutTpl: '🗺️ Unduh template layout peta (PNG)',
+      footer: 'Proyek penggemar non-komersial. Marvel, Secret Wars, Battleworld dan semua karakter adalah milik Marvel. Peta adalah interpretasi, bukan peta resmi.',
+      ruler: 'Penguasa / Baron', area: 'Luas (skala fiktif)', borders: 'Berbatasan dengan', island: 'Pulau', separatedBySea: 'Terpisah oleh laut',
+      about: 'Tentang', characters: 'Karakter', artDesc: 'Deskripsi art', landmarks: 'Landmark', happenedHere: 'Terjadi di sini', scenes: 'Adegan komik', refs: 'Referensi',
+      rRoute: 'Rute', rSave: 'Simpan', rSaved: 'Tersimpan', rZoom: 'Perbesar', rShare: 'Bagikan', rDomain: 'Domain', landmark: 'Landmark', landmarkIn: 'Landmark di {0}', landmarkBW: 'Landmark Battleworld',
+      relatedChars: 'Karakter terkait', location: 'Lokasi', outside: 'Di luar Battleworld (sebelum dunia ini ada)', allIssues: 'Semua isu', roleIn: 'Peran di {0}', appearsIn: 'Muncul di', lore: 'Lore',
+      myGallery: 'Galeri & catatan saya', galleryHint: 'Tambahkan link gambar tambahan. Tersimpan hanya di browser ini.', add: 'Tambah', myNotes: 'Catatan saya', notesPh: 'Tulis catatan, teori, atau nomor halaman komik…',
+      verify: '⚠ perlu verifikasi', verifyTip: 'Detail ini ditulis dari pengetahuan umum dan belum dicek silang ke sumber.',
+      searchFandom: 'Cari "{0}" di Marvel Fandom', noResult: 'Tidak ditemukan', domainKind: 'Domain', charKind: 'Karakter', eventKind: 'Event cerita', pinKind: 'Penanda saya', termKind: 'Istilah',
+      newPin: 'Penanda baru', pinName: 'Nama tempat / adegan', pinDesc: 'Deskripsi (mis. kejadian di Secret Wars #5)', pinImg: 'Link gambar (opsional)', savePin: 'Simpan penanda', pinSaved: 'Penanda disimpan',
+      editPin: 'Ubah penanda', edit: 'Ubah', del: 'Hapus', save: 'Simpan', noDesc: 'Tanpa deskripsi.', coords: 'Koordinat', myPin: 'Penanda saya', delPinQ: 'Hapus penanda ini?', pinDeleted: 'Penanda dihapus',
+      directions: 'Petunjuk arah Battleworld', from: 'Dari', to: 'Ke', findRoute: 'Cari rute', swap: '⇅ Tukar', youAreThere: 'Kamu sudah di sana. 🙂',
+      noLand: 'Tidak ada rute darat.', islandHint: '{0} adalah pulau — gunakan Quinjet atau petir Thor dari domain pesisir terdekat.', via: 'melewati {0} domain',
+      shieldWarn: '⚠ Rute menembus <b>The Shield</b>. Butuh izin Thor Corps — atau nyali besar.', danger: '☠ Zona berbahaya: {0}', depart: 'Berangkat', arrive: 'Tiba di tujuan', pass: 'Lewati wilayah',
+      mWalk: 'Jalan kaki', mDino: 'Devil Dinosaur', mJet: 'Quinjet', mThor: 'Petir Thor', instant: 'sekejap', minutes: '{0} menit', hours: '{0} jam', days: '{0} hari',
+      savedTitle: 'Tempat tersimpan', savedEmpty: 'Belum ada. Tekan ☆ Simpan di panel domain.', pinsTitle: 'Penanda saya', pinsHint: 'Tekan tombol 📍 lalu klik peta untuk menambah. Data tersimpan di browser ini; gunakan Ekspor untuk backup.',
+      exported: 'Data diekspor', imported: 'Data diimpor', badFile: 'File tidak valid', linkCopied: 'Link disalin ke clipboard', addedToSaved: 'Disimpan ⭐', removedFromSaved: 'Dihapus dari tersimpan',
+      imgAdded: 'Gambar ditambahkan', urlHttp: 'Link harus diawali http(s)://', aboutMap: 'Tentang peta ini', comicCredit: 'Kredit komik', refSources: 'Sumber referensi', notes: 'Catatan',
+      sourcesNote: 'Bentuk dan posisi wilayah adalah interpretasi penggemar, bukan peta resmi Marvel. Item bertanda ⚠ ditulis dari pengetahuan umum dan sebaiknya dicek ke sumber. Gambar diambil dari folder images/ milikmu — lihat Daftar gambar.',
+      howTo: 'Cara pakai', helpList: ['Klik wilayah untuk membuka detail: penguasa, karakter, adegan komik, deskripsi art, referensi.', 'Zoom out terus (atau tekan 🌐) untuk masuk mode globe; zoom in di globe untuk kembali ke peta datar.', 'Cari apa pun di kotak pencarian (tekan / untuk fokus).', 'Chip di atas memfilter domain per kategori.', 'Timeline bawah: pilih isu atau tekan ▶ untuk tur cerita otomatis.', 'Tombol ◆: petunjuk arah antar domain.', 'Kotak Lapisan: ganti gaya peta, termasuk gaya dari gambarmu sendiri.', 'Menu ☰: ganti peta 2015 ↔ 1984, bahasa, glosarium, daftar gambar.'],
+      imgMissing: 'Gambar belum ada', imgNeed: 'Butuh', imgFile: 'File',
+      gTitle: 'Glosarium', gChars: 'Karakter', gImages: 'Gambar', gLore: 'Lore & istilah', gSearch: 'Cari di glosarium…', gAllMaps: 'Semua peta', gFilled: '{0} dari {1} gambar terisi', gOpen: 'Buka di peta',
+      ilTitle: 'Daftar gambar', ilHint: 'Taruh screenshot komik di folder public/images/ dengan nama file berikut, lalu jalankan "npm run images" dan deploy ulang. Checklist lengkap ada di DAFTAR-GAMBAR.md.', ilCopy: 'Salin daftar',
+      sGroupChar: 'Karakter', sGroupDomain: 'Domain', sGroupLandmark: 'Landmark', sGroupScene: 'Adegan',
+      styleName: 'Nama gaya', styleUpload: 'Pilih gambar peta (persegi, 1:1)', styleOcean: 'Warna laut', styleDark: 'Label terang (untuk gambar gelap)', styleAdded: 'Gaya ditambahkan', styleHint: 'Gambar akan ditempel menutupi seluruh peta (persegi 1:1). Unduh template layout dari menu ☰ agar posisi wilayah cocok.',
+      globeHint: 'Seret untuk memutar · scroll untuk zoom · klik wilayah'
+    },
+    en: {
+      search: 'Search domains, characters, landmarks…', menu: 'Menu', route: 'Route between domains', layers: 'Layers', mapStyle: 'Map style', layerTitle: 'Layers',
+      lyLabels: 'Domain names', lyLandmarks: 'Landmarks', lyEvents: 'Story events', lyPins: 'My pins', lyGrid: 'Coordinate grid', autoGlobe: 'Auto globe when zooming out',
+      addStyle: '+ Style from image…', addStyleShort: 'Image…', styleSatellite: 'Satellite', stylePolitical: 'Political', styleAtlas: 'Old Atlas', styleDoom: 'Doom', removeStyle: 'Remove this style',
+      addPin: 'Add a pin', viewAll: 'View all of Battleworld', zoomIn: 'Zoom in', zoomOut: 'Zoom out', globe: 'Globe mode', flat: 'Flat map',
+      playStory: 'Play the story', all: 'ALL', issue: 'Issue', editHint: 'Click the map to drop a pin', cancel: 'Cancel',
+      chooseMap: 'Choose Map', language: 'Language', saved: '⭐ Saved places', pins: '📍 My pins', story: '📖 Storyline (by issue)', glossary: '📚 Glossary: characters, images & lore',
+      imageList: '🖼️ Image list', exportData: '⬇️ Export my data (JSON)', importData: '⬆️ Import my data (JSON)', sources: '🔗 Sources & credits', help: '❔ How to use', layoutTpl: '🗺️ Download map layout template (PNG)',
+      footer: 'Non-commercial fan project. Marvel, Secret Wars, Battleworld and all characters belong to Marvel. The map is an interpretation, not an official map.',
+      ruler: 'Ruler / Baron', area: 'Area (fictional scale)', borders: 'Borders', island: 'Island', separatedBySea: 'Separated by sea',
+      about: 'About', characters: 'Characters', artDesc: 'Art description', landmarks: 'Landmarks', happenedHere: 'Happened here', scenes: 'Comic scenes', refs: 'References',
+      rRoute: 'Route', rSave: 'Save', rSaved: 'Saved', rZoom: 'Zoom', rShare: 'Share', rDomain: 'Domain', landmark: 'Landmark', landmarkIn: 'Landmark in {0}', landmarkBW: 'Battleworld landmark',
+      relatedChars: 'Related characters', location: 'Location', outside: 'Outside Battleworld (before this world existed)', allIssues: 'All issues', roleIn: 'Role in {0}', appearsIn: 'Appears in', lore: 'Lore',
+      myGallery: 'My gallery & notes', galleryHint: 'Add extra image links. Stored only in this browser.', add: 'Add', myNotes: 'My notes', notesPh: 'Write notes, theories, or comic page numbers…',
+      verify: '⚠ needs verification', verifyTip: 'This detail was written from general knowledge and has not been cross-checked with sources.',
+      searchFandom: 'Search "{0}" on Marvel Fandom', noResult: 'No results', domainKind: 'Domain', charKind: 'Character', eventKind: 'Story event', pinKind: 'My pin', termKind: 'Term',
+      newPin: 'New pin', pinName: 'Place / scene name', pinDesc: 'Description (e.g. an event in Secret Wars #5)', pinImg: 'Image link (optional)', savePin: 'Save pin', pinSaved: 'Pin saved',
+      editPin: 'Edit pin', edit: 'Edit', del: 'Delete', save: 'Save', noDesc: 'No description.', coords: 'Coordinates', myPin: 'My pin', delPinQ: 'Delete this pin?', pinDeleted: 'Pin deleted',
+      directions: 'Battleworld directions', from: 'From', to: 'To', findRoute: 'Find route', swap: '⇅ Swap', youAreThere: "You're already there. 🙂",
+      noLand: 'No land route.', islandHint: '{0} is an island — take a Quinjet or Thor lightning from the nearest coastal domain.', via: 'through {0} domains',
+      shieldWarn: '⚠ This route crosses <b>the Shield</b>. You need Thor Corps clearance — or real nerve.', danger: '☠ Danger zones: {0}', depart: 'Depart', arrive: 'Arrive at destination', pass: 'Pass through',
+      mWalk: 'Walking', mDino: 'Devil Dinosaur', mJet: 'Quinjet', mThor: 'Thor lightning', instant: 'an instant', minutes: '{0} min', hours: '{0} hr', days: '{0} days',
+      savedTitle: 'Saved places', savedEmpty: 'Nothing yet. Press ☆ Save in a domain panel.', pinsTitle: 'My pins', pinsHint: 'Press 📍 then click the map to add one. Data is stored in this browser; use Export to back up.',
+      exported: 'Data exported', imported: 'Data imported', badFile: 'Invalid file', linkCopied: 'Link copied to clipboard', addedToSaved: 'Saved ⭐', removedFromSaved: 'Removed from saved',
+      imgAdded: 'Image added', urlHttp: 'Link must start with http(s)://', aboutMap: 'About this map', comicCredit: 'Comic credits', refSources: 'Reference sources', notes: 'Notes',
+      sourcesNote: 'Region shapes and positions are a fan interpretation, not an official Marvel map. Items marked ⚠ were written from general knowledge and should be checked against sources. Images come from your images/ folder — see the Image list.',
+      howTo: 'How to use', helpList: ['Click a region for details: ruler, characters, comic scenes, art description, references.', 'Keep zooming out (or press 🌐) to enter globe mode; zoom in on the globe to return to the flat map.', 'Search anything in the search box (press / to focus).', 'Chips at the top filter domains by category.', 'Bottom timeline: pick an issue or press ▶ for an automatic story tour.', 'The ◆ button: directions between domains.', 'Layers box: change map style, including styles from your own images.', 'Menu ☰: switch 2015 ↔ 1984 maps, language, glossary, image list.'],
+      imgMissing: 'Image not added yet', imgNeed: 'Needed', imgFile: 'File',
+      gTitle: 'Glossary', gChars: 'Characters', gImages: 'Images', gLore: 'Lore & terms', gSearch: 'Search the glossary…', gAllMaps: 'All maps', gFilled: '{0} of {1} images filled', gOpen: 'Open on map',
+      ilTitle: 'Image list', ilHint: 'Put comic screenshots in public/images/ with the file names below, then run "npm run images" and redeploy. The full checklist is in DAFTAR-GAMBAR.md.', ilCopy: 'Copy list',
+      sGroupChar: 'Characters', sGroupDomain: 'Domains', sGroupLandmark: 'Landmarks', sGroupScene: 'Scenes',
+      styleName: 'Style name', styleUpload: 'Choose a map image (square, 1:1)', styleOcean: 'Ocean color', styleDark: 'Light labels (for dark images)', styleAdded: 'Style added', styleHint: 'The image is stretched over the whole map (1:1 square). Download the layout template from the ☰ menu so regions line up.',
+      globeHint: 'Drag to rotate · scroll to zoom · click a region'
+    }
+  };
+  const lang = location.pathname.startsWith('/en') ? 'en' : 'id';
+  function t(key, ...args) { let s = (T[lang] && T[lang][key]) ?? T.id[key] ?? key; if (typeof s === 'string') args.forEach((a, i) => { s = s.replace(`{${i}}`, a); }); return s; }
+  window.BWi18n = { lang, LANGS, t };
+})();

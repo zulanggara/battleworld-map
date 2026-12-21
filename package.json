@@ -1,0 +1,20 @@
+{
+  "name": "battleworld-map",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Peta interaktif Battleworld (Secret Wars) ala Google Maps \u2014 statis, siap Cloudflare Pages",
+  "type": "module",
+  "scripts": {
+    "build:map": "node tools/generate-map.mjs",
+    "vendor": "node tools/copy-vendor.mjs",
+    "build": "node tools/copy-vendor.mjs && node tools/generate-map.mjs && node tools/build-images.mjs && node tools/build-pages.mjs",
+    "dev": "node tools/serve.mjs 8788",
+    "deploy": "npx wrangler pages deploy public --project-name battleworld-map",
+    "images": "node tools/build-images.mjs",
+    "pages": "node tools/build-pages.mjs"
+  },
+  "devDependencies": {
+    "d3-delaunay": "^6.0.4",
+    "leaflet": "^1.9.4"
+  }
+}

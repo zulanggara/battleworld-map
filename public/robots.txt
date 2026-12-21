@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://battleworld-map.pages.dev/sitemap.xml

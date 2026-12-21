@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Interactive Battleworld Map — Secret Wars 2015 &amp; 1984 | Battleworld Atlas</title>
+  <meta name="description" content="Explore an interactive, Google-Maps-style map of Marvel's Battleworld: all 26 Secret Wars (2015) domains, the Beyonder's 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.">
+  <meta name="keywords" content="Battleworld, Battleworld map, Secret Wars 2015, Secret Wars 1984, God Emperor Doom, Marvel, Battleworld domains, The Shield, Doomstadt, Marvel glossary">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#14532d">
+  <link rel="canonical" href="https://battleworld-map.pages.dev/en/">
+  <link rel="alternate" hreflang="id" href="https://battleworld-map.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://battleworld-map.pages.dev/en/">
+  <link rel="alternate" hreflang="x-default" href="https://battleworld-map.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Battleworld Atlas">
+  <meta property="og:title" content="Interactive Battleworld Map — Secret Wars 2015 &amp; 1984 | Battleworld Atlas">
+  <meta property="og:description" content="Explore an interactive, Google-Maps-style map of Marvel's Battleworld: all 26 Secret Wars (2015) domains, the Beyonder's 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.">
+  <meta property="og:url" content="https://battleworld-map.pages.dev/en/">
+  <meta property="og:image" content="https://battleworld-map.pages.dev/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Interactive Battleworld Map — Secret Wars 2015 &amp; 1984 | Battleworld Atlas">
+  <meta name="twitter:description" content="Explore an interactive, Google-Maps-style map of Marvel's Battleworld: all 26 Secret Wars (2015) domains, the Beyonder's 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.">
+  <meta name="twitter:image" content="https://battleworld-map.pages.dev/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://battleworld-map.pages.dev/#site","url":"https://battleworld-map.pages.dev/","name":"Battleworld Atlas","inLanguage":["id","en"]},{"@type":"WebApplication","name":"Battleworld Atlas","url":"https://battleworld-map.pages.dev/en/","inLanguage":"en","applicationCategory":"ReferenceApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","description":"Explore an interactive, Google-Maps-style map of Marvel's Battleworld: all 26 Secret Wars (2015) domains, the Beyonder's 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.","isPartOf":{"@id":"https://battleworld-map.pages.dev/#site"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"about":[{"@type":"CreativeWorkSeries","name":"Secret Wars (2015)"},{"@type":"CreativeWorkSeries","name":"Marvel Super Heroes Secret Wars (1984)"}]},{"@type":"DefinedTermSet","name":"Battleworld — Glossary","inLanguage":"en","hasDefinedTerm":[{"@type":"DefinedTerm","name":"Battleworld","description":"A patchwork planet stitched together from pieces of other worlds. The first was made by the Beyonder (1984); the second by Doom from the remains of the multiverse (2015)."},{"@type":"DefinedTerm","name":"Incursion","description":"A collision between two Earths from different universes. If not stopped, both universes are destroyed. These Incursions ended the multiverse before Secret Wars 2015."},{"@type":"DefinedTerm","name":"Multiverse","description":"The infinite collection of parallel universes. After Secret Wars 2015, Reed Richards and his family begin rebuilding it."},{"@type":"DefinedTerm","name":"Earth-616","description":"The main Marvel universe, where most comics take place."},{"@type":"DefinedTerm","name":"Earth-1610 (Ultimate)","description":"The Ultimate universe launched in 2000 — its collision with 616 was the final Incursion."},{"@type":"DefinedTerm","name":"The Beyonders","description":"A race of beings from beyond the multiverse who destroyed universes as an experiment; Doom stole their power."},{"@type":"DefinedTerm","name":"Beyonder (1984)","description":"A single omnipotent being who abducted heroes and villains to fight on the first Battleworld."},{"@type":"DefinedTerm","name":"God Emperor Doom","description":"Doom's title on the 2015 Battleworld: creator, god, and absolute ruler of every domain."},{"@type":"DefinedTerm","name":"Domain","description":"A region of the 2015 Battleworld made from a fragment of an old reality, each led by a Baron."},{"@type":"DefinedTerm","name":"Baron","description":"The ruler of a domain. Barons swear loyalty to Doom and their disputes are judged in Doomstadt."},{"@type":"DefinedTerm","name":"Thor Corps","description":"Doom's police force made of many Thors; they enforce the law between domains."},{"@type":"DefinedTerm","name":"The Shield","description":"The giant wall across southern Battleworld that holds back zombies, Ultrons, and Annihilus' horde. Lawbreakers are sent there."},{"@type":"DefinedTerm","name":"Life Raft","description":"The vessel Reed Richards built to save a handful of heroes from the end of the multiverse."},{"@type":"DefinedTerm","name":"The Cabal","description":"A group of villains (including Thanos and Maximus) who destroyed other Earths to save theirs; some survived into Battleworld."},{"@type":"DefinedTerm","name":"Illuminati","description":"A secret council of Earth's greatest minds (Reed, T'Challa, Strange, Namor, etc.) who tried to stop the Incursions."},{"@type":"DefinedTerm","name":"Warzones!","description":"The name of the Secret Wars 2015 tie-in line — series each set in a single domain."},{"@type":"DefinedTerm","name":"Doomstadt","description":"Capital of the 2015 Battleworld, home of Castle Doom, the Killiseum, and the Thor Corps."},{"@type":"DefinedTerm","name":"Infinity Gems","description":"Six cosmic gems that grant immense power when united; they play a role in the Secret Wars 2015 climax."},{"@type":"DefinedTerm","name":"Black costume (symbiote)","description":"An alien creature disguised as Spider-Man's costume on the 1984 Battleworld — the origin of Venom."},{"@type":"DefinedTerm","name":"Denver suburb","description":"A piece of Denver, residents included, transported to the 1984 Battleworld."},{"@type":"DefinedTerm","name":"Secret Wars (1984)","description":"A 12-issue miniseries by Jim Shooter, Mike Zeck & Bob Layton — Marvel's first major crossover event."},{"@type":"DefinedTerm","name":"Secret Wars (2015)","description":"A 9-issue event by Jonathan Hickman & Esad Ribić that ended and restarted the Marvel multiverse."}]}]}</script>
+</head>
+<body>
+  <h1 class="sr-only">Interactive Battleworld Map — Secret Wars</h1>
+  <div id="map" aria-label="Interactive Battleworld Map — Secret Wars"></div>
+  <div id="globe" class="globe" hidden></div>
+  <div id="globeHint" class="globe-hint" hidden>Drag to rotate · scroll to zoom · click a region</div>
+
+  <header class="searchbox" role="search">
+    <button class="icon-btn" id="menuBtn" data-i18n-title="menu" title="Menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <div class="search-field">
+      <input id="search" type="search" placeholder="Search domains, characters, landmarks…" autocomplete="off" aria-label="Search domains, characters, landmarks…">
+      <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+    </div>
+    <button class="icon-btn" id="searchBtn" title="Search domains, characters, landmarks…" aria-label="Search domains, characters, landmarks…">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    </button>
+    <span class="divider"></span>
+    <button class="icon-btn accent" id="routeBtn" title="Route between domains" aria-label="Route between domains">
+      <svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z"/><path d="M9 14v-3h5V8.5L17 12l-3 3.5V13h-3v1z" class="fill"/></svg>
+    </button>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="Layers"></nav>
+
+  <aside id="panel" class="panel" aria-live="polite" hidden>
+    <button class="panel-close" id="panelClose" aria-label="✕">✕</button>
+    <div id="panelBody" class="panel-body"></div>
+  </aside>
+
+  <div id="drawerScrim" class="scrim" hidden></div>
+  <aside id="drawer" class="drawer" hidden>
+    <div class="drawer-head">
+      <div class="brand"><span class="brand-mark">B</span><div><b>Battleworld Atlas</b><small>Interactive Secret Wars map</small></div></div>
+      <button class="icon-btn" id="drawerClose" aria-label="✕">✕</button>
+    </div>
+    <div class="drawer-section">
+      <h4>Choose Map</h4>
+      <div id="mapChoices" class="map-choices"></div>
+    </div>
+    <div class="drawer-section">
+      <h4>Language</h4>
+      <div id="langChoices" class="lang-choices"></div>
+    </div>
+    <div class="drawer-section">
+      <button class="drawer-item" data-action="glossary">📚 Glossary: characters, images &amp; lore</button>
+      <button class="drawer-item" data-action="images">🖼️ Image list</button>
+      <button class="drawer-item" data-action="story">📖 Storyline (by issue)</button>
+      <button class="drawer-item" data-action="saved">⭐ Saved places</button>
+      <button class="drawer-item" data-action="pins">📍 My pins</button>
+      <button class="drawer-item" data-action="template">🗺️ Download map layout template (PNG)</button>
+      <button class="drawer-item" data-action="export">⬇️ Export my data (JSON)</button>
+      <label class="drawer-item">⬆️ Import my data (JSON)<input type="file" id="importFile" accept="application/json" hidden></label>
+      <button class="drawer-item" data-action="sources">🔗 Sources &amp; credits</button>
+      <button class="drawer-item" data-action="help">❔ How to use</button>
+    </div>
+    <p class="drawer-foot">Non-commercial fan project. Marvel, Secret Wars, Battleworld and all characters belong to Marvel. The map is an interpretation, not an official map.</p>
+  </aside>
+
+  <div class="layers-ctl">
+    <button id="layersBtn" class="layers-thumb" title="Map style" aria-label="Map style">
+      <span class="thumb-img" id="layersThumb"></span><span>Layers</span>
+    </button>
+    <div id="layersPop" class="layers-pop" hidden>
+      <h4>Map style</h4>
+      <div class="style-grid" id="styleGrid"></div>
+      <h4>Layers</h4>
+      <label><input type="checkbox" data-layer="labels" checked> Domain names</label>
+      <label><input type="checkbox" data-layer="landmarks" checked> Landmarks</label>
+      <label><input type="checkbox" data-layer="events" checked> Story events</label>
+      <label><input type="checkbox" data-layer="pins" checked> My pins</label>
+      <label><input type="checkbox" data-layer="grid"> Coordinate grid</label>
+      <label class="sep"><input type="checkbox" id="autoGlobe" checked> 🌐 Auto globe when zooming out</label>
+    </div>
+  </div>
+
+  <div class="map-ctl">
+    <button id="globeBtn" class="fab" title="Globe mode" aria-label="Globe mode">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    </button>
+    <button id="editBtn" class="fab" title="Add a pin" aria-label="Add a pin">
+      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><path d="M12 6v6M9 9h6"/></svg>
+    </button>
+    <button id="homeBtn" class="fab" title="View all of Battleworld" aria-label="View all of Battleworld">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+    <div class="zoom-stack">
+      <button id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+      <button id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline">
+    <button id="playBtn" class="play" title="Play the story" aria-label="Play the story">▶</button>
+    <div class="issues" id="issues"></div>
+  </div>
+
+  <footer class="statusbar">
+    <span id="coords">—</span>
+    <span class="scale"><i id="scaleBar"></i><b id="scaleText"></b></span>
+    <span class="credit" id="credit"></span>
+  </footer>
+
+  <div id="glossary" class="modal" hidden><div class="modal-card" id="glossaryBody"></div></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="editHint" class="edit-hint" hidden>Click the map to drop a pin · <button id="editCancel">Cancel</button></div>
+
+  <noscript>
+    <section><h2>Battleworld 2015</h2><p>God Emperor Doom's realm — Secret Wars (2015) #1–9</p><h3>Domains of Battleworld</h3><ul><li><a href="/en/#bw2015/doomstadt"><b>Doomstadt</b></a> — Capital of Battleworld and center of Doom's religion. Castle Doom stands here, where Doom rules as both god and emperor. From Doomstadt, Sheriff Strange and the Thor Corps keep the law and judge disputes between Barons. The Killiseum arena entertains its people.</li><li><a href="/en/#bw2015/hala-field"><b>Hala Field</b></a> — The airfield where Carol Danvers and her pilots serve as guardians of the sky. The Carol Corps story centers on their growing suspicion of the 'official history' of Battleworld that Doom teaches.</li><li><a href="/en/#bw2015/weirdworld"><b>Weirdworld</b></a> — A wild land of monsters, magic, and strange ruins. Arkon of Polemachus is lost here, searching for a way home. Weirdworld is known as a place where directions and maps cannot be trusted.</li><li><a href="/en/#bw2015/sentinel"><b>Sentinel Territories</b></a> — A dystopian domain where mutants are hunted by Sentinel robots and held in camps. The last X-Men survive as guerrillas, including Kate Pryde and Colossus and their children.</li><li><a href="/en/#bw2015/apocalypse"><b>Domain of Apocalypse</b></a> — A territory ruled by En Sabah Nur, where 'only the strong survive' is absolute law. Ordinary humans live in fear while Apocalypse's mutant forces patrol.</li><li><a href="/en/#bw2015/monarchy-m"><b>Monarchy of M</b></a> — A kingdom where mutants are the nobility and ordinary humans are second-class citizens. Lehnsherr family intrigue and a struggle for the throne drive its story.</li><li><a href="/en/#bw2015/bar-sinister"><b>Bar Sinister</b></a> — A Victorian-style city populated by mutant clones engineered by Mister Sinister. Sinister is one of the most cunning Barons and often clashes with others before Doom.</li><li><a href="/en/#bw2015/westchester"><b>Westchester</b></a> — A domain that feels like the 90s X-Men cartoon: the classic team works as law enforcement, then uncovers a conspiracy behind a mutant 'rehabilitation' program.</li><li><a href="/en/#bw2015/kunlun"><b>K'un-Lun</b></a> — A mountain empire ruled through martial-arts tournaments. Shang-Chi, the emperor's son, lives as a commoner until he must challenge his own father.</li><li><a href="/en/#bw2015/arcadia"><b>Arcadia</b></a> — A peaceful island protected by A-Force, the women's team led by She-Hulk. Arcadia's peace is shaken when a broken law sends one member to the Shield, and a cosmic being called Singularity appears.</li><li><a href="/en/#bw2015/kingjames"><b>King James' England</b></a> — Elizabethan England in its Marvel 1602 version. Angela and Sera work as hunters of the 'Witchbreed' — beings from the future who are taken for witchcraft.</li><li><a href="/en/#bw2015/timely"><b>Timely</b></a> — A dusty cowboy town controlled by the corrupt Mayor Fisk. Sheriff Steve Rogers keeps the law with a pistol and principles, helped by Red Wolf.</li><li><a href="/en/#bw2015/greenland"><b>Greenland</b></a> — A cursed, gamma-polluted region whose inhabitants are almost all Hulks. Gladiator Steve Rogers and Devil Dinosaur are sent from the Killiseum arena to cross Greenland and rescue his friend.</li><li><a href="/en/#bw2015/newquack"><b>New Quack City</b></a> — A film-noir parody city full of talking animals — where the only 'human' is Howard. The most absurd and comedic domain on Battleworld.</li><li><a href="/en/#bw2015/utopolis"><b>Utopolis</b></a> — A domain ruled by the Squadron Sinister — an evil Justice League analog. Hyperion and Nighthawk's ambitions trigger war with neighboring domains.</li><li><a href="/en/#bw2015/technopolis"><b>Technopolis</b></a> — A mysterious plague forces every citizen to live inside armor. The rivalry between Tony and Arno Stark leads to a murder mystery and a power struggle.</li><li><a href="/en/#bw2015/yinsen"><b>Yinsen City</b></a> — The city where Faiza Hussain becomes Captain Britain and leads the Mighty Defenders against the tyranny oppressing its people.</li><li><a href="/en/#bw2015/regency"><b>The Regency</b></a> — A domain where Peter Parker is still married to Mary Jane and they have a daughter, Annie. The Regent hunts superheroes and absorbs their powers, forcing Peter to choose between family and responsibility.</li><li><a href="/en/#bw2015/manhattan"><b>Manhattan</b></a> — An island city where the main and Ultimate versions of heroes live side by side in mutual suspicion. A farewell to the Ultimate universe after 15 years.</li><li><a href="/en/#bw2015/limbo"><b>Limbo</b></a> — A region ruled by demons after the Inferno events. Colossus leads a years-long effort to rescue his sister, Illyana, from the demons' grip.</li><li><a href="/en/#bw2015/killville"><b>Killville</b></a> — A small domain whose name references the reality where Deadpool slaughtered the Marvel Universe. It appears more as a name on the map than as a full story.</li><li><a href="/en/#bw2015/spider-island"><b>Spider-Island</b></a> — An island where nearly every resident has turned into a spider monster under the Spider-Queen. Agent Venom and the survivors fight to reclaim their humanity.</li><li><a href="/en/#bw2015/arachnia"><b>Arachnia</b></a> — A domain home to many Spider versions: Spider-Gwen, Spider-Ham, Spider-Man India, Spider-Punk, and more, who realize something is wrong with their memories.</li><li><a href="/en/#bw2015/the-shield"><b>The Shield</b></a> — A colossal wall stretching across all of southern Battleworld, separating the civilized domains from the Deadlands and Perfection. Criminals and lawbreakers are sentenced here to guard it against waves of zombies, Ultrons, and Annihilus.</li><li><a href="/en/#bw2015/deadlands"><b>Deadlands</b></a> — Dead land beyond the Shield, overrun by hungry zombie superheroes. Elsa Bloodstone is stranded here and must survive. In the end, this zombie army plays a role in the great battle.</li><li><a href="/en/#bw2015/perfection"><b>Perfection</b></a> — A mechanical territory beyond the Shield ruled by Ultron and his robot army. Perfection wages an eternal war against the neighboring Deadlands.</li></ul></section>
+    <section><h2>Battleworld 1984</h2><p>The Beyonder's planet — Marvel Super Heroes Secret Wars (1984) &amp; the Battleworld series (2023–2024)</p><h3>Domains of Battleworld</h3><ul><li><a href="/en/#bw1984/heroes-base"><b>Heroes' Base</b></a> — The heroes' base, full of alien machines. Here Spider-Man finds the machine that gives him a black costume — later revealed to be a symbiote. Tension rises when Magneto joins the heroes' side.</li><li><a href="/en/#bw1984/doom-citadel"><b>Doom's Citadel</b></a> — The villains' headquarters, quickly taken over by Doctor Doom. From here Doom plots to steal Galactus' power, and ultimately the Beyonder's. Titania and Volcana are also created here from two Denver residents.</li><li><a href="/en/#bw1984/denver"><b>Denver Suburb</b></a> — A slice of suburban Denver, residents and all, scooped up to Battleworld. Molecule Man, in love with Volcana, eventually carries it back to Earth.</li><li><a href="/en/#bw1984/zsaji-village"><b>Zsaji's Village</b></a> — A village of friendly Battleworld natives. Zsaji, the healer, tends to wounded heroes and begins a romance with Colossus — one that ends tragically.</li><li><a href="/en/#bw1984/wilds"><b>Patchwork Wilds</b></a> — A wild forest made of ecosystems from different planets — flora and fauna that were never meant to coexist.</li><li><a href="/en/#bw1984/mountain"><b>The 150-Billion-Ton Mountains</b></a> — One of the most iconic moments: Molecule Man lifts a mountain range weighing roughly 150 billion tons and drops it on the heroes. The Hulk holds it up while the others find a way out.</li><li><a href="/en/#bw1984/galactus-site"><b>Taa II — Galactus' Ship</b></a> — Galactus decides to devour all of Battleworld to sate his hunger. His giant machine stands here — and becomes the target of Doom's ambition.</li><li><a href="/en/#bw1984/wasteland"><b>No Man's Land</b></a> — A vast desert where heroes and villains clash in the open. Map interpretation: this area represents the uninhabited land between the main bases.</li><li><a href="/en/#bw1984/crater"><b>Battle Crater</b></a> — Interpretation: a devastated zone where the cosmic confrontation at the end of the story takes place, when a god-level Doom fights the Beyonder.</li></ul></section>
+    <section><h2>Glossary</h2><dl><dt>Battleworld</dt><dd>A patchwork planet stitched together from pieces of other worlds. The first was made by the Beyonder (1984); the second by Doom from the remains of the multiverse (2015).</dd><dt>Incursion</dt><dd>A collision between two Earths from different universes. If not stopped, both universes are destroyed. These Incursions ended the multiverse before Secret Wars 2015.</dd><dt>Multiverse</dt><dd>The infinite collection of parallel universes. After Secret Wars 2015, Reed Richards and his family begin rebuilding it.</dd><dt>Earth-616</dt><dd>The main Marvel universe, where most comics take place.</dd><dt>Earth-1610 (Ultimate)</dt><dd>The Ultimate universe launched in 2000 — its collision with 616 was the final Incursion.</dd><dt>The Beyonders</dt><dd>A race of beings from beyond the multiverse who destroyed universes as an experiment; Doom stole their power.</dd><dt>Beyonder (1984)</dt><dd>A single omnipotent being who abducted heroes and villains to fight on the first Battleworld.</dd><dt>God Emperor Doom</dt><dd>Doom's title on the 2015 Battleworld: creator, god, and absolute ruler of every domain.</dd><dt>Domain</dt><dd>A region of the 2015 Battleworld made from a fragment of an old reality, each led by a Baron.</dd><dt>Baron</dt><dd>The ruler of a domain. Barons swear loyalty to Doom and their disputes are judged in Doomstadt.</dd><dt>Thor Corps</dt><dd>Doom's police force made of many Thors; they enforce the law between domains.</dd><dt>The Shield</dt><dd>The giant wall across southern Battleworld that holds back zombies, Ultrons, and Annihilus' horde. Lawbreakers are sent there.</dd><dt>Life Raft</dt><dd>The vessel Reed Richards built to save a handful of heroes from the end of the multiverse.</dd><dt>The Cabal</dt><dd>A group of villains (including Thanos and Maximus) who destroyed other Earths to save theirs; some survived into Battleworld.</dd><dt>Illuminati</dt><dd>A secret council of Earth's greatest minds (Reed, T'Challa, Strange, Namor, etc.) who tried to stop the Incursions.</dd><dt>Warzones!</dt><dd>The name of the Secret Wars 2015 tie-in line — series each set in a single domain.</dd><dt>Doomstadt</dt><dd>Capital of the 2015 Battleworld, home of Castle Doom, the Killiseum, and the Thor Corps.</dd><dt>Infinity Gems</dt><dd>Six cosmic gems that grant immense power when united; they play a role in the Secret Wars 2015 climax.</dd><dt>Black costume (symbiote)</dt><dd>An alien creature disguised as Spider-Man's costume on the 1984 Battleworld — the origin of Venom.</dd><dt>Denver suburb</dt><dd>A piece of Denver, residents included, transported to the 1984 Battleworld.</dd><dt>Secret Wars (1984)</dt><dd>A 12-issue miniseries by Jim Shooter, Mike Zeck &amp; Bob Layton — Marvel's first major crossover event.</dd><dt>Secret Wars (2015)</dt><dd>A 9-issue event by Jonathan Hickman &amp; Esad Ribić that ended and restarted the Marvel multiverse.</dd></dl></section>
+  </noscript>
+
+  <script src="/vendor/leaflet/leaflet.js"></script>
+  <script src="/js/i18n.js"></script>
+  <script src="/js/texture.js"></script>
+  <script src="/js/globe.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
