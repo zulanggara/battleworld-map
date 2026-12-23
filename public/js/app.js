@@ -7,21 +7,30 @@
   const MAPS = [
     { id: 'bw2015', title: 'Battleworld 2015', desc: { id: 'Secret Wars (2015) #1–9 — kerajaan Dewa-Kaisar Doom', en: 'Secret Wars (2015) #1–9 — God Emperor Doom\'s realm' } },
     { id: 'bw1984', title: 'Battleworld 1984', desc: { id: 'Planet Beyonder — Secret Wars (1984) & Battleworld (2023–24)', en: 'The Beyonder\'s planet — Secret Wars (1984) & Battleworld (2023–24)' } },
-    { id: 'bwmcu', title: 'Battleworld MCU', spoiler: true, desc: { id: '⚠ Spoiler Avengers: Doomsday (2026)', en: '⚠ Spoilers for Avengers: Doomsday (2026)' } }
+    { id: 'bwmcu', title: 'Battleworld MCU', spoiler: true, desc: { id: 'Spoiler Avengers: Doomsday (2026)', en: 'Spoilers for Avengers: Doomsday (2026)' } }
   ];
   const BUILTIN_STYLES = [
     { id: 'satellite', name: () => t('styleSatellite'), ocean: '#0e3a56', light: true, thumb: 'linear-gradient(135deg,#365a2a,#77736a 45%,#15567a 46%)' },
-    { id: 'political', name: () => t('stylePolitical'), ocean: '#6d8fc4', thumb: 'linear-gradient(135deg,#ecd3c3 0 33%,#cfe6c0 33% 66%,#6d8fc4 66%)' },
+    { id: 'political', name: () => t('stylePolitical'), ocean: '#22366B', thumb: 'linear-gradient(135deg,#F0C24B 0 33%,#E8765A 33% 66%,#22366B 66%)' },
     { id: 'atlas', name: () => t('styleAtlas'), ocean: '#d9c79c', thumb: 'linear-gradient(135deg,#efe2bf,#cdbb8f 60%,#a88a55)' },
     { id: 'doom', name: () => t('styleDoom'), ocean: '#06100c', light: true, dark: true, thumb: 'linear-gradient(135deg,#06100c 40%,#2bd67b 41% 44%,#0d1f17 45%)' }
   ];
   // id domain lama → domain resmi yang memuatnya (tautan lama tetap jalan)
   const LEGACY = { timely: 'valley-doom', yinsen: 'city' };
   const MODES = [
-    { id: 'walk', key: 'mWalk', icon: '🚶', kmh: 5 }, { id: 'dino', key: 'mDino', icon: '🦖', kmh: 45 },
-    { id: 'jet', key: 'mJet', icon: '✈️', kmh: 2200 }, { id: 'thor', key: 'mThor', icon: '⚡', kmh: 60000 }
+    { id: 'walk', key: 'mWalk', kmh: 5 }, { id: 'dino', key: 'mDino', kmh: 45 },
+    { id: 'jet', key: 'mJet', kmh: 2200 }, { id: 'thor', key: 'mThor', kmh: 60000 }
   ];
-  const LM_ICON = { castle: '🏰', arena: '🏟️', hammer: '🔨', sun: '☀️', core: '⚛️', gate: '🛡️', raft: '🛟', mountain: '⛰️', moon: '🌑' };
+  // tinta datar untuk wilayah; tetangga selalu beda warna (lihat assignInks)
+  const INK = ['#F0C24B', '#E8765A', '#6FB3A6', '#9DBFE6', '#D9A066', '#9CBF6B', '#EFB3BC', '#E9E4D4', '#B4B9C6'];
+  const FIXED_INK = { doomstadt: 5, 'mcu-doomstadt': 5, 'doom-citadel': 5, 'the-shield': 8 };
+  // ikon landmark: siluet satu warna, viewBox 24
+  const LM_PATH = {
+    castle: 'M4 21V7h3v3h3V7h4v3h3V7h3v14h-6v-5h-4v5z', arena: 'M3 9C3 3 21 3 21 9v7c0 6-18 6-18 0zM7 9.5c0 3 10 3 10 0s-10-3-10 0z', hammer: 'M4 4h16v7H4zM10.5 11h3v10h-3z',
+    sun: 'M12 7a5 5 0 1 0 .01 0zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4z', core: 'M12 2l9 10-9 10L3 12zM12 8l-3.5 4 3.5 4 3.5-4z', gate: 'M3 4h18v17h-6v-6a3 3 0 0 0-6 0v6H3z',
+    raft: 'M3 15h18l-3 6H6zM10.5 3h2v10h-2zM13.5 4l6 9h-6z', mountain: 'M1 20 9 5l4 7 2-3 8 11z', moon: 'M15 3a9 9 0 1 0 6 12A8 8 0 0 1 15 3z', _: 'M12 3l9 9-9 9-9-9z'
+  };
+  const lmSvg = icon => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${LM_PATH[icon] || LM_PATH._}"/></svg>`;
 
   // ---------- state ----------
   const S = {
@@ -32,7 +41,7 @@
     autoGlobe: localStorage.getItem('bw:autoGlobe') !== '0',
     selected: null, filter: null, issue: 0, playing: null, editMode: false,
     textures: {}, globeTex: {}, route: null, routeLayer: null, routeMode: 'jet', adj: {},
-    shared: null, styles: [...BUILTIN_STYLES], customUrls: {}, fitZoom: 0
+    hover: null, k: 0, panel: false, stay: false, shared: null, styles: [...BUILTIN_STYLES], customUrls: {}, fitZoom: 0
   };
 
   // ---------- helpers ----------
@@ -48,7 +57,7 @@
   const fandom = q => `https://${wikiHost()}.fandom.com/wiki/Special:Search?query=${encodeURIComponent(q)}`;
   const wikiPage = d => d.wiki ? `https://marvel.fandom.com/wiki/${encodeURI(d.wiki)}` : null;
   const initials = s => String(s).replace(/\(.*?\)/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
-  function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return `hsl(${Math.abs(h) % 360} 48% 38%)`; }
+  function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return INK[Math.abs(h) % INK.length]; }
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); }
   const fmt = n => n.toLocaleString(lang === 'en' ? 'en-US' : 'id-ID');
   const safeUrl = u => /^https?:\/\//i.test(u) || /^data:image\//i.test(u) || /^blob:/i.test(u) || /^\/images\//.test(u) ? u : '';
@@ -57,14 +66,15 @@
   // ---------- dunia melingkar: peta diulang ke samping (laut antar daratan 20%) ----------
   const KS = innerWidth < 900 ? [-1, 0, 1] : [-2, -1, 0, 1, 2]; // HP: lebih sedikit salinan = lebih ringan
   const offs = () => KS.map(k => k * (S.world ? S.world.P : 0));
-  const wrapX = x => S.world ? S.world.x0 + (((x - S.world.x0) % S.world.P) + S.world.P) % S.world.P : x;
-  const nearShift = x => S.world ? Math.round((map.getCenter().lng - x) / S.world.P) * S.world.P : 0;
+  const wp = () => S.world.P * (1 + S.k); // keliling dunia saat wilayah sedang diurai
+  const wrapX = x => { if (!S.world) return x; const P = wp(), x0 = S.world.cx - P / 2; return x0 + (((x - x0) % P) + P) % P; };
+  const nearShift = x => S.world ? Math.round((map.getCenter().lng - x) / wp()) * wp() : 0;
   function computeWorld() {
-    let mn = 1e9, mx = -1e9;
-    for (const g of Object.values(S.geo.domains)) for (const r of g.rings) for (const p of r) { if (p[0] < mn) mn = p[0]; if (p[0] > mx) mx = p[0]; }
+    let mn = 1e9, mx = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const g of Object.values(S.geo.domains)) for (const r of g.rings) for (const p of r) { if (p[0] < mn) mn = p[0]; if (p[0] > mx) mx = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
     // peta 2015 sudah melingkar (geo.period); peta lain diberi jeda laut 20%
     const P = S.geo.period || Math.round((mx - mn) / 0.8), cx = S.geo.period ? P / 2 : (mn + mx) / 2;
-    S.world = { P, cx, x0: cx - P / 2 }; BWGlobe.setWorld(P, cx);
+    S.world = { P, cx, x0: cx - P / 2, y0, y1, my: (y0 + y1) / 2, w: mx - mn }; BWGlobe.setWorld(P, cx);
   }
 
   // jarak nyata di permukaan bola (peta datar = Mercator, jadi skala mengecil ke arah kutub)
@@ -86,7 +96,7 @@
   function slot(kind, id, need, opts = {}) {
     const list = images(kind, id);
     if (list.length) return list.slice(0, opts.max || 1).map(src => `<figure class="slot filled ${opts.cls || ''}"><img src="${esc(src)}" alt="${esc(opts.alt || need)}" loading="lazy" data-full="${esc(src)}"></figure>`).join('');
-    return `<figure class="slot empty ${opts.cls || ''}"><div><b>🖼️ ${t('imgMissing')}</b><span>${t('imgNeed')}: ${esc(need)}</span><code>images/${kind}/${esc(id)}.jpg</code><a href="${esc(opts.wiki || fandom((opts.alt || need).split(' — ')[0].replace(/\(.*?\)/g, '').trim()))}" target="_blank" rel="noopener">${t('findWiki')} ↗</a></div></figure>`;
+    return `<figure class="slot empty ${opts.cls || ''}"><div><b>${t('imgMissing')}</b><span>${t('imgNeed')}: ${esc(need)}</span><code>images/${kind}/${esc(id)}.jpg</code><a href="${esc(opts.wiki || fandom((opts.alt || need).split(' — ')[0].replace(/\(.*?\)/g, '').trim()))}" target="_blank" rel="noopener">${t('findWiki')}</a></div></figure>`;
   }
 
   // ---------- map ----------
@@ -95,12 +105,12 @@
     zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, maxBoundsViscosity: 0.8
   });
   map.setMaxBounds([[-450, -1e7], [1450, 1e7]]);
-  ['texture', 'domains', 'grid', 'route', 'places', 'labels', 'markers'].forEach((p, i) => { map.createPane(p).style.zIndex = 350 + i * 10; });
+  ['texture', 'halo', 'domains', 'lift', 'grid', 'route', 'places', 'labels', 'markers'].forEach((p, i) => { map.createPane(p).style.zIndex = 350 + i * 10; });
   map.getPane('labels').style.pointerEvents = 'none';
   map.getPane('places').style.pointerEvents = 'none';
   map.getPane('grid').style.pointerEvents = 'none';
   const groups = {
-    texture: L.layerGroup().addTo(map), domains: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), places: L.layerGroup().addTo(map),
+    texture: L.layerGroup().addTo(map), halo: L.layerGroup().addTo(map), domains: L.layerGroup().addTo(map), lift: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), places: L.layerGroup().addTo(map),
     landmarks: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), pins: L.layerGroup().addTo(map),
     grid: L.layerGroup(), route: L.layerGroup().addTo(map)
   };
@@ -114,10 +124,9 @@
   });
   async function enterGlobe() {
     if (globe.active) return;
-    const c = map.getCenter();
+    setSpread(0); const c = map.getCenter();
     await refreshGlobeTexture();
     globe.setOverlay(globeOverlay());
-    globe.setOffset(...panelOffset());
     globe.show([wrapX(c.lng), Math.min(1000, Math.max(0, c.lat))]);
     document.body.classList.add('globe-on'); $('#globeBtn').classList.add('on'); $('#globeBtn').title = t('flat');
     $('#globeHint').hidden = false; setTimeout(() => ($('#globeHint').hidden = true), 4000);
@@ -128,14 +137,15 @@
     globe.hide(); document.body.classList.remove('globe-on'); $('#globeBtn').classList.remove('on'); $('#globeBtn').title = t('globe');
     map.setView(ll(xy), S.fitZoom + 0.75, { animate: false });
   }
+  const GP = {};
   function globeOverlay() {
     const st = currentStyle(), maxA = Math.max(...Object.values(S.geo.domains).map(g => g.area));
     return {
       domains: S.data.domains.filter(d => S.geo.domains[d.id]).map(d => ({ id: d.id, rings: S.geo.domains[d.id].rings })),
-      borders: true, borderColor: st.id === 'political' ? '#3c4260' : st.id === 'atlas' ? '#5a3e1b' : 'rgba(255,255,255,.8)',
+      ink: st.id === 'political', borders: st.id !== 'political', borderColor: st.id === 'political' ? '#12172A' : st.id === 'atlas' ? '#5a3e1b' : 'rgba(255,255,255,.8)',
       labels: S.layers.labels ? S.data.domains.filter(d => S.geo.domains[d.id]).map(d => { const g = S.geo.domains[d.id]; return { x: (d.labelAt || g.label)[0], y: (d.labelAt || g.label)[1], text: d.name, minor: g.area < maxA * 0.05, scale: Math.max(.8, Math.min(1.25, .7 + Math.sqrt(g.area / maxA))) }; }) : [],
       markers: [
-        ...(S.layers.landmarks ? (S.data.landmarks || []).map(l => ({ x: l.at[0], y: l.at[1], emoji: LM_ICON[l.icon] || '📍' })) : []),
+        ...(S.layers.landmarks ? (S.data.landmarks || []).map(l => ({ x: l.at[0], y: l.at[1], path: (GP[l.icon] ||= new Path2D(LM_PATH[l.icon] || LM_PATH._)) })) : []),
         ...(S.layers.events ? (S.data.events || []).filter(e => eventPos(e) && (!S.issue || e.issue === S.issue)).map(e => { const p = eventPos(e); return { x: p[0] + 18, y: p[1] - 18, issue: e.issue, on: e.issue === S.issue }; }) : [])
       ],
       selected: S.selected
@@ -148,10 +158,10 @@
       const span = { x0: S.world.x0, w: S.world.P };
       S.globeTex[k] = BWTexture.globe(src, span, st.ocean, innerWidth < 900 ? 768 : 1024, S.world);
     }
-    globe.setTexture(S.globeTex[k], st.ocean); globe.setDark(!!st.dark);
+    globe.setTexture(S.globeTex[k], st.ocean); globe.setFlat(st.id === 'political');
   }
   const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  const panelOffset = () => $('#panel').hidden ? [0, 0] : innerWidth >= 900 ? [210, 0] : [0, -innerHeight * 0.3];
+
 
   // ---------- loading ----------
   async function loadShared() {
@@ -184,24 +194,25 @@
     S.selected = null; S.filter = null; S.issue = 0; stopPlay(); clearRoute();
     S.adj = {};
     for (const [a, b] of geo.adjacency) { (S.adj[a] ||= new Set()).add(b); (S.adj[b] ||= new Set()).add(a); }
+    assignInks(); S.hover = null; setSpread(0);
     Object.values(groups).forEach(g => g.clearLayers());
     buildDomains(); buildLabels(); buildLandmarks(); buildEvents(); buildPins(); buildGrid();
     await applyStyle(S.style);
-    renderChips(); renderIssues(); renderDrawer();
-    $('#timeline').hidden = !(S.data.events || []).length;
+    renderChips(); renderIndex(); renderStory(); renderDrawer();
     $('#credit').textContent = S.data.credit;
-    if (!$('#panel').hidden) closePanel();
+    showOverview(); history.replaceState(null, '', `#${id}`);
     if (!keepView) fitAll(false);
+    updateLabelScale(); refreshLabelDim(); filterEvents(); // nama baru punya elemen setelah peta tampil
     document.title = `${S.data.title} — Battleworld Atlas`;
     if (globe.active) { await refreshGlobeTexture(); globe.setOverlay(globeOverlay()); }
   }
   function fitAll(animate = true) {
     if (globe.active) return globe.focus(500, 520, 1);
-    const pad = innerWidth < 900 ? [10, 10] : [60, 60];
-    const [lo, hi] = S.data.view || [0, 1000], half = S.data.view ? 270 : 500, b = [[lo, 500 - half], [hi, 500 + half]];
-    S.fitZoom = map.getBoundsZoom(b, false, L.point(pad[0] * 2, pad[1] * 2));
+    // peta 2015 melingkar penuh, jadi cukup tinggi daratannya yang dipaskan; peta lain dipaskan seluruh daratannya
+    const { cx, my, y0, y1, w } = S.world, box = k => { const hh = (y1 - y0) / 2 * (1 + k) + 8, hw = S.geo.period ? 1 : w / 2 * (1 + k); return [[my - hh, cx - hw], [my + hh, cx + hw]]; };
+    S.fitZoom = map.getBoundsZoom(box(0), false, L.point(24, 24));
     map.setMinZoom(S.fitZoom - 0.75);
-    map.fitBounds(b, { padding: pad, animate });
+    map.fitBounds(box(S.k), { padding: [12, 12], animate });
   }
 
   // ---------- domains ----------
@@ -212,34 +223,93 @@
     const base = {
       satellite: { color: '#ffffff', weight: 1.2, opacity: .7, dashArray: '4 4', fillColor: d.color, fillOpacity: .06 },
       custom: { color: st.light ? '#ffffff' : '#222222', weight: 1, opacity: .45, dashArray: '4 4', fillColor: d.color, fillOpacity: .02 },
-      political: { color: '#4a4a60', weight: 1.5, opacity: .8, dashArray: '4 4', fillColor: d.color, fillOpacity: .0 },
+      political: { color: '#12172A', weight: 1.2, opacity: 1, fillColor: d.ink, fillOpacity: 1 },
       atlas: { color: '#5a3e1b', weight: 1.4, opacity: .85, dashArray: '6 3 1 3', fillColor: d.color, fillOpacity: .1 },
       doom: { color: d.color, weight: 1.6, opacity: .95, fillColor: d.color, fillOpacity: .06 }
     }[kind];
     const s = Object.assign({}, base);
+    if (kind === 'political') { if (dim) s.fillColor = '#4A5F98'; return s; } // sorot & pilihan digambar terangkat, lihat renderLift
     if (hov) { s.fillOpacity = Math.min(1, (s.fillOpacity || 0) + .2); s.weight += 1; s.opacity = 1; }
-    if (sel) { s.color = kind === 'atlas' ? '#8b1a1a' : (kind === 'political' ? '#111' : '#ffd84d'); s.weight = 3.5; s.opacity = 1; s.dashArray = null; s.fillOpacity = Math.min(1, (s.fillOpacity || 0) + .12); }
+    if (sel) { s.color = kind === 'atlas' ? '#8b1a1a' : '#FFCF33'; s.weight = 3.5; s.opacity = 1; s.dashArray = null; s.fillOpacity = Math.min(1, (s.fillOpacity || 0) + .12); }
     if (dim) { s.opacity *= .35; s.fillColor = '#000'; s.fillOpacity = .45; }
     return s;
   }
+  function assignInks() {
+    const D = S.data.domains, col = {}; D.forEach((d, i) => { d.num = d.no ?? i + 1; if (d.id in FIXED_INK) col[d.id] = FIXED_INK[d.id]; });
+    const deg = d => S.adj[d.id]?.size || 0, use = i => Object.values(col).filter(c => c === i).length;
+    for (const d of [...D].sort((a, b) => deg(b) - deg(a))) { if (d.id in col) continue;
+      const taken = new Set([...(S.adj[d.id] || [])].map(n => col[n])), free = [0, 1, 2, 3, 4, 5, 6, 7].filter(i => !taken.has(i));
+      col[d.id] = (free.length ? free : [0]).sort((a, b) => use(a) - use(b))[0]; }
+    for (const d of D) d.ink = INK[col[d.id]];
+  }
+
+  // ---------- urai wilayah: tiap potongan digeser menjauh dari pusat lewat CSS (--sx, --sy dalam unit peta × --k × --z) ----------
+  const isPrint = () => currentStyle().id === 'political';
+  const anchor = id => domById(id)?.labelAt || S.geo.domains[id]?.label;
+  const shiftVars = (at, dx) => `--sx:${(at[0] - S.world.cx + dx).toFixed(1)};--sy:${(S.world.my - at[1]).toFixed(1)}`;
+  const moveEl = (poly, at, dx) => { poly._sx = [(at[0] - S.world.cx + dx).toFixed(1), (S.world.my - at[1]).toFixed(1)]; poly._applyShift(); return poly; };
+  // saat terurai potongan bisa datang dari luar layar, jadi jangan dipangkas Leaflet
+  const Piece = L.Polygon.extend({
+    onAdd() { L.Polygon.prototype.onAdd.call(this); this._applyShift(); }, // bisa baru terpasang setelah peta punya tampilan
+    _applyShift() { if (this._path && this._sx) { this._path.style.setProperty('--sx', this._sx[0]); this._path.style.setProperty('--sy', this._sx[1]); } },
+    _clipPoints() { if (S.k) this._parts = this._rings; else L.Polygon.prototype._clipPoints.call(this); }
+  });
+  let spreadT = 0;
+  function setSpread(k, fit) {
+    if (!isPrint()) k = 0; if (k === S.k) return;
+    const was = S.k; S.k = k; $('#spread').value = Math.round(k * 100);
+    if (k && S.route) clearRoute();
+    const b = document.body.classList; b.add('spreading'); b.toggle('spread-far', !!fit); clearTimeout(spreadT);
+    if (k) b.add('spread-on');
+    if (k && !was) for (const l of [groups.halo, groups.domains, groups.lift]) l.eachLayer(p => p.redraw());
+    void document.body.offsetWidth; document.documentElement.style.setProperty('--k', k);
+    spreadT = setTimeout(() => { b.remove('spreading', 'spread-far'); if (!S.k) b.remove('spread-on'); }, 760);
+    renderPlaces(); if (fit) fitAll();
+  }
+  function domBounds(id) {
+    const b = S.polys[id].getBounds(); if (!S.k) return b;
+    const a = anchor(id), x = (a[0] - S.world.cx) * S.k, y = (a[1] - S.world.my) * S.k;
+    return L.latLngBounds([b.getSouth() + y, b.getWest() + x], [b.getNorth() + y, b.getEast() + x]);
+  }
+  // wilayah yang disorot/dipilih digambar ulang sebagai potongan yang terangkat dari peta
+  function renderLift() {
+    groups.lift.clearLayers();
+    const ids = isPrint() ? [...new Set([S.selected, S.hover])].filter(id => id && S.polys[id]) : [];
+    for (const id of ids) for (const dx of offs()) { const d = domById(id);
+      moveEl(new Piece(S.geo.domains[id].rings.map(r => r.map(p => [p[1], p[0] + dx])), { pane: 'lift', interactive: false, className: 'pc lifted', color: '#fff', weight: 2.5, fillColor: d.ink, fillOpacity: 1, smoothFactor: 0.6 }).addTo(groups.lift), anchor(id), dx); }
+    for (const [id, list] of Object.entries(S.labels)) for (const m of list) m.getElement()?.querySelector('.dom-label')?.classList.toggle('up', ids.includes(id));
+  }
+  function hoverDomain(id) {
+    if (S.hover === id) return; const old = S.hover; S.hover = id;
+    if (isPrint()) renderLift(); else for (const x of [old, id]) if (x && S.polys[x]) S.polys[x].setStyle(domainStyle(domById(x), S.selected === x ? 'sel' : x === id ? 'hov' : null));
+    document.querySelectorAll('.hov[data-hover]').forEach(e => e.classList.remove('hov'));
+    if (id) document.querySelectorAll(`[data-hover="${CSS.escape(id)}"]`).forEach(e => e.classList.add('hov'));
+  }
+
   function buildDomains() {
     S.polys = {};
+    if (isPrint()) buildHalo();
     for (const d of S.data.domains) {
       const g = S.geo.domains[d.id]; if (!g || !g.rings.length) continue;
       let main;
       const copies = offs().map(dx => {
-        const poly = L.polygon(g.rings.map(r => r.map(p => [p[1], p[0] + dx])), Object.assign({ pane: 'domains', smoothFactor: 0.6 }, domainStyle(d)));
-        poly.on('mouseover', () => { if (S.selected !== d.id) main.setStyle(domainStyle(d, 'hov')); })
-          .on('mouseout', () => { main.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); })
-          .on('click', e => { if (S.editMode) return addPinAt(e.latlng); L.DomEvent.stopPropagation(e); selectDomain(d.id); });
+        const poly = new Piece(g.rings.map(r => r.map(p => [p[1], p[0] + dx])), Object.assign({ pane: 'domains', className: 'pc', smoothFactor: 0.6 }, domainStyle(d)));
+        poly.on('mouseover', () => hoverDomain(d.id)).on('mouseout', () => hoverDomain(null))
+          .on('click', e => { if (S.editMode) return addPinAt(e.latlng); L.DomEvent.stopPropagation(e); goDomain(d.id); });
         poly.bindTooltip(esc(d.name), { sticky: true, className: 'dom-tip', direction: 'top', offset: [0, -8] });
-        poly.addTo(groups.domains); return poly;
+        return moveEl(poly.addTo(groups.domains), anchor(d.id), dx);
       });
       main = copies[KS.indexOf(0)];
       main.setStyle = st => { copies.forEach(c => L.Polygon.prototype.setStyle.call(c, st)); return main; };
       main.bringToFront = () => { copies.forEach(c => L.Polygon.prototype.bringToFront.call(c)); return main; };
       S.polys[d.id] = main;
     }
+  }
+  // garis kedalaman laut di sekeliling daratan (dua pita warna datar)
+  function buildHalo() {
+    groups.halo.clearLayers();
+    for (const [cls, color] of [['h1', '#3B5597'], ['h2', '#6F8CCB']]) for (const d of S.data.domains) { const g = S.geo.domains[d.id]; if (!g?.rings.length) continue;
+      for (const dx of offs()) moveEl(new Piece(g.rings.map(r => r.map(p => [p[1], p[0] + dx])), { pane: 'halo', interactive: false, className: `pc halo ${cls}`, color, weight: 10, fill: false, smoothFactor: 1.6 }).addTo(groups.halo), anchor(d.id), dx); }
   }
   function restyleDomains() { for (const d of S.data.domains) S.polys[d.id]?.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); }
 
@@ -255,7 +325,7 @@
       const one = [d.name], two = splitName(d.name), lines = fit(two) > fit(one) * 1.12 ? two : one;
       const shield = d.zone === 'shield', u = shield ? 7 : Math.max(5, Math.min(S.data.domains.length > 20 ? 21 : 44, fit(lines)));
       const at = shield && !S.geo.period ? [880, 255] : (d.labelAt || g.label);
-      S.labels[d.id] = offs().map(dx => L.marker(ll([at[0] + dx, at[1]]), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="dom-label" style="--u:${u.toFixed(2)};--rot:${shield ? 0 : -g.rot}deg"><span>${(shield ? one : lines).map(esc).join('<br>')}</span>${d.no ? `<b>${d.no}</b>` : ''}</div>`, iconSize: [0, 0] }) }).addTo(groups.labels));
+      S.labels[d.id] = offs().map(dx => L.marker(ll([at[0] + dx, at[1]]), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="pc" style="${shiftVars(anchor(d.id), dx)}"><div class="dom-label" style="--u:${u.toFixed(2)};--rot:${shield ? 0 : -g.rot}deg"><span>${(shield ? one : lines).map(esc).join('<br>')}</span><b>${d.num}</b></div></div>`, iconSize: [0, 0] }) }).addTo(groups.labels));
       S.labels[d.id].u = u;
     }
     updateLabelScale();
@@ -264,30 +334,30 @@
     const k = Math.pow(2, map.getZoom());
     document.documentElement.style.setProperty('--z', k.toFixed(4));
     for (const list of Object.values(S.labels)) { const px = list.u * k;
-      for (const m of list) { const el = m.getElement()?.firstElementChild; if (!el) continue; el.classList.toggle('tiny', px < 9); el.classList.toggle('huge', px > 54); } }
+      for (const m of list) { const el = m.getElement()?.querySelector('.dom-label'); if (!el) continue; el.classList.toggle('tiny', px < 7.5); el.classList.toggle('huge', px > 54); } }
   }
   // hanya tempat yang terlihat di layar yang dibuat, supaya tetap ringan
   function renderPlaces() {
-    groups.places.clearLayers(); const z = map.getZoom(); if (!S.places?.length || !S.layers.labels || z < 0.9) return;
+    groups.places.clearLayers(); const z = map.getZoom(); if (!S.places?.length || !S.layers.labels || S.k || z < 0.9) return;
     const b = map.getBounds().pad(0.15);
     for (const p of S.places) { if (p.tier > 1 && z < 1.6) continue;
       for (const dx of offs()) { const at = ll([p.at[0] + dx, p.at[1]]); if (!b.contains(at)) continue;
         L.marker(at, { pane: 'places', interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="place t${p.tier}"><i></i><span>${esc(p.name)}</span></div>` }) }).addTo(groups.places); } }
   }
   function refreshLabelDim() {
-    for (const d of S.data.domains) for (const m of S.labels[d.id] || []) { const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle('dim', !!S.filter && !d.category.includes(S.filter)); }
+    for (const d of S.data.domains) for (const m of S.labels[d.id] || []) { const el = m.getElement()?.querySelector('.dom-label'); if (el) el.classList.toggle('dim', !!S.filter && !d.category.includes(S.filter)); }
   }
 
   // ---------- landmarks / events / pins ----------
-  function pinIcon(emoji, custom) {
-    return L.divIcon({ className: 'lm-icon', iconSize: [30, 30], iconAnchor: [15, 30], popupAnchor: [0, -28], html: `<div class="lm-pin ${custom ? 'custom' : ''}"><span>${emoji}</span></div>` });
+  function pinIcon(inner, vars, custom) {
+    return L.divIcon({ className: 'lm-icon', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="pc" style="${vars}"><div class="lm-pin ${custom ? 'custom' : ''}">${inner}</div></div>` });
   }
   function buildLandmarks() {
     S.landmarks = {};
     for (const lm of S.data.landmarks || []) {
-      S.landmarks[lm.id] = offs().map(dx => { const m = L.marker(ll([lm.at[0] + dx, lm.at[1]]), { pane: 'markers', icon: pinIcon(LM_ICON[lm.icon] || '📍'), title: lm.name, riseOnHover: true });
+      S.landmarks[lm.id] = offs().map(dx => { const m = L.marker(ll([lm.at[0] + dx, lm.at[1]]), { pane: 'markers', icon: pinIcon(lmSvg(lm.icon), shiftVars(anchor(lm.domain) || lm.at, dx)), title: lm.name, riseOnHover: true });
         m.on('click', e => { L.DomEvent.stopPropagation(e); selectLandmark(lm.id); });
-        m.bindTooltip(esc(lm.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
+        m.bindTooltip(esc(lm.name), { className: 'dom-tip', direction: 'top', offset: [0, -14] });
         return m.addTo(groups.landmarks); });
     }
   }
@@ -306,7 +376,7 @@
       const onDomain = !lmById(ev.loc);
       const ang = onDomain ? -1.75 + (n - 1) * 0.6 : -0.6 + (n - 1) * 0.9, rad = onDomain ? 46 : 30;
       p = [p[0] + Math.cos(ang) * rad, p[1] + Math.sin(ang) * rad];
-      const ms = offs().map(dx => { const m = L.marker(ll([p[0] + dx, p[1]]), { pane: 'markers', icon: L.divIcon({ className: '', iconSize: [26, 26], iconAnchor: [13, 13], html: `<div class="ev-badge">${ev.issue}</div>` }), title: `#${ev.issue} ${ev.title}`, zIndexOffset: 500 });
+      const ms = offs().map(dx => { const m = L.marker(ll([p[0] + dx, p[1]]), { pane: 'markers', icon: L.divIcon({ className: '', iconSize: [22, 22], iconAnchor: [11, 11], html: `<div class="pc" style="${shiftVars(anchor(lmById(ev.loc)?.domain || ev.loc) || p, dx)}"><div class="ev-badge">${ev.issue}</div></div>` }), title: `#${ev.issue} ${ev.title}`, zIndexOffset: 500 });
         m.on('click', e => { L.DomEvent.stopPropagation(e); showEvent(ev); }); return m.addTo(groups.events); });
       S.events.push({ ev, ms });
     }
@@ -317,7 +387,7 @@
       const vis = S.layers.events && (S.issue === 0 || ev.issue === S.issue);
       if (vis && !groups.events.hasLayer(m)) groups.events.addLayer(m);
       if (!vis && groups.events.hasLayer(m)) groups.events.removeLayer(m);
-      m.getElement()?.firstElementChild?.classList.toggle('on', S.issue !== 0 && ev.issue === S.issue);
+      m.getElement()?.querySelector('.ev-badge')?.classList.toggle('on', S.issue !== 0 && ev.issue === S.issue);
     }
     if (globe.active) globe.setOverlay(globeOverlay());
   }
@@ -326,9 +396,9 @@
   function buildPins() {
     groups.pins.clearLayers(); S.pins = {};
     for (const p of getPins()) {
-      S.pins[p.id] = offs().map(dx => { const m = L.marker(ll([p.at[0] + dx, p.at[1]]), { pane: 'markers', icon: pinIcon(p.emoji || '📌', true), title: p.name });
+      S.pins[p.id] = offs().map(dx => { const m = L.marker(ll([p.at[0] + dx, p.at[1]]), { pane: 'markers', icon: pinIcon(`<span>${esc(p.emoji || '')}</span>`, shiftVars(anchor(domainAt(p.at)?.id) || p.at, dx), true), title: p.name });
         m.on('click', e => { L.DomEvent.stopPropagation(e); showPin(p.id); });
-        m.bindTooltip(esc(p.name), { className: 'dom-tip', direction: 'top', offset: [0, -30] });
+        m.bindTooltip(esc(p.name), { className: 'dom-tip', direction: 'top', offset: [0, -14] });
         return m.addTo(groups.pins); });
     }
   }
@@ -370,34 +440,30 @@
   async function applyStyle(id) {
     if (!S.styles.some(s => s.id === id)) id = 'political';
     S.style = id; localStorage.setItem('bw:style', id);
-    const st = currentStyle();
+    const st = currentStyle(); if (!isPrint()) setSpread(0); $('#spreadCtl').hidden = !isPrint();
     document.body.className = document.body.className.replace(/\bst-[\w-]+/g, '').trim() + ` st-${st.custom ? 'custom' : id}`;
-    document.body.classList.toggle('dark', !!st.dark);
     document.body.classList.toggle('light-labels', !!st.light);
     $('#map').style.background = st.ocean;
     groups.texture.clearLayers();
     let url = null;
     if (st.custom) { const cv = await tiledImage(st); url = cv._url || (cv._url = cv.toDataURL('image/jpeg', 0.9)); }
+    else if (id === 'political') url = null; // gaya komik digambar sebagai potongan vektor
     else if (id === 'satellite' || id === 'atlas') { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/jpeg', 0.86)); }
     else { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/png')); }
     if (url) for (const dx of offs()) { const b = [[0, S.world.x0 + dx], [1000, S.world.x0 + S.world.P + dx + 0.8]]; /* +0.8: tumpang tindih tipis agar tak ada garis sambungan */ L.imageOverlay(url, b, { pane: 'texture', interactive: false }).addTo(groups.texture); }
-    const gridColor = id === 'political' ? '#335' : id === 'atlas' ? '#5a3e1b' : '#fff';
+    const gridColor = id === 'atlas' ? '#5a3e1b' : '#fff';
     groups.grid.eachLayer(l => l.setStyle && l.setStyle({ color: gridColor }));
-    restyleDomains();
+    if (isPrint()) buildHalo(); else groups.halo.clearLayers();
+    restyleDomains(); renderLift();
     if (S.routeLayer) drawRoute(S.route, false);
-    renderStyleGrid(); updateThumb();
+    renderStyleGrid();
     if (globe.active) { await refreshGlobeTexture(); globe.setOverlay(globeOverlay()); }
   }
   function renderStyleGrid() {
     $('#styleGrid').innerHTML = S.styles.map(s => `<button class="style-opt ${s.id === S.style ? 'on' : ''}" data-style="${esc(s.id)}" title="${esc(typeof s.name === 'function' ? s.name() : loc(s.name))}"><i style="background:${s.custom ? `#333 url('${esc(s.thumbUrl || s.image || '')}') center/cover` : s.thumb}"></i>${esc(typeof s.name === 'function' ? s.name() : loc(s.name))}</button>`).join('') +
-      `<button class="style-opt add" data-act="add-style" title="${t('addStyle').replace('+ ', '')}"><i>＋</i>${t('addStyleShort')}</button>`;
+      `<button class="style-opt add" data-act="add-style" title="${t('addStyle').replace('+ ', '')}"><i>+</i>${t('addStyleShort')}</button>`;
     S.styles.filter(s => s.user && !s.thumbUrl).forEach(async s => { s.thumbUrl = await customUrl(s); renderStyleGrid(); });
   }
-  function updateThumb() {
-    const next = S.styles[(S.styles.findIndex(s => s.id === S.style) + 1) % S.styles.length];
-    $('#layersThumb').style.background = next.custom ? `#333 url('${next.thumbUrl || next.image || ''}') center/cover` : next.thumb;
-  }
-
   // ---------- IndexedDB untuk gaya dari gambar ----------
   const idb = (() => {
     const open = () => new Promise((res, rej) => { const r = indexedDB.open('bw-atlas', 1); r.onupgradeneeded = () => r.result.createObjectStore('styles', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -414,7 +480,7 @@
         <label class="muted">${t('styleUpload')}</label><input type="file" name="file" accept="image/*" required>
         <label class="muted">${t('styleOcean')}</label><input type="color" name="ocean" value="#0e3a56">
         <label class="check"><input type="checkbox" name="light" checked> ${t('styleDark')}</label>
-        <div class="btn-row"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-act="download-template">${t('layoutTpl').replace(/^\S+\s/, '')}</button></div>
+        <div class="btn-row"><button class="btn">${t('save')}</button><button type="button" class="btn ghost" data-act="download-template">${t('layoutTpl')}</button></div>
       </form></div>`);
     $('#styleForm').onsubmit = async e => {
       e.preventDefault(); const f = new FormData(e.target); const file = f.get('file'); if (!file?.size) return;
@@ -436,63 +502,84 @@
   function renderChips() {
     const cats = S.data.categories;
     const count = c => S.data.domains.filter(d => d.category.includes(c)).length;
-    const colorOf = c => S.data.domains.find(d => d.category.includes(c))?.color || '#888';
-    $('#chips').innerHTML = Object.entries(cats).map(([k, v]) => `<button class="chip ${S.filter === k ? 'on' : ''}" data-cat="${k}"><i style="background:${colorOf(k)}"></i>${esc(v)} <small>${count(k)}</small></button>`).join('');
+    document.querySelectorAll('.chips').forEach(el => { el.innerHTML = Object.entries(cats).map(([k, v]) => `<button class="chip ${S.filter === k ? 'on' : ''}" data-cat="${k}" aria-pressed="${S.filter === k}"><span>${esc(v)}</span><small>${count(k)}</small></button>`).join(''); });
+  }
+  function renderIndex() {
+    const all = S.data.domains.filter(d => S.geo.domains[d.id]), list = all.filter(d => !S.filter || d.category.includes(S.filter));
+    $('#indexCount').textContent = list.length === all.length ? t('regions', all.length) : t('regionsOf', list.length, all.length);
+    $('#indexRows').innerHTML = [...list].sort((a, b) => a.num - b.num).map(d => `<button class="index-row" data-goto="${d.id}" data-hover="${d.id}"><b>${d.num}</b><i style="background:${d.ink}"></i><span>${esc(d.name)}</span></button>`).join('');
+    markIndex();
+  }
+  function markIndex(scroll) {
+    document.querySelectorAll('.index-row').forEach(el => { const on = el.dataset.goto === S.selected; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+      if (on && scroll && innerWidth >= 900) { const box = $('#indexRows'), y = el.offsetTop - box.offsetTop; if (y < box.scrollTop || y > box.scrollTop + box.clientHeight - 40) box.scrollTop = y - box.clientHeight / 3; } });
+  }
+  function renderStory() {
+    const evs = S.data.events || []; $('#storyCtl').hidden = !evs.length;
+    $('#issues').innerHTML = evs.map(e => `<button class="cell" data-issue="${e.issue}"><span class="cell-h"><b>${e.issue}</b><span>${esc(e.title)}</span></span><span class="cell-x">${esc(e.desc)}</span></button>`).join('') || `<p>${t('noStory')}</p>`;
+    renderIssues();
   }
   function renderIssues() {
-    const nums = [...new Set((S.data.events || []).map(e => e.issue))].sort((a, b) => a - b);
-    $('#issues').innerHTML = `<button class="issue all ${S.issue === 0 ? 'on' : ''}" data-issue="0">${t('all')}</button>` + nums.map(n => `<button class="issue ${S.issue === n ? 'on' : ''}" data-issue="${n}" title="${t('issue')} #${n}">#${n}</button>`).join('');
+    document.querySelectorAll('.cell').forEach(el => { const on = +el.dataset.issue === S.issue; el.classList.toggle('on', on); el.setAttribute('aria-pressed', on); });
+    $('.story .all').classList.toggle('on', !S.issue);
   }
   function renderDrawer() {
-    $('#mapChoices').innerHTML = MAPS.map(m => `<button class="map-choice ${m.id === S.mapId ? 'on' : ''}" data-map="${m.id}">
-      <span class="mc-thumb" style="background:${m.id === 'bw2015' ? 'linear-gradient(135deg,#3f7a45,#5fbf3a 40%,#9a9a9a 41% 47%,#4d5a3e 48%)' : m.id === 'bwmcu' ? 'linear-gradient(135deg,#0f2f1d,#2b7a4b 60%,#d4af37)' : 'linear-gradient(135deg,#2f6fb0,#7a4fa3 50%,#b5652e)'}"></span>
-      <span><b>${esc(m.title)}</b><small>${esc(loc(m.desc))}</small></span></button>`).join('');
-    $('#langChoices').innerHTML = Object.entries(LANGS).map(([k, v]) => `<a class="lang-choice ${k === lang ? 'on' : ''}" href="${v.path}${location.hash}" hreflang="${k}" data-lang="${k}">${v.short} · ${v.label}</a>`).join('');
+    $('#mapTabs').innerHTML = MAPS.map(m => `<button class="tab ${m.id === S.mapId ? 'on' : ''}" data-map="${m.id}" aria-pressed="${m.id === S.mapId}">${esc(m.title)}</button>`).join('');
+    $('#langSwitch').innerHTML = Object.entries(LANGS).map(([k, v]) => `<a class="${k === lang ? 'on' : ''}" href="${v.path}${location.hash}" hreflang="${k}" data-lang="${k}" title="${v.label}" ${k === lang ? 'aria-current="true"' : ''}>${v.short}</a>`).join('');
+    $('#mapChoices').innerHTML = MAPS.map(m => `<button class="map-choice ${m.id === S.mapId ? 'on' : ''}" data-map="${m.id}"><b>${esc(m.title)}</b><small>${esc(loc(m.desc))}</small></button>`).join('');
+    $('#langChoices').innerHTML = Object.entries(LANGS).map(([k, v]) => `<a class="lang-choice ${k === lang ? 'on' : ''}" href="${v.path}${location.hash}" hreflang="${k}" data-lang="${k}">${v.label}</a>`).join('');
   }
 
-  // ---------- emblem domain (bukan gambar karakter) ----------
-  const GLYPH = {
-    city: '<path d="M-22 18V-6h10v-10h8v-8h8v8h8v10h10v24z"/>', mountain: '<path d="M-26 18 -8 -14l8 12 8-20 20 40z"/>',
-    forest: '<path d="M-14 18v-8h-10l14-18h-8l12-16 12 16h-8l14 18H6v8z"/>', jungle: '<path d="M0 18v-16M0 2C-18-4-22-16-24-22 -10-20-2-12 0 2zm0 0C18-4 22-16 24-22 10-20 2-12 0 2z"/>',
-    desert: '<path d="M-26 14c10-10 18-10 26 0 8-10 16-10 26 0v6h-52z M8-20a8 8 0 1 0 .1 0z"/>', plains: '<path d="M-26 16h52M-20 8h40M-14 0h28M0-24v24M-8-14 0-24 8-14"/>',
-    toxic: '<path d="M0-22a8 8 0 1 1-.1 0zM-16 4a8 8 0 1 1-.1 0zM16 4a8 8 0 1 1-.1 0z"/>', tech: '<path d="M-18-18h36v36h-36zM-8-8h16v16h-16z"/>',
-    wasteland: '<path d="M-24 16 -14-4-6 8 2-12 10 4 24-14"/>', dead: '<path d="M-14-18h28v22h-28zM-7-8a3 3 0 1 0 .1 0zM7-8a3 3 0 1 0 .1 0zM-8 4v12h16V4"/>',
-    magic: '<path d="M0-24 6-6 24-6 10 4 16 22 0 12-16 22-10 4-24-6-6-6z"/>', island: '<path d="M-26 14c8-6 44-6 52 0M-4 10C-2-6 2-14 8-20"/>',
-    wall: '<path d="M-26-10h52v28h-52zM-26 0h52M-26 10h52M-13-10v10M13-10v10M0 0v10"/>'
-  };
-  function emblem(d) {
-    const c = d.color, g = GLYPH[d.biome] || GLYPH.city, stroke = ['plains', 'wasteland', 'tech', 'wall', 'jungle', 'island'].includes(d.biome);
-    return `<svg viewBox="0 0 420 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg-${esc(d.id || 'x')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="#0b0f0d"/></linearGradient></defs>
-      <rect width="420" height="190" fill="url(#eg-${esc(d.id || 'x')})"/>
-      <g opacity=".14" stroke="#fff" stroke-width="2">${Array.from({ length: 12 }, (_, i) => `<line x1="330" y1="60" x2="${330 + Math.cos(i / 12 * 6.283) * 400}" y2="${60 + Math.sin(i / 12 * 6.283) * 400}"/>`).join('')}</g>
-      <g transform="translate(330 70)"><path d="M0-52 44-36v30c0 30-20 48-44 58-24-10-44-28-44-58v-30z" fill="${c}" stroke="#d4af37" stroke-width="4"/>
-      <g transform="scale(1.15)" fill="${stroke ? 'none' : '#fff'}" stroke="#fff" stroke-width="${stroke ? 3 : 0}" stroke-linecap="round" stroke-linejoin="round">${g}</g></g></svg>`;
+  // ---------- kepala berkas ----------
+  // siluet wilayah dipotong dari peta, dengan nomor resminya
+  function cutout(d) {
+    const rings = S.geo.domains[d.id].rings, pts = rings.flat(), xs = pts.map(p => p[0]), ys = pts.map(p => -p[1]);
+    const x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, sh = Math.max(w, h) * 0.035;
+    const path = rings.map(r => 'M' + r.map(p => `${p[0].toFixed(1)} ${(-p[1]).toFixed(1)}`).join('L') + 'Z').join('');
+    return `<svg class="cutout" viewBox="${[x0 - w * .04, y0 - h * .04, w * 1.08, h * 1.12].map(n => n.toFixed(1)).join(' ')}" aria-hidden="true"><path d="${path}" transform="translate(0 ${sh.toFixed(1)})" fill="#12172A"/><path d="${path}" fill="${d.ink}" stroke="#fff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
   }
+  function worldCut() {
+    const { y0, y1, x0, P } = S.world;
+    return `<svg class="worldcut" viewBox="${x0} ${-y1 - 20} ${P} ${y1 - y0 + 40}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S.data.domains.map(d => `<path fill="${d.ink}" stroke="#12172A" stroke-width="2" d="${[-P, 0, P].map(dx => S.geo.domains[d.id].rings.map(r => 'M' + r.filter((_, i) => i % 3 === 0).map(p => `${(p[0] + dx).toFixed(0)} ${(-p[1]).toFixed(0)}`).join('L') + 'Z').join('')).join('')}"/>`).join('')}</svg>`;
+  }
+  const head = (num, art, img) => `<div class="hero">${img ? `<div class="hero-img" style="background-image:url('${esc(img)}')"></div>` : art}${num !== '' ? `<span class="hero-no">${num}</span>` : ''}</div>`;
+  const facts = rows => `<dl class="facts">${rows.filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 
   // ---------- panel ----------
   function openPanel(html) {
-    $('#panelBody').innerHTML = html; $('#panel').hidden = false; $('#panelBody').scrollTop = 0;
-    document.body.classList.add('panel-open'); globe.setOffset(...panelOffset());
+    $('#panelBody').innerHTML = html; S.panel = true; $('#panelBody').scrollTop = 0; $('#panel').scrollTop = 0;
+    document.body.classList.add('panel-open'); if (!S.stay) revealPanel();
+  }
+  // HP: peta menempel di atas, berkas digulir sampai tepat di bawahnya
+  function revealPanel() { if (innerWidth < 900) $('#app').scrollTo({ top: $('#panel').offsetTop - $('#stage').offsetHeight, behavior: 'smooth' }); }
+  const quietly = fn => { S.stay = true; try { fn(); } finally { S.stay = false; } };
+  function deselect() { const id = S.selected; S.selected = null; if (id) S.polys[id]?.setStyle(domainStyle(domById(id))); renderLift(); markIndex(); }
+  // tanpa pilihan, panel berisi pengantar peta
+  function showOverview() {
+    quietly(() => openPanel(`${head('', worldCut())}<div class="p-head"><h2>${esc(S.data.title)}</h2><p class="muted">${esc(S.data.subtitle || '')}</p></div>
+      <div class="p-section"><p>${esc(S.data.intro)}</p></div>
+      <div class="p-section btn-row">${(S.data.events || []).length ? `<button class="btn" data-act="play">${t('playStory')}</button>` : ''}<button class="btn ghost" data-action="glossary">${t('gTitle')}</button><button class="btn ghost" data-action="help">${t('howTo')}</button></div>`));
+    S.panel = false; document.body.classList.remove('panel-open');
   }
   function closePanel() {
-    $('#panel').hidden = true; document.body.classList.remove('panel-open'); globe.setOffset(0, 0);
-    if (S.selected) { const d = domById(S.selected); S.selected = null; d && S.polys[d.id]?.setStyle(domainStyle(d)); }
+    deselect(); stopPlay(); if (S.issue) { S.issue = 0; renderIssues(); filterEvents(); } S.routeFrom = null; showOverview();
     if (globe.active) globe.setOverlay(globeOverlay());
     history.replaceState(null, '', `#${S.mapId}`);
   }
   function flyToBounds(bounds, maxZoom = 1.5) {
     if (globe.active) { const c = bounds.getCenter(); return globe.focus(c.lng, c.lat, 1.3); }
     const dx = nearShift(bounds.getCenter().lng); if (dx) bounds = L.latLngBounds([bounds.getSouth(), bounds.getWest() + dx], [bounds.getNorth(), bounds.getEast() + dx]);
-    const mobile = innerWidth < 900, l = innerWidth >= 900 && !$('#panel').hidden ? 440 : 20;
-    map.flyToBounds(bounds, { paddingTopLeft: mobile ? [20, 120] : [l, 90], paddingBottomRight: mobile ? [20, innerHeight * 0.62 + 10] : [40, 90], maxZoom, duration: 0.8 });
+    const pad = innerWidth < 900 ? [24, 24] : [90, 70];
+    // jangan lebih jauh dari tampilan utuh, dan jangan sampai separuh layar cuma laut di atas/bawah daratan
+    const z = Math.max(S.fitZoom, Math.min(maxZoom, map.getBoundsZoom(bounds, false, L.point(pad[0] * 2, pad[1] * 2)))), c = bounds.getCenter();
+    const hh = map.getSize().y / 2 / Math.pow(2, z), land = (S.world.y1 - S.world.y0) / 2 * (1 + S.k) + 40, room = Math.max(0, land - hh);
+    map.flyTo([Math.min(S.world.my + room, Math.max(S.world.my - room, c.lat)), c.lng], z, { duration: 0.8 });
   }
   function flyToPoint(p, z) {
     if (globe.active) return globe.focus(p[0], p[1], 1.4);
     const zoom = z ?? Math.max(map.getZoom(), 1.25);
     p = [p[0] + nearShift(p[0]), p[1]];
-    const pt = map.project(ll(p), zoom);
-    if (innerWidth >= 900 && !$('#panel').hidden) pt.x -= 210; else if (innerWidth < 900 && !$('#panel').hidden) pt.y += innerHeight * 0.28;
-    map.flyTo(map.unproject(pt, zoom), zoom, { duration: 0.8 });
+    map.flyTo(ll(p), zoom, { duration: 0.8 });
   }
   function avatar(cid, cls = '') {
     const img = images('characters', gid(cid))[0], c = S.data.characters[cid];
@@ -504,12 +591,12 @@
   }
   function refList(q, extra = []) {
     const links = [{ label: t('searchFandom', q), url: fandom(q) }, ...extra];
-    return `<ul class="link-list">${links.map(l => `<li>🔗 <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`;
+    return `<ul class="link-list">${links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a></li>`).join('')}</ul>`;
   }
   function galleryHtml(kind, id) {
     const imgs = store.get(uKey(`gallery:${kind}:${id}`), []);
     return `<div class="p-section"><h3>${t('myGallery')}</h3><p class="muted">${t('galleryHint')}</p>
-      <div class="gallery">${imgs.map((u, i) => `<figure><img src="${esc(safeUrl(u))}" alt="" loading="lazy" data-full="${esc(safeUrl(u))}"><button data-delimg="${i}" data-kind="${kind}" data-id="${id}" aria-label="${t('del')}">✕</button></figure>`).join('')}</div>
+      <div class="gallery">${imgs.map((u, i) => `<figure><img src="${esc(safeUrl(u))}" alt="" loading="lazy" data-full="${esc(safeUrl(u))}"><button data-delimg="${i}" data-kind="${kind}" data-id="${id}" aria-label="${t('del')}">×</button></figure>`).join('')}</div>
       <form class="form" data-addimg data-kind="${kind}" data-id="${id}" style="margin-top:8px;grid-template-columns:1fr auto"><input type="url" name="url" placeholder="https://…/image.jpg" required><button class="btn">${t('add')}</button></form>
       <h3 style="margin-top:14px">${t('myNotes')}</h3><textarea class="note-area" data-note="${kind}:${id}" placeholder="${t('notesPh')}">${esc(store.get(uKey(`note:${kind}:${id}`), ''))}</textarea></div>`;
   }
@@ -520,11 +607,14 @@
     return `<div class="scene-strip ${compact ? 'compact' : ''}">${sc.map((s, i) => `<div class="scene">${slot('scenes', `${ev.id}-${i + 1}`, loc(s.need), { alt: loc(s.cap) })}<p class="scene-cap"><span>${t('issue')} #${ev.issue}</span>${esc(loc(s.cap))}</p></div>`).join('')}</div>`;
   }
 
+  // selama menunggu tujuan rute, klik wilayah berarti memilih tujuannya
+  function goDomain(id) { if (S.routeFrom && $('#routeForm')) { const f = $('#routeForm'); f.to.value = id; return computeRoute(f.from.value, id); } selectDomain(id); }
   function selectDomain(id, opts = {}) {
     id = domById(id) ? id : LEGACY[id] || id;
     const d = domById(id); if (!d) return;
     if (S.selected && S.selected !== id) { const p = domById(S.selected); S.polys[p.id]?.setStyle(domainStyle(p)); }
-    S.selected = id; S.polys[id]?.setStyle(domainStyle(d, 'sel')); S.polys[id]?.bringToFront();
+    S.selected = id; S.polys[id]?.setStyle(domainStyle(d, 'sel')); if (!isPrint()) S.polys[id]?.bringToFront();
+    renderLift(); markIndex(true);
     const g = S.geo.domains[id];
     const neighbors = [...(S.adj[id] || [])].map(domById).filter(Boolean);
     const lms = (S.data.landmarks || []).filter(l => l.domain === id);
@@ -533,47 +623,35 @@
     const dImg = images('domains', id)[0];
     const areaKm = Math.round(g.area * (kmU() * latCos(g.label[1])) ** 2 / 1000) * 1000;
     openPanel(`
-      <div class="hero"><div class="art">${emblem(d)}</div>${dImg ? `<div class="hero-img" style="background-image:url('${esc(dImg)}')"></div>` : ''}
-        <div class="hero-text"><h1>${esc(d.name)}</h1><p>${esc(d.origin)}</p></div></div>
-      <div class="badges">${d.category.map(c => `<span class="badge">${esc(S.data.categories[c])}</span>`).join('')}${verifyBadge(d)}</div>
-      <div class="actions">
-        <button class="action" data-act="route-to" data-id="${id}"><span>➜</span>${t('rRoute')}</button>
-        <button class="action ${saved ? 'on' : ''}" data-act="save" data-id="${id}"><span>${saved ? '★' : '☆'}</span>${saved ? t('rSaved') : t('rSave')}</button>
-        <button class="action" data-act="zoom" data-id="${id}"><span>⤢</span>${t('rZoom')}</button>
-        <button class="action" data-act="share" data-id="${id}"><span>⇪</span>${t('rShare')}</button>
-      </div>
-      <div class="rows">
-        ${d.no ? `<div class="row"><span class="ri">🗺️</span><div>${t('officialNo', d.no)}<small>Secret Wars #2</small></div></div>` : ''}
-        <div class="row"><span class="ri">👑</span><div>${esc(d.ruler)}<small>${t('ruler')}</small></div></div>
-        ${d.series.map(s => `<div class="row"><span class="ri">📚</span><div>${esc(s.title)}<small>${esc(s.creators)}</small></div></div>`).join('')}
-        <div class="row"><span class="ri">📐</span><div>± ${fmt(areaKm)} km²<small>${t('area')} · Grid ${gridRef(...g.label)}</small></div></div>
-        ${neighbors.length ? `<div class="row"><span class="ri">🧭</span><div>${neighbors.map(n => `<a href="#" data-goto="${n.id}">${esc(n.name)}</a>`).join(', ')}<small>${t('borders')}</small></div></div>` : `<div class="row"><span class="ri">🌊</span><div>${t('separatedBySea')}<small>${t('island')}</small></div></div>`}
-      </div>
-      <div class="p-section"><h3>${t('about')}</h3><p>${esc(d.desc)}</p></div>
+      ${head(d.num, cutout(d), dImg)}
+      <div class="p-head"><h2>${esc(d.name)}</h2><p class="muted">${esc(d.origin)}</p>${verifyBadge(d)}</div>
+      <div class="p-section"><p class="lead">${esc(d.desc)}</p>
+        <div class="btn-row"><button class="btn" data-act="route-to" data-id="${id}">${t('rRoute')}</button><button class="btn ghost ${saved ? 'on' : ''}" data-act="save" data-id="${id}" aria-pressed="${saved}">${saved ? t('rSaved') : t('rSave')}</button><button class="btn ghost" data-act="zoom" data-id="${id}">${t('rZoom')}</button><button class="btn ghost" data-act="share" data-id="${id}">${t('rShare')}</button>${wikiPage(d) ? `<a class="btn ghost" href="${esc(wikiPage(d))}" target="_blank" rel="noopener">${t('wikiBtn')}</a>` : ''}</div></div>
+      ${facts([[t('ruler'), `<b>${esc(d.ruler)}</b>`], [t('comics'), d.series.map(x => `${esc(x.title)}${x.creators ? `<small>${esc(x.creators)}</small>` : ''}`).join('')], [t('theme'), d.category.map(c => esc(S.data.categories[c])).join(', ')], [t('area'), `± ${fmt(areaKm)} km²<small>Grid ${gridRef(...g.label)}</small>`]])}
+      <div class="p-section"><h3>${t('borders')}</h3>${neighbors.length ? `<div class="chars">${neighbors.sort((a, b) => a.num - b.num).map(n => `<button class="char" data-goto="${n.id}" data-hover="${n.id}"><b>${n.num}</b>${esc(n.name)}</button>`).join('')}</div>` : `<p>${t('noNeighbors')}</p>`}</div>
       ${evs.some(e => scenesOf(e).length) ? `<div class="p-section"><h3>${t('scenes')}</h3>${evs.map(e => sceneStrip(e, true)).join('')}</div>` : ''}
       ${S.places.some(p => p.dom === id) ? `<div class="p-section"><h3>${t('places')}</h3><div class="chars">${S.places.filter(p => p.dom === id).map(p => `<button class="place-chip" data-place="${S.places.indexOf(p)}">${esc(p.name)}</button>`).join('')}</div></div>` : ''}
       ${d.characters.length ? `<div class="p-section"><h3>${t('characters')}</h3>${charChips(d.characters)}</div>` : ''}
       <div class="p-section"><h3>${t('artDesc')}</h3>${dImg ? '' : slot('domains', id, `${d.name} — ${d.series[0].title}`, { cls: 'wide', wiki: wikiPage(d) })}<p style="margin-top:8px">${esc(d.art)}</p></div>
-      ${lms.length ? `<div class="p-section flush"><h3>${t('landmarks')}</h3>${lms.map(l => `<button class="list-btn" data-lm="${l.id}"><span class="num dark">${LM_ICON[l.icon] || '📍'}</span><span><b>${esc(l.name)}</b><small>${esc(l.desc.slice(0, 80))}…</small></span></button>`).join('')}</div>` : ''}
+      ${lms.length ? `<div class="p-section flush"><h3>${t('landmarks')}</h3>${lms.map(l => `<button class="list-btn" data-lm="${l.id}"><span class="num dark">${lmSvg(l.icon)}</span><span><b>${esc(l.name)}</b><small>${esc(l.desc.slice(0, 80))}…</small></span></button>`).join('')}</div>` : ''}
       ${evs.length ? `<div class="p-section flush"><h3>${t('happenedHere')}</h3>${evs.map(e => `<button class="list-btn" data-ev="${e.id}"><span class="num">${e.issue}</span><span><b>${esc(e.title)}</b><small>${t('issue')} #${e.issue}</small></span></button>`).join('')}</div>` : ''}
       ${galleryHtml('domain', id)}
       <div class="p-section"><h3>${t('refs')}</h3>${refList(`${d.name} Battleworld`, [...(d.wiki ? [{ label: `Marvel Database: ${d.name}`, url: wikiPage(d) }] : []), ...d.series].filter(s => s.url || s.title.includes('(')).map(s => s.url ? s : ({ label: `Fandom: ${s.title}`, url: fandom(s.title.replace(/#.*/, '').trim()) })))}</div>`);
     history.replaceState(null, '', `#${S.mapId}/${id}`);
     if (globe.active) globe.setOverlay(globeOverlay());
-    if (opts.fly !== false) flyToBounds(S.polys[id].getBounds());
+    if (opts.fly !== false) flyToBounds(domBounds(id));
   }
 
   function selectLandmark(id) {
     const lm = lmById(id); if (!lm) return;
-    if (S.selected) { const p = domById(S.selected); S.selected = null; S.polys[p.id]?.setStyle(domainStyle(p)); }
+    deselect(); setSpread(0);
     const d = lm.domain && domById(lm.domain);
     const evs = (S.data.events || []).filter(e => e.loc === id);
     const img = images('landmarks', id)[0];
     openPanel(`
-      <div class="hero"><div class="art">${emblem({ id: 'lm-' + id, name: lm.name, color: d ? d.color : '#1f2a24', biome: lm.icon === 'mountain' ? 'mountain' : lm.icon === 'sun' ? 'magic' : 'city' })}</div>${img ? `<div class="hero-img" style="background-image:url('${esc(img)}')"></div>` : ''}
-        <div class="hero-text"><h1>${LM_ICON[lm.icon] || ''} ${esc(lm.name)}</h1><p>${d ? t('landmarkIn', esc(d.name)) : t('landmarkBW')}</p></div></div>
-      <div class="badges"><span class="badge">${t('landmark')}</span>${verifyBadge(lm)}</div>
-      <div class="actions">${d ? `<button class="action" data-goto-btn="${d.id}"><span>🗺️</span>${t('rDomain')}</button>` : ''}<button class="action" data-act="share-lm" data-id="${id}"><span>⇪</span>${t('rShare')}</button></div>
+      ${head('', `<div class="hero-glyph">${lmSvg(lm.icon)}</div>`, img)}
+      <div class="p-head"><h2>${esc(lm.name)}</h2><p class="muted">${d ? t('landmarkIn', esc(d.name)) : t('landmarkBW')}</p>${verifyBadge(lm)}</div>
+      <div class="p-section btn-row">${d ? `<button class="btn" data-goto-btn="${d.id}">${esc(d.name)}</button>` : ''}<button class="btn ghost" data-act="share-lm" data-id="${id}">${t('rShare')}</button></div>
       <div class="p-section"><h3>${t('about')}</h3>${img ? '' : slot('landmarks', id, lm.name, { cls: 'wide' })}<p style="margin-top:8px">${esc(lm.desc)}</p></div>
       ${evs.some(e => scenesOf(e).length) ? `<div class="p-section"><h3>${t('scenes')}</h3>${evs.map(e => sceneStrip(e, true)).join('')}</div>` : ''}
       <div class="p-section"><h3>${t('relatedChars')}</h3>${charChips(lm.characters)}</div>
@@ -588,18 +666,18 @@
     if (typeof ev === 'string') ev = S.data.events.find(e => e.id === ev);
     if (!ev) return;
     const p = eventPos(ev), lm = ev.loc && lmById(ev.loc), d = ev.loc && (domById(ev.loc) || (lm && domById(lm.domain)));
-    S.issue = ev.issue; renderIssues(); filterEvents();
+    deselect(); S.issue = ev.issue; renderIssues(); filterEvents();
     openPanel(`
-      <div class="p-section pt">
-        <span class="pop-issue">${esc(S.data.title)} · ${t('issue').toUpperCase()} #${ev.issue}</span>
-        <h2 class="ev-title">${esc(ev.title)}</h2><p>${esc(ev.desc)}</p>
-        <div class="badges" style="padding:10px 0 0">${verifyBadge(ev)}</div></div>
+      <div class="caption"><b>${ev.issue}</b><div><small>${esc(S.data.title)}, ${t('issue').toLowerCase()} #${ev.issue}</small><h2>${esc(ev.title)}</h2></div></div>
+      <div class="p-section"><p class="lead">${esc(ev.desc)}</p>${verifyBadge(ev)}</div>
       ${scenesOf(ev).length ? `<div class="p-section"><h3>${t('scenes')}</h3>${sceneStrip(ev)}</div>` : ''}
-      <div class="rows"><div class="row"><span class="ri">📍</span><div>${lm ? `<a href="#" data-lm-link="${lm.id}">${esc(lm.name)}</a>` : d ? `<a href="#" data-goto="${d.id}">${esc(d.name)}</a>` : t('outside')}<small>${t('location')}</small></div></div></div>
+      ${facts([[t('location'), lm ? `<a href="#" data-lm-link="${lm.id}">${esc(lm.name)}</a>` : d ? `<a href="#" data-goto="${d.id}">${esc(d.name)}</a>` : t('outside')]])}
       <div class="p-section flush"><h3>${t('allIssues')}</h3>${S.data.events.map(e => `<button class="list-btn ${e === ev ? 'cur' : ''}" data-ev="${e.id}"><span class="num">${e.issue}</span><span><b>${esc(e.title)}</b><small>${esc(e.desc.slice(0, 70))}…</small></span></button>`).join('')}</div>
       ${galleryHtml('event', ev.id)}
       <div class="p-section"><h3>${t('refs')}</h3>${refList(`${S.data.id === 'bw2015' ? 'Secret Wars Vol 1' : 'Marvel Super Heroes Secret Wars Vol 1'} ${ev.issue}`)}</div>`);
-    if (p) flyToPoint(p, 0.4); else fitAll();
+    // awal & akhir cerita: dunia dijahit lalu terurai kembali
+    const evs = S.data.events, k = S.mapId === 'bw2015' && isPrint() && !globe.active && (ev === evs[0] || ev === evs[evs.length - 1]) ? 0.3 : 0;
+    if (k !== S.k) setSpread(k); if (k || !p) fitAll(); else flyToPoint(p, S.fitZoom + 0.75);
   }
 
   function charAppearances(id) {
@@ -608,7 +686,7 @@
     return { inDom, inLm };
   }
   function showCharacter(id) {
-    const c = S.data.characters[id]; if (!c) return;
+    const c = S.data.characters[id]; if (!c) return; deselect();
     const g = S.shared.glossary.characters[gid(id)];
     const { inDom, inLm } = charAppearances(id);
     const imgs = images('characters', gid(id));
@@ -619,16 +697,16 @@
       <div class="p-section"><h3>${t('roleIn', esc(S.data.title))}</h3><p>${esc(c.desc)}</p></div>
       ${g?.lore ? `<div class="p-section"><h3>${t('lore')}</h3><p>${esc(loc(g.lore))}</p></div>` : ''}
       ${inDom.length + inLm.length ? `<div class="p-section flush"><h3>${t('appearsIn')}</h3>
-        ${inDom.map(d => `<button class="list-btn" data-goto="${d.id}"><span class="num" style="background:${d.color}">🗺️</span><span><b>${esc(d.name)}</b><small>${t('domainKind')}</small></span></button>`).join('')}
-        ${inLm.map(l => `<button class="list-btn" data-lm="${l.id}"><span class="num dark">${LM_ICON[l.icon] || '📍'}</span><span><b>${esc(l.name)}</b><small>${t('landmark')}</small></span></button>`).join('')}</div>` : ''}
+        ${inDom.map(d => `<button class="list-btn" data-goto="${d.id}"><span class="num" style="background:${d.ink}">${d.num}</span><span><b>${esc(d.name)}</b><small>${t('domainKind')}</small></span></button>`).join('')}
+        ${inLm.map(l => `<button class="list-btn" data-lm="${l.id}"><span class="num dark">${lmSvg(l.icon)}</span><span><b>${esc(l.name)}</b><small>${t('landmark')}</small></span></button>`).join('')}</div>` : ''}
       ${galleryHtml('char', id)}
       <div class="p-section"><h3>${t('refs')}</h3>${refList(c.real.split(',')[0])}</div>`);
-    if (inDom.length) { const b = L.latLngBounds([]); inDom.forEach(d => b.extend(S.polys[d.id].getBounds())); flyToBounds(b); }
+    if (inDom.length) { const b = L.latLngBounds([]); inDom.forEach(d => b.extend(domBounds(d.id))); flyToBounds(b); }
   }
 
   // ---------- pins ----------
   function addPinAt(latlng) {
-    setEdit(false);
+    setEdit(false); deselect();
     const at = [Math.round(wrapX(latlng.lng) * 10) / 10, Math.round(latlng.lat * 10) / 10], inDom = domainAt(at);
     openPanel(`<div class="p-section pt"><h3>${t('newPin')}</h3><p class="muted" style="margin-bottom:10px">${t('coords')} ${coordText(at)}${inDom ? ` · ${esc(inDom.name)}` : ''}</p>
       <form class="form" id="pinForm"><input name="name" placeholder="${t('pinName')}" required maxlength="80">
@@ -640,9 +718,9 @@
       setPins([...getPins(), p]); toast(t('pinSaved')); showPin(p.id); };
   }
   function showPin(id) {
-    const p = getPins().find(x => x.id === id); if (!p) return closePanel();
+    const p = getPins().find(x => x.id === id); if (!p) return closePanel(); deselect(); setSpread(0);
     const inDom = domainAt(p.at);
-    openPanel(`<div class="hero" style="height:${p.img ? 190 : 110}px;background:#4c1d95">${p.img ? `<div class="hero-img" style="background-image:url('${esc(p.img)}')"></div>` : ''}<div class="hero-text"><h1>${esc(p.emoji)} ${esc(p.name)}</h1><p>${t('myPin')}${inDom ? ` · ${esc(inDom.name)}` : ''}</p></div></div>
+    openPanel(`${head('', `<div class="hero-glyph">${esc(p.emoji)}</div>`, p.img)}<div class="p-head"><h2>${esc(p.name)}</h2><p class="muted">${t('myPin')}${inDom ? `, ${esc(inDom.name)}` : ''}</p></div>
       <div class="p-section"><p>${esc(p.desc) || `<span class="muted">${t('noDesc')}</span>`}</p><p class="muted" style="margin-top:8px">${t('coords')} ${coordText(p.at)}</p></div>
       <div class="p-section btn-row"><button class="btn ghost" data-act="edit-pin" data-id="${p.id}">${t('edit')}</button><button class="btn danger" data-act="del-pin" data-id="${p.id}">${t('del')}</button></div>`);
     flyToPoint(p.at, 1);
@@ -655,7 +733,7 @@
       setPins(getPins().map(x => x.id === id ? { ...x, name: f.get('name').trim(), desc: f.get('desc').trim(), img: safeUrl(f.get('img').trim()) } : x)); showPin(id); };
   }
   function setEdit(on) {
-    if (on && globe.active) exitGlobe();
+    if (on && globe.active) exitGlobe(); if (on) setSpread(0);
     S.editMode = on; $('#editBtn').classList.toggle('on', on); $('#editHint').hidden = !on; $('#map').classList.toggle('crosshair', on);
   }
 
@@ -684,17 +762,18 @@
   }
   function routeForm(from, to) {
     if (globe.active) exitGlobe();
-    if (S.selected) { const p = domById(S.selected); S.selected = null; S.polys[p.id]?.setStyle(domainStyle(p)); }
+    deselect(); setSpread(0);
     const opts = sel => S.data.domains.filter(d => S.geo.domains[d.id]).sort((x, y) => x.name.localeCompare(y.name)).map(d => `<option value="${d.id}" ${d.id === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
     openPanel(`<div class="p-section pt"><h3>${t('directions')}</h3><form class="form" id="routeForm">
-        <label class="muted">${t('from')}</label><select name="from">${opts(from || S.data.domains[0].id)}</select>
-        <label class="muted">${t('to')}</label><select name="to">${opts(to || S.data.domains[S.data.domains.length - 1].id)}</select>
-        <div class="modes">${MODES.map(m => `<button type="button" class="mode ${m.id === S.routeMode ? 'on' : ''}" data-mode="${m.id}">${m.icon} ${t(m.key)}</button>`).join('')}</div>
+        <label class="muted">${t('from')}</label><select name="from">${opts(from)}</select>
+        <label class="muted">${t('to')}</label><select name="to" required>${to ? '' : `<option value="" disabled selected>${t('pickTo')}</option>`}${opts(to)}</select>
+        <div class="modes">${MODES.map(m => `<button type="button" class="mode ${m.id === S.routeMode ? 'on' : ''}" data-mode="${m.id}">${t(m.key)}</button>`).join('')}</div>
         <div class="btn-row"><button class="btn">${t('findRoute')}</button><button type="button" class="btn ghost" data-act="swap">${t('swap')}</button></div></form></div><div id="routeOut"></div>`);
     $('#routeForm').onsubmit = e => { e.preventDefault(); const f = new FormData(e.target); computeRoute(f.get('from'), f.get('to')); };
-    if (from && to) computeRoute(from, to);
+    S.routeFrom = to ? null : from; if (from && to) computeRoute(from, to);
   }
   function computeRoute(a, b) {
+    S.routeFrom = null;
     if (a === b) { $('#routeOut').innerHTML = `<div class="p-section"><p>${t('youAreThere')}</p></div>`; return; }
     const path = shortestPath(a, b);
     if (!path) { const isl = [a, b].map(domById).find(d => d.island); $('#routeOut').innerHTML = `<div class="p-section"><p>${t('noLand')} ${isl ? t('islandHint', `<b>${esc(isl.name)}</b>`) : ''}</p></div>`; drawRoute(null); return; }
@@ -708,9 +787,9 @@
     const crossesShield = path.some(id => domById(id).zone === 'shield');
     const danger = path.filter(id => domById(id).category.includes('bahaya') && domById(id).zone !== 'shield');
     $('#routeOut').innerHTML = `<div class="p-section"><div class="route-summary">${time} <span>(${fmt(km)} km)</span></div>
-      <div class="muted">${mode.icon} ${t(mode.key)} · ${t('via', path.length - 2)}</div>
+      <div class="muted">${t(mode.key)}, ${t('via', path.length - 2)}</div>
       ${crossesShield ? `<div class="warn-box">${t('shieldWarn')}</div>` : ''}${danger.length ? `<div class="warn-box">${t('danger', danger.map(id => esc(domById(id).name)).join(', '))}</div>` : ''}</div>
-      <ol class="route-steps">${path.map((id, i) => { const d = domById(id), r = d.ruler.split('(')[0].trim(); return `<li><span class="dot" style="background:${d.color}"></span><div><a href="#" data-goto="${id}"><b>${esc(d.name)}</b></a><div class="muted">${i === 0 ? t('depart') : i === path.length - 1 ? t('arrive') : `${t('pass')}${r !== '—' ? ' · ' + esc(r) : ''}`}</div></div></li>`; }).join('')}</ol>`;
+      <ol class="route-steps">${path.map((id, i) => { const d = domById(id), r = d.ruler.split('(')[0].trim(); return `<li><span class="dot" data-hover="${id}" style="background:${d.ink}"></span><div><a href="#" data-goto="${id}"><b>${esc(d.name)}</b></a><div class="muted">${i === 0 ? t('depart') : i === path.length - 1 ? t('arrive') : `${t('pass')}${r !== '—' ? ', ' + esc(r) : ''}`}</div></div></li>`; }).join('')}</ol>`;
   }
   function drawRoute(r, fly = true) {
     groups.route.clearLayers(); S.routeLayer = null; if (!r) return;
@@ -718,10 +797,10 @@
     const xy = []; for (const id of r.path) { const p = [...S.geo.domains[id].label], q = xy[xy.length - 1]; if (q) p[0] += Math.round((q[0] - p[0]) / S.world.P) * S.world.P; xy.push(p); }
     const base = xy.map(ll);
     for (const dx of offs()) { const pts = base.map(([y, x]) => [y, x + dx]);
-    L.polyline(pts, { pane: 'route', color: S.style === 'political' ? '#fff' : '#0b2a5b', weight: 9, opacity: .9, lineJoin: 'round', interactive: false }).addTo(groups.route);
-    S.routeLayer = L.polyline(pts, { pane: 'route', color: '#4c8df6', weight: 5, lineJoin: 'round', dashArray: S.routeMode === 'walk' ? '1 9' : null, lineCap: 'round', interactive: false }).addTo(groups.route);
-    L.circleMarker(pts[0], { pane: 'route', radius: 7, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(groups.route);
-    L.circleMarker(pts[pts.length - 1], { pane: 'route', radius: 8, color: '#fff', weight: 3, fillColor: '#d93025', fillOpacity: 1 }).addTo(groups.route); }
+    L.polyline(pts, { pane: 'route', color: '#fff', weight: 9, opacity: 1, lineJoin: 'round', interactive: false }).addTo(groups.route);
+    S.routeLayer = L.polyline(pts, { pane: 'route', color: '#C92A25', weight: 5, lineJoin: 'round', dashArray: S.routeMode === 'walk' ? '1 9' : null, lineCap: 'round', interactive: false }).addTo(groups.route);
+    L.circleMarker(pts[0], { pane: 'route', radius: 7, color: '#fff', weight: 3, fillColor: '#12172A', fillOpacity: 1 }).addTo(groups.route);
+    L.circleMarker(pts[pts.length - 1], { pane: 'route', radius: 8, color: '#fff', weight: 3, fillColor: '#C92A25', fillOpacity: 1 }).addTo(groups.route); }
     if (fly) flyToBounds(L.latLngBounds(base).pad(0.15));
   }
   function clearRoute() { S.route = null; groups.route.clearLayers(); S.routeLayer = null; }
@@ -730,22 +809,22 @@
   function playStory() {
     if (S.playing) return stopPlay();
     const evs = S.data.events; let i = S.issue ? Math.max(0, evs.findIndex(e => e.issue === S.issue)) : 0;
-    $('#playBtn').classList.add('on'); $('#playBtn').textContent = '■';
-    const step = () => { if (i >= evs.length) return stopPlay(); showEvent(evs[i++]); S.playing = setTimeout(step, 6000); };
+    $('#playBtn').classList.add('on'); $('#playBtn').textContent = t('pause');
+    const step = () => { if (i >= evs.length) return stopPlay(); quietly(() => showEvent(evs[i++])); S.playing = setTimeout(step, 6000); };
     S.playing = 1; step();
   }
-  function stopPlay() { clearTimeout(S.playing); S.playing = null; $('#playBtn').classList.remove('on'); $('#playBtn').textContent = '▶'; }
+  function stopPlay() { clearTimeout(S.playing); S.playing = null; $('#playBtn').classList.remove('on'); $('#playBtn').textContent = t('play'); }
 
   // ---------- search ----------
   function searchIndex() {
     const out = [];
-    for (const d of S.data.domains) out.push({ t: 'domain', id: d.id, name: d.name, sub: `${t('domainKind')} · ${d.ruler}`, ico: '🗺️', hay: `${d.name} ${d.ruler} ${d.origin} ${d.series.map(s => s.title).join(' ')}` });
-    for (const l of S.data.landmarks || []) out.push({ t: 'lm', id: l.id, name: l.name, sub: t('landmark'), ico: LM_ICON[l.icon] || '📍', hay: `${l.name} ${l.desc}` });
-    S.places.forEach((p, i) => out.push({ t: 'place', id: i, name: p.name, sub: `${t('placeKind')} · ${domById(p.dom)?.name || ''}`, ico: '📍', hay: p.name }));
-    for (const [id, c] of Object.entries(S.data.characters)) out.push({ t: 'char', id, name: c.name, sub: `${t('charKind')} · ${c.real}`, ico: '🦸', hay: `${c.name} ${c.real}` });
-    for (const p of getPins()) out.push({ t: 'pin', id: p.id, name: p.name, sub: t('pinKind'), ico: p.emoji, hay: `${p.name} ${p.desc}` });
-    for (const e of S.data.events || []) out.push({ t: 'ev', id: e.id, name: `#${e.issue} ${e.title}`, sub: t('eventKind'), ico: '📖', hay: `${e.title} ${t('issue')} ${e.issue} #${e.issue}` });
-    for (const term of S.shared.glossary.terms.filter(x => x.map === 'both' || x.map === S.mapId)) out.push({ t: 'term', id: term.id, name: loc(term.term), sub: t('termKind'), ico: '📚', hay: `${loc(term.term)} ${loc(term.def)}` });
+    for (const d of S.data.domains) out.push({ t: 'domain', id: d.id, name: d.name, sub: `${t('domainKind')}, ${d.ruler}`, hay: `${d.name} ${d.ruler} ${d.origin} ${d.series.map(s => s.title).join(' ')}` });
+    for (const l of S.data.landmarks || []) out.push({ t: 'lm', id: l.id, name: l.name, sub: t('landmark'), hay: `${l.name} ${l.desc}` });
+    S.places.forEach((p, i) => out.push({ t: 'place', id: i, name: p.name, sub: `${t('placeKind')}, ${domById(p.dom)?.name || ''}`, hay: p.name }));
+    for (const [id, c] of Object.entries(S.data.characters)) out.push({ t: 'char', id, name: c.name, sub: `${t('charKind')}, ${c.real}`, hay: `${c.name} ${c.real}` });
+    for (const p of getPins()) out.push({ t: 'pin', id: p.id, name: p.name, sub: t('pinKind'), hay: `${p.name} ${p.desc}` });
+    for (const e of S.data.events || []) out.push({ t: 'ev', id: e.id, name: `#${e.issue} ${e.title}`, sub: t('eventKind'), hay: `${e.title} ${t('issue')} ${e.issue} #${e.issue}` });
+    for (const term of S.shared.glossary.terms.filter(x => x.map === 'both' || x.map === S.mapId)) out.push({ t: 'term', id: term.id, name: loc(term.term), sub: t('termKind'), hay: `${loc(term.term)} ${loc(term.def)}` });
     return out;
   }
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -755,12 +834,12 @@
     results = searchIndex().map(r => { const n = norm(r.name), h = norm(r.hay); return { ...r, s: n.startsWith(q) ? 3 : n.includes(q) ? 2 : h.includes(q) ? 1 : 0 }; })
       .filter(r => r.s).sort((a, b) => b.s - a.s || a.name.localeCompare(b.name)).slice(0, 9);
     cursor = 0;
-    box.innerHTML = results.length ? results.map((r, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><span class="ico">${r.ico}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></li>`).join('') : `<li><span class="muted">${t('noResult')}</span></li>`;
+    box.innerHTML = results.length ? results.map((r, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></li>`).join('') : `<li><span class="muted">${t('noResult')}</span></li>`;
     box.hidden = false;
   }
   function goPlace(i) { const p = S.places[i]; if (!p) return; selectDomain(p.dom, { fly: false }); flyToPoint(p.at, Math.max(map.getZoom(), p.tier === 1 ? 2 : 2.4)); }
   function pick(r) {
-    if (!r) return; $('#searchResults').hidden = true; $('#search').value = r.name; $('#search').blur();
+    if (!r) return; $('#searchResults').hidden = true; $('#search').value = ''; $('#search').blur();
     ({ domain: selectDomain, place: goPlace, lm: selectLandmark, char: showCharacter, pin: showPin, ev: showEvent, term: id => openGlossary('lore', id) })[r.t](r.id);
   }
 
@@ -802,14 +881,14 @@
       body = `<div class="g-grid">${list.map(c => { const lore = S.shared.glossary.characters[c.id]?.lore;
         return `<article class="g-card ${G.focus === c.id ? 'focus' : ''}" id="g-${c.id}">${slot('characters', c.id, `${c.name} (${c.real})`, { cls: 'portrait', alt: c.name })}
           <div class="g-body"><h4>${esc(c.name)}</h4><div class="muted">${esc(c.real)}</div>${lore ? `<p>${esc(loc(lore))}</p>` : ''}
-          ${c.roles.map(r => `<div class="g-role"><span class="badge">${esc(r.mapTitle)}</span> ${esc(r.desc)}${r.where.length ? `<div class="g-links">${r.where.map(w => `<button class="link" data-g-open="${r.map}|${w.id}">📍 ${esc(w.name)}</button>`).join('')}</div>` : ''}</div>`).join('')}
+          ${c.roles.map(r => `<div class="g-role"><span class="badge">${esc(r.mapTitle)}</span> ${esc(r.desc)}${r.where.length ? `<div class="g-links">${r.where.map(w => `<button class="link" data-g-open="${r.map}|${w.id}">${esc(w.name)}</button>`).join('')}</div>` : ''}</div>`).join('')}
           ${verifyBadge(c)}</div></article>`; }).join('') || `<p class="muted">${t('noResult')}</p>`}</div>`;
     } else if (G.tab === 'images') {
       const all = imageSlots().filter(s => inMap(s.maps));
       const list = all.filter(s => (!G.missingOnly || !s.filled) && (!q || norm(`${s.title} ${s.need} ${s.id}`).includes(q)));
       const filled = all.filter(s => s.filled).length;
       body = `<div class="g-imgbar"><b>${t('gFilled', filled, all.length)}</b><div class="meter"><i style="width:${all.length ? filled / all.length * 100 : 0}%"></i></div>
-        <label class="check"><input type="checkbox" id="gMissing" ${G.missingOnly ? 'checked' : ''}> ⬜ ${t('imgMissing')}</label><button class="btn ghost" data-act="copy-list">${t('ilCopy')}</button></div>
+        <label class="check"><input type="checkbox" id="gMissing" ${G.missingOnly ? 'checked' : ''}> ${t('imgMissing')}</label><button class="btn ghost" data-act="copy-list">${t('ilCopy')}</button></div>
         <p class="muted" style="margin:0 0 12px">${t('ilHint')}</p>` +
         ['sGroupChar', 'sGroupDomain', 'sGroupLandmark', 'sGroupScene'].map(grp => { const items = list.filter(s => s.g === grp); if (!items.length) return '';
           return `<h3 class="g-h">${t(grp)} <small>${items.filter(s => s.filled).length}/${items.length}</small></h3><div class="g-grid imgs">${items.map(s => `<article class="g-img">${slot(s.kind, s.id, s.need, { alt: s.title })}<div><b>${esc(s.title)}</b>${s.cap ? `<small>${esc(s.cap)}</small>` : ''}</div></article>`).join('')}</div>`; }).join('');
@@ -818,11 +897,11 @@
       body = `<dl class="g-terms">${list.map(x => `<div class="${G.focus === x.id ? 'focus' : ''}" id="g-${x.id}"><dt>${esc(loc(x.term))} <span class="badge">${x.map === 'both' ? 'Battleworld' : MAPS.find(m => m.id === x.map).title}</span></dt><dd>${esc(loc(x.def))}</dd></div>`).join('')}</dl>`;
     }
     $('#glossaryBody').innerHTML = `
-      <header class="g-head"><h2>📚 ${t('gTitle')}</h2>
+      <header class="g-head"><h2>${t('gTitle')}</h2>
         <nav class="g-tabs">${tabs.map(([k, v]) => `<button class="${G.tab === k ? 'on' : ''}" data-g-tab="${k}">${v}</button>`).join('')}</nav>
         <div class="g-tools"><input type="search" id="gSearch" placeholder="${t('gSearch')}" value="${esc(G.q)}">
           <select id="gMap"><option value="all">${t('gAllMaps')}</option>${MAPS.map(m => `<option value="${m.id}" ${G.map === m.id ? 'selected' : ''}>${m.title}</option>`).join('')}</select></div>
-        <button class="icon-btn g-close" data-act="close-glossary" aria-label="✕">✕</button></header>
+        <button class="g-close" data-act="close-glossary" aria-label="${t('close')}">×</button></header>
       <div class="g-content">${body}</div>
       <p class="g-note muted">${esc(loc(S.shared.glossary.note))}</p>`;
     $('#gSearch').oninput = e => { G.q = e.target.value; const pos = e.target.selectionStart; renderGlossary(); const el = $('#gSearch'); el.focus(); el.setSelectionRange(pos, pos); };
@@ -832,7 +911,7 @@
   }
   function copyImageList() {
     const lines = imageSlots().filter(s => !s.filled).map(s => `images/${s.kind}/${s.id}.jpg\t${s.need}`);
-    navigator.clipboard?.writeText(lines.join('\n')).then(() => toast(`✓ ${lines.length}`), () => toast(`${lines.length}`));
+    navigator.clipboard?.writeText(lines.join('\n')).then(() => toast(`${t('ilCopy')}: ${lines.length}`), () => toast(`${lines.length}`));
   }
 
   // ---------- drawer ----------
@@ -842,10 +921,10 @@
     if (a === 'saved') {
       const ids = store.get(uKey('saved'), []);
       openPanel(`<div class="p-section pt"><h3>${t('savedTitle')} · ${esc(S.data.title)}</h3>${ids.length ? '' : `<p class="muted">${t('savedEmpty')}</p>`}</div>
-        ${ids.map(domById).filter(Boolean).map(d => `<button class="list-btn" data-goto="${d.id}"><span class="num" style="background:${d.color}">★</span><span><b>${esc(d.name)}</b><small>${esc(d.ruler)}</small></span></button>`).join('')}`);
+        ${ids.map(domById).filter(Boolean).map(d => `<button class="list-btn" data-goto="${d.id}"><span class="num" style="background:${d.ink}">${d.num}</span><span><b>${esc(d.name)}</b><small>${esc(d.ruler)}</small></span></button>`).join('')}`);
     } else if (a === 'pins') {
       openPanel(`<div class="p-section pt"><h3>${t('pinsTitle')} · ${esc(S.data.title)}</h3><p class="muted">${t('pinsHint')}</p></div>
-        ${getPins().map(p => `<button class="list-btn" data-pin="${p.id}"><span class="num" style="background:#7c3aed">${esc(p.emoji)}</span><span><b>${esc(p.name)}</b><small>${esc((p.desc || '').slice(0, 60))}</small></span></button>`).join('')}`);
+        ${getPins().map(p => `<button class="list-btn" data-pin="${p.id}"><span class="num" style="background:#E9E4D4">${esc(p.emoji)}</span><span><b>${esc(p.name)}</b><small>${esc((p.desc || '').slice(0, 60))}</small></span></button>`).join('')}`);
     } else if (a === 'story') { if (S.data.events[0]) showEvent(S.data.events[0]); else toast(t('noStory')); }
     else if (a === 'glossary') openGlossary('chars');
     else if (a === 'images') openGlossary('images');
@@ -857,7 +936,7 @@
     } else if (a === 'sources') {
       openPanel(`<div class="p-section pt"><h3>${t('aboutMap')}</h3><p>${esc(S.data.intro)}</p></div>
         <div class="p-section"><h3>${t('comicCredit')}</h3><p>${esc(S.data.credit)}</p></div>
-        <div class="p-section"><h3>${t('refSources')}</h3><ul class="link-list">${S.data.sources.map(s => `<li>🔗 <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>
+        <div class="p-section"><h3>${t('refSources')}</h3><ul class="link-list">${S.data.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></div>
         <div class="p-section"><h3>${t('notes')}</h3><p class="muted">${t('sourcesNote')}</p></div>`);
     } else if (a === 'help') {
       openPanel(`<div class="p-section pt"><h3>${t('howTo')}</h3><ul class="help-list">${t('helpList').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`);
@@ -868,7 +947,7 @@
   map.on('zoomend', updateLabelScale);
   map.on('moveend zoomend', renderPlaces);
   map.on('zoomend moveend', updateScaleBar);
-  map.on('mousemove', e => { const p = [wrapX(e.latlng.lng), e.latlng.lat]; const d = p[0] >= 0 && p[0] <= 1000 && p[1] >= 0 && p[1] <= 1000 ? domainAt(p) : null; $('#coords').textContent = `${coordText(p)} · ${gridRef(...p)}${d ? ' · ' + d.name : ''}`; });
+  map.on('mousemove', e => { if (S.k) { $('#coords').textContent = ''; return; } const p = [wrapX(e.latlng.lng), e.latlng.lat]; const d = p[0] >= 0 && p[0] <= 1000 && p[1] >= 0 && p[1] <= 1000 ? domainAt(p) : null; $('#coords').textContent = `${coordText(p)}  ${gridRef(...p)}`; });
   map.on('click', e => { if (S.editMode) addPinAt(e.latlng); });
   // pindah diam-diam ke salinan utama saat melewati batas satu putaran dunia (tampilan identik)
   map.on('moveend', () => { if (!S.world) return; const c = map.getCenter(), w = wrapX(c.lng); if (Math.abs(w - c.lng) > 1) map.setView([c.lat, w], map.getZoom(), { animate: false }); });
@@ -884,9 +963,9 @@
     if (!S.data) return;
     const y = Math.max(20, Math.min(980, map.getCenter().lat)), perPx = kmU() * latCos(y) / Math.pow(2, map.getZoom()), max = innerWidth < 900 ? 150 : 210;
     const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000].filter(n => n * 5 / perPx <= max).pop() || 1, w = step / perPx, W = w * 5;
-    $('#scaleBar').innerHTML = `<svg width="${W + 56}" height="30" viewBox="-12 0 ${W + 56} 30" role="img" aria-label="${fmt(step * 5)} km">
+    $('#scaleBar').innerHTML = `<svg width="${W + 68}" height="30" viewBox="-12 0 ${W + 68} 30" role="img" aria-label="${fmt(step * 5)} km">
       ${[0, 1, 2, 3, 4].map(i => `<rect x="${i * w}" y="19" width="${w}" height="5" class="${i % 2 ? 'b' : 'a'}"/>`).join('')}<path d="${[0, 1, 2, 3, 4, 5].map(i => `M${i * w} 15v9`).join('')}M0 24h${W}"/>
-      ${[0, 1, 2, 3, 4, 5].map(i => W < 130 && i % 5 && i !== 5 ? '' : `<text x="${i * w}" y="11" text-anchor="${i === 5 ? 'start' : 'middle'}" ${i === 5 ? 'dx="-9"' : ''}>${fmt(step * i)}${i === 5 ? ' km' : ''}</text>`).join('')}</svg>`;
+      ${[0, 1, 2, 3, 4, 5].map(i => w < 46 && i % 5 ? '' : `<text x="${i * w}" y="11" text-anchor="${i === 5 ? 'start' : 'middle'}" ${i === 5 ? 'dx="-9"' : ''}>${fmt(step * i)}${i === 5 ? ' km' : ''}</text>`).join('')}</svg>`;
   }
 
   document.addEventListener('click', e => {
@@ -895,26 +974,26 @@
     if (el.matches('.gallery img, .slot.filled img')) { const lb = Object.assign(document.createElement('div'), { className: 'lightbox' }); lb.innerHTML = `<img src="${esc(ds.full || el.src)}" alt="">`; lb.onclick = () => lb.remove(); document.body.append(lb); return; }
     if (ds.gTab) { G.tab = ds.gTab; G.focus = null; return renderGlossary(); }
     if (ds.gOpen) { const [m, id] = ds.gOpen.split('|'); closeGlossary(); if (m !== S.mapId) loadMap(m).then(() => selectDomain(id)); else selectDomain(id); return; }
-    if (ds.goto) { e.preventDefault(); return selectDomain(ds.goto); }
+    if (ds.goto) { e.preventDefault(); return el.matches('.index-row') ? goDomain(ds.goto) : selectDomain(ds.goto); }
     if (ds.gotoBtn) return selectDomain(ds.gotoBtn);
     if (ds.place) return goPlace(+ds.place);
     if (ds.lm || ds.lmLink) { e.preventDefault(); return selectLandmark(ds.lm || ds.lmLink); }
     if (ds.ev) return showEvent(ds.ev);
     if (ds.char) return showCharacter(ds.char);
     if (ds.pin) return showPin(ds.pin);
-    if (ds.cat) { S.filter = S.filter === ds.cat ? null : ds.cat; renderChips(); restyleDomains(); refreshLabelDim();
-      if (S.filter) { const b = L.latLngBounds([]); S.data.domains.filter(d => d.category.includes(S.filter)).forEach(d => S.polys[d.id] && b.extend(S.polys[d.id].getBounds())); flyToBounds(b); } return; }
-    if (ds.issue !== undefined) { stopPlay(); S.issue = +ds.issue; renderIssues(); filterEvents(); if (S.issue) { const ev = S.data.events.find(x => x.issue === S.issue); ev && showEvent(ev); } else { closePanel(); fitAll(); } return; }
+    if (ds.cat) { S.filter = S.filter === ds.cat ? null : ds.cat; renderChips(); renderIndex(); restyleDomains(); refreshLabelDim(); return fitAll(); }
+    if (ds.issue !== undefined) { stopPlay(); S.issue = +ds.issue; renderIssues(); filterEvents(); if (S.issue) { const ev = S.data.events.find(x => x.issue === S.issue); ev && quietly(() => showEvent(ev)); } else { closePanel(); setSpread(0); fitAll(); } return; }
     if (ds.style) { applyStyle(ds.style); return; }
-    if (ds.map) { openDrawer(false); if (ds.map !== S.mapId && (!MAPS.find(m => m.id === ds.map).spoiler || confirm(t('spoilerQ')))) loadMap(ds.map); return; }
+    if (ds.map) { openDrawer(false); if (ds.map === S.mapId) return; if (MAPS.find(m => m.id === ds.map).spoiler) { $('#spoiler').hidden = false; $('#spoiler').dataset.to = ds.map; $('#app').scrollTop = 0; $('#spoilerYes').focus(); return; } loadMap(ds.map); return; }
     if (ds.action) return drawerAction(ds.action);
     if (ds.mode) { S.routeMode = ds.mode; document.querySelectorAll('.mode').forEach(m => m.classList.toggle('on', m.dataset.mode === ds.mode)); if (S.route) { drawRoute(S.route); renderRouteOut(); } return; }
     if (ds.delimg !== undefined) { const k = uKey(`gallery:${ds.kind}:${ds.id}`); const arr = store.get(k, []); arr.splice(+ds.delimg, 1); store.set(k, arr); reopen(ds.kind, ds.id); return; }
     switch (ds.act) {
-      case 'route-to': return routeForm(ds.id === S.data.domains[0].id ? S.data.domains[1].id : S.data.domains[0].id, ds.id);
+      case 'route-to': return routeForm(ds.id, null);
       case 'save': { const k = uKey('saved'); const a = store.get(k, []); const i = a.indexOf(ds.id); i >= 0 ? a.splice(i, 1) : a.push(ds.id); store.set(k, a); toast(i >= 0 ? t('removedFromSaved') : t('addedToSaved')); return selectDomain(ds.id, { fly: false }); }
-      case 'zoom': return flyToBounds(S.polys[ds.id].getBounds(), 2);
+      case 'zoom': return flyToBounds(domBounds(ds.id), 2);
       case 'share': case 'share-lm': { const url = `${location.origin}${location.pathname}#${S.mapId}/${ds.act === 'share-lm' ? '@' : ''}${ds.id}`; navigator.clipboard?.writeText(url).then(() => toast(t('linkCopied')), () => toast(url)); return; }
+      case 'play': return playStory();
       case 'close': return closePanel();
       case 'close-glossary': return closeGlossary();
       case 'copy-list': return copyImageList();
@@ -933,22 +1012,30 @@
   });
   document.addEventListener('input', e => { const n = e.target.dataset?.note; if (n) store.set(uKey(`note:${n}`), e.target.value); });
   document.addEventListener('contextmenu', e => { const b = e.target.closest('.style-opt[data-style]'); if (!b) return; const st = S.styles.find(s => s.id === b.dataset.style); if (!st?.user) return;
-    e.preventDefault(); if (confirm(t('removeStyle') + '?')) { idb.del(st.id); S.styles = S.styles.filter(s => s !== st); applyStyle('satellite'); } });
+    e.preventDefault(); if (confirm(t('removeStyle') + '?')) { idb.del(st.id); S.styles = S.styles.filter(s => s !== st); applyStyle('political'); } });
 
   $('#panelClose').onclick = () => { closePanel(); clearRoute(); };
+  document.addEventListener('mouseover', e => { const el = e.target.closest?.('[data-hover]'); if (el) hoverDomain(el.dataset.hover); });
+  document.addEventListener('mouseout', e => { const el = e.target.closest?.('[data-hover]'); if (el && !el.contains(e.relatedTarget)) hoverDomain(null); });
+  document.addEventListener('focusin', e => { const el = e.target.closest?.('[data-hover]'); if (el?.matches(':focus-visible')) hoverDomain(el.dataset.hover); });
+  $('#spread').oninput = e => { if (globe.active) exitGlobe(); setSpread(+e.target.value / 100); };
+  $('#spoilerYes').onclick = () => { $('#spoiler').hidden = true; loadMap($('#spoiler').dataset.to); };
+  $('#spoilerNo').onclick = () => { $('#spoiler').hidden = true; };
+  $('#searchJump').onclick = () => $('#search').focus();
+  new ResizeObserver(() => map.invalidateSize({ animate: false })).observe($('#map'));
   $('#menuBtn').onclick = () => openDrawer(true);
   $('#drawerClose').onclick = $('#drawerScrim').onclick = () => openDrawer(false);
-  $('#routeBtn').onclick = () => routeForm(S.selected || S.data.domains[0].id, null);
+  $('#routeBtn').onclick = () => routeForm(S.selected || S.data.domains.find(d => d.id in FIXED_INK).id, null);
   $('#zoomIn').onclick = () => globe.active ? globe.zoomBy(1.3) : map.zoomIn();
   $('#zoomOut').onclick = () => { if (globe.active) return globe.zoomBy(1 / 1.3); if (S.autoGlobe && map.getZoom() <= map.getMinZoom() + 0.01) return enterGlobe(); map.zoomOut(); };
-  $('#homeBtn').onclick = () => { closePanel(); clearRoute(); fitAll(); };
+  $('#homeBtn').onclick = () => { closePanel(); clearRoute(); setSpread(0); fitAll(); };
   $('#globeBtn').onclick = () => globe.active ? exitGlobe() : enterGlobe();
   $('#editBtn').onclick = () => setEdit(!S.editMode);
   $('#editCancel').onclick = () => setEdit(false);
   $('#playBtn').onclick = playStory;
   $('#layersBtn').onclick = e => { e.stopPropagation(); $('#layersPop').hidden = !$('#layersPop').hidden; };
   $('#glossary').addEventListener('click', e => { if (e.target.id === 'glossary') closeGlossary(); });
-  document.addEventListener('click', e => { if (!e.target.closest('.layers-ctl')) $('#layersPop').hidden = true; if (!e.target.closest('.searchbox')) $('#searchResults').hidden = true; });
+  document.addEventListener('click', e => { if (!e.target.closest('.layers-ctl')) $('#layersPop').hidden = true; if (!e.target.closest('.search-field')) $('#searchResults').hidden = true; });
   document.querySelectorAll('[data-layer]').forEach(cb => cb.onchange = () => {
     const k = cb.dataset.layer; S.layers[k] = cb.checked;
     if (k !== 'events') { cb.checked ? groups[k].addTo(map) : groups[k].remove(); }
@@ -964,6 +1051,9 @@
     e.target.value = '';
   };
   const sInput = $('#search');
+  // HP: saat mengetik, lepas peta yang menempel supaya hasil pencarian terlihat di atas papan ketik
+  sInput.addEventListener('focus', () => { if (innerWidth < 900) { document.body.classList.add('searching'); $('#app').scrollTop = $('#index').offsetTop; } });
+  sInput.addEventListener('blur', () => document.body.classList.remove('searching'));
   sInput.addEventListener('input', () => runSearch(sInput.value));
   sInput.addEventListener('focus', () => sInput.value && runSearch(sInput.value));
   sInput.addEventListener('keydown', e => {
@@ -973,11 +1063,10 @@
     if (e.key === 'Escape') { $('#searchResults').hidden = true; sInput.blur(); }
   });
   $('#searchResults').addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); pick(results[+li.dataset.i]); } });
-  $('#searchBtn').onclick = () => results.length ? pick(results[0]) : sInput.focus();
   document.addEventListener('keydown', e => {
     if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) { e.preventDefault(); sInput.focus(); }
     if (e.key === 'Escape' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
-      if (!$('#glossary').hidden) closeGlossary(); else if (S.editMode) setEdit(false); else if (!$('#drawer').hidden) openDrawer(false); else closePanel(); }
+      if (!$('#spoiler').hidden) $('#spoiler').hidden = true; else if (!$('#glossary').hidden) closeGlossary(); else if (S.editMode) setEdit(false); else if (!$('#drawer').hidden) openDrawer(false); else closePanel(); }
   });
 
   // ---------- teks statis (i18n) ----------

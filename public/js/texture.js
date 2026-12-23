@@ -124,27 +124,19 @@
     return cv;
   }
 
-  const OCEAN = { satellite: '#0e3a56', atlas: '#d9c79c', political: '#6d8fc4', doom: '#06100c' };
+  const OCEAN = { satellite: '#0e3a56', atlas: '#d9c79c', political: '#22366B', doom: '#06100c' };
 
   function flat(ctx, cv, data, paths, land, style, S) {
     const doom = style === 'doom';
     ctx.fillStyle = OCEAN[style]; ctx.fillRect(0, 0, cv.width, cv.height);
-    // halo pantai berlapis (kedalaman laut) seperti peta fantasi
+    // halo pantai berlapis, warna datar seperti cetakan komik
     ctx.lineJoin = 'round';
-    for (const [w, a] of doom ? [[26, .05], [12, .08]] : [[58, .13], [34, .15], [14, .2]]) { ctx.strokeStyle = doom ? `rgba(60,255,150,${a})` : `rgba(214,226,246,${a})`; ctx.lineWidth = w * S; ctx.stroke(land); }
+    for (const [w, c] of doom ? [[26, 'rgba(60,255,150,.05)'], [12, 'rgba(60,255,150,.08)']] : [[22, '#3B5597'], [9, '#6F8CCB']]) { ctx.strokeStyle = c; ctx.lineWidth = w * S; ctx.stroke(land); }
     for (const d of data.domains) { const p = paths[d.id]; if (!p) continue;
-      ctx.fillStyle = doom ? mix('#0b1712', d.color, d.zone === 'shield' ? 0.6 : 0.22) : d.zone === 'shield' ? '#a49a86' : mix(d.color, '#fff6e6', 0.56); ctx.fill(p);
+      ctx.fillStyle = doom ? mix('#0b1712', d.color, d.zone === 'shield' ? 0.6 : 0.22) : d.ink || d.color; ctx.fill(p);
+      if (!doom) { ctx.strokeStyle = '#12172A'; ctx.lineWidth = 0.7 * S; ctx.stroke(p); }
       if (doom) { ctx.strokeStyle = d.color; ctx.lineWidth = 1.2 * S; ctx.stroke(p); } }
-    if (!doom) { ctx.globalCompositeOperation = 'destination-over'; ctx.strokeStyle = 'rgba(52,66,104,.75)'; ctx.lineWidth = 2.4 * S; ctx.globalCompositeOperation = 'source-over';
-      reliefDots(ctx, data, paths, S); }
     return cv;
-  }
-
-  // tekstur kertas halus + garis tepi pantai: tepi darat digelapkan dari dalam, tanpa mengganggu batas domain
-  function reliefDots(ctx, data, paths, S) {
-    const R = rng(data.generator.seed + 11), w = ctx.canvas.width, h = ctx.canvas.height;
-    ctx.fillStyle = 'rgba(70,60,50,.05)';
-    for (let i = 0; i < 5200; i++) ctx.fillRect(R() * w, R() * h, 1 + R() * 2.4 * S, 1);
   }
 
   // Tekstur equirectangular 2:1 untuk globe. Peta datar diperlakukan sebagai proyeksi Mercator

@@ -7,7 +7,7 @@
   <meta name="description" content="{{desc}}">
   <meta name="keywords" content="{{keywords}}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#14532d">
+  <meta name="theme-color" content="#12172A">
   <link rel="canonical" href="{{canonical}}">
 {{alternates}}
   <meta property="og:type" content="website">
@@ -27,55 +27,101 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Almendra+SC&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Almendra+SC&family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="/css/app.css">
   <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body>
   <h1 class="sr-only">{{h1}}</h1>
-  <div id="map" aria-label="{{h1}}"></div>
-  <div id="globe" class="globe" hidden></div>
-  <div id="globeHint" class="globe-hint" hidden>{{t:globeHint}}</div>
+  <div class="app" id="app">
+    <header class="top">
+      <button class="top-btn" id="menuBtn" title="{{t:menu}}" aria-label="{{t:menu}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <b class="brand">Battleworld Atlas</b>
+      <nav class="tabs" id="mapTabs" aria-label="{{t:chooseMap}}"></nav>
+      <div class="top-tools">
+        <button class="top-link only-phone" id="searchJump">{{t:searchShort}}</button>
+        <button class="top-link" id="routeBtn" title="{{t:route}}">{{t:rRoute}}</button>
+        <button class="top-link" data-action="glossary">{{t:gTitle}}</button>
+        <nav class="langs" id="langSwitch" aria-label="{{t:language}}"></nav>
+      </div>
+    </header>
 
-  <header class="searchbox" role="search">
-    <button class="icon-btn" id="menuBtn" data-i18n-title="menu" title="{{t:menu}}" aria-label="{{t:menu}}">
-      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <div class="search-field">
-      <input id="search" type="search" placeholder="{{t:search}}" autocomplete="off" aria-label="{{t:search}}">
-      <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
-    </div>
-    <button class="icon-btn" id="searchBtn" title="{{t:search}}" aria-label="{{t:search}}">
-      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-    </button>
-    <span class="divider"></span>
-    <button class="icon-btn accent" id="routeBtn" title="{{t:route}}" aria-label="{{t:route}}">
-      <svg viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12z"/><path d="M9 14v-3h5V8.5L17 12l-3 3.5V13h-3v1z" class="fill"/></svg>
-    </button>
-  </header>
+    <section class="index" id="index" aria-label="{{t:indexTitle}}">
+      <div class="index-head" role="search">
+        <div class="index-title"><b>{{t:indexTitle}}</b><span id="indexCount"></span></div>
+        <div class="search-field">
+          <input id="search" type="search" placeholder="{{t:search}}" autocomplete="off" aria-label="{{t:search}}">
+          <ul id="searchResults" class="search-results" role="listbox" hidden></ul>
+        </div>
+      </div>
+      <div class="chips in-index" role="group" aria-label="{{t:themes}}"></div>
+      <div class="index-rows" id="indexRows"></div>
+      <p class="credit" id="credit"></p>
+    </section>
 
-  <nav class="chips" id="chips" aria-label="{{t:layers}}"></nav>
+    <main class="stage" id="stage">
+      <div id="map" aria-label="{{h1}}"></div>
+      <div id="globe" class="globe" hidden></div>
+      <div id="globeHint" class="globe-hint" hidden>{{t:globeHint}}</div>
+      <div id="editHint" class="edit-hint" hidden>{{t:editHint}} <button id="editCancel">{{t:cancel}}</button></div>
 
-  <aside id="panel" class="panel" aria-live="polite" hidden>
-    <button class="panel-close" id="panelClose" aria-label="✕">✕</button>
-    <div id="panelBody" class="panel-body"></div>
-  </aside>
+      <div class="lens"><span class="lens-title">{{t:themes}}</span><div class="chips on-map" role="group" aria-label="{{t:themes}}"></div></div>
+
+      <div class="map-ctl">
+        <button id="zoomIn" aria-label="{{t:zoomIn}}" title="{{t:zoomIn}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button id="zoomOut" aria-label="{{t:zoomOut}}" title="{{t:zoomOut}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+        <button id="homeBtn" aria-label="{{t:viewAll}}" title="{{t:viewAll}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+        <button id="globeBtn" aria-label="{{t:globe}}" title="{{t:globe}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18M12 3c-4 4-4 14 0 18"/></svg></button>
+        <button id="editBtn" aria-label="{{t:addPin}}" title="{{t:addPin}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg></button>
+        <div class="layers-ctl">
+          <button id="layersBtn" aria-label="{{t:layers}}" title="{{t:layers}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button>
+          <div id="layersPop" class="layers-pop" hidden>
+            <h4>{{t:mapStyle}}</h4>
+            <div class="style-grid" id="styleGrid"></div>
+            <h4>{{t:layerTitle}}</h4>
+            <label><input type="checkbox" data-layer="labels" checked> {{t:lyLabels}}</label>
+            <label><input type="checkbox" data-layer="landmarks" checked> {{t:lyLandmarks}}</label>
+            <label><input type="checkbox" data-layer="events" checked> {{t:lyEvents}}</label>
+            <label><input type="checkbox" data-layer="pins" checked> {{t:lyPins}}</label>
+            <label><input type="checkbox" data-layer="grid"> {{t:lyGrid}}</label>
+            <label class="sep"><input type="checkbox" id="autoGlobe" checked> {{t:autoGlobe}}</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-ctl">
+        <span class="coords" id="coords"></span>
+        <label class="spread" id="spreadCtl">{{t:spread}}<input type="range" id="spread" min="0" max="50" value="0"></label>
+        <div class="scalebar" id="scaleBar"></div>
+      </div>
+
+      <div id="spoiler" class="spoiler" role="alertdialog" aria-label="{{t:spoilerT}}" hidden><div>
+        <b>{{t:spoilerT}}</b><p>{{t:spoilerQ}}</p>
+        <div class="btn-row"><button class="btn" id="spoilerYes">{{t:openMap}}</button><button class="btn ghost" id="spoilerNo">{{t:back}}</button></div>
+      </div></div>
+    </main>
+
+    <aside id="panel" class="panel" aria-live="polite">
+      <button class="panel-close" id="panelClose" aria-label="{{t:close}}" title="{{t:close}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <div id="panelBody" class="panel-body"></div>
+    </aside>
+
+    <section class="story" id="timeline" aria-label="{{t:storyTitle}}">
+      <div class="story-ctl" id="storyCtl">
+        <button id="playBtn" class="play" title="{{t:playStory}}">{{t:play}}</button>
+        <button class="all" data-issue="0">{{t:all}}</button>
+      </div>
+      <div class="issues" id="issues"></div>
+    </section>
+  </div>
 
   <div id="drawerScrim" class="scrim" hidden></div>
   <aside id="drawer" class="drawer" hidden>
-    <div class="drawer-head">
-      <div class="brand"><span class="brand-mark">B</span><div><b>Battleworld Atlas</b><small>{{tagline}}</small></div></div>
-      <button class="icon-btn" id="drawerClose" aria-label="✕">✕</button>
-    </div>
-    <div class="drawer-section">
-      <h4>{{t:chooseMap}}</h4>
-      <div id="mapChoices" class="map-choices"></div>
-    </div>
-    <div class="drawer-section">
-      <h4>{{t:language}}</h4>
-      <div id="langChoices" class="lang-choices"></div>
-    </div>
+    <div class="drawer-head"><div><b>Battleworld Atlas</b><small>{{tagline}}</small></div>
+      <button class="top-btn" id="drawerClose" aria-label="{{t:close}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <div class="drawer-section"><h4>{{t:chooseMap}}</h4><div id="mapChoices" class="map-choices"></div></div>
+    <div class="drawer-section"><h4>{{t:language}}</h4><div id="langChoices" class="lang-choices"></div></div>
     <div class="drawer-section">
       <button class="drawer-item" data-action="glossary">{{t:glossary}}</button>
       <button class="drawer-item" data-action="images">{{t:imageList}}</button>
@@ -91,53 +137,8 @@
     <p class="drawer-foot">{{t:footer}}</p>
   </aside>
 
-  <div class="layers-ctl">
-    <button id="layersBtn" class="layers-thumb" title="{{t:mapStyle}}" aria-label="{{t:mapStyle}}">
-      <span class="thumb-img" id="layersThumb"></span><span>{{t:layers}}</span>
-    </button>
-    <div id="layersPop" class="layers-pop" hidden>
-      <h4>{{t:mapStyle}}</h4>
-      <div class="style-grid" id="styleGrid"></div>
-      <h4>{{t:layerTitle}}</h4>
-      <label><input type="checkbox" data-layer="labels" checked> {{t:lyLabels}}</label>
-      <label><input type="checkbox" data-layer="landmarks" checked> {{t:lyLandmarks}}</label>
-      <label><input type="checkbox" data-layer="events" checked> {{t:lyEvents}}</label>
-      <label><input type="checkbox" data-layer="pins" checked> {{t:lyPins}}</label>
-      <label><input type="checkbox" data-layer="grid"> {{t:lyGrid}}</label>
-      <label class="sep"><input type="checkbox" id="autoGlobe" checked> 🌐 {{t:autoGlobe}}</label>
-    </div>
-  </div>
-
-  <div class="map-ctl">
-    <button id="globeBtn" class="fab" title="{{t:globe}}" aria-label="{{t:globe}}">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
-    </button>
-    <button id="editBtn" class="fab" title="{{t:addPin}}" aria-label="{{t:addPin}}">
-      <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><path d="M12 6v6M9 9h6"/></svg>
-    </button>
-    <button id="homeBtn" class="fab" title="{{t:viewAll}}" aria-label="{{t:viewAll}}">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
-    </button>
-    <div class="zoom-stack">
-      <button id="zoomIn" aria-label="{{t:zoomIn}}" title="{{t:zoomIn}}">+</button>
-      <button id="zoomOut" aria-label="{{t:zoomOut}}" title="{{t:zoomOut}}">−</button>
-    </div>
-  </div>
-
-  <div class="timeline" id="timeline">
-    <button id="playBtn" class="play" title="{{t:playStory}}" aria-label="{{t:playStory}}">▶</button>
-    <div class="issues" id="issues"></div>
-  </div>
-
-  <div class="scalebar" id="scaleBar"></div>
-  <footer class="statusbar">
-    <span id="coords">—</span>
-    <span class="credit" id="credit"></span>
-  </footer>
-
   <div id="glossary" class="modal" hidden><div class="modal-card" id="glossaryBody"></div></div>
-  <div id="toast" class="toast" hidden></div>
-  <div id="editHint" class="edit-hint" hidden>{{t:editHint}} · <button id="editCancel">{{t:cancel}}</button></div>
+  <div id="toast" class="toast" role="status" hidden></div>
 
   <noscript>
 {{noscript}}

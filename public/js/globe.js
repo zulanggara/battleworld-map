@@ -17,7 +17,7 @@
     const tip = document.createElement('div'); tip.className = 'globe-tip'; tip.hidden = true; host.appendChild(tip);
     const buf = document.createElement('canvas'), bctx = buf.getContext('2d');
     const S = { active: false, lon0: 0, lat0: 12, R: 300, Rbase: 300, w: 0, h: 0, dpr: 1, tex: null, texW: 0, texH: 0, ocean: [10, 38, 56],
-      overlay: null, dirty: true, moving: 0, auto: true, drag: null, vel: [0, 0], tween: null, cache: null, stars: null, hoverXY: null, offsetX: 0, offsetY: 0, dark: true };
+      overlay: null, dirty: true, moving: 0, auto: true, drag: null, vel: [0, 0], tween: null, cache: null, stars: null, hoverXY: null, offsetX: 0, offsetY: 0, flat: false };
 
     function setTexture(canvas, oceanHex) {
       S.texW = canvas.width; S.texH = canvas.height;
@@ -40,7 +40,7 @@
       for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
         const nx = (i + 0.5 - Rpx) / Rpx, ny = (Rpx - j - 0.5) / Rpx, d = nx * nx + ny * ny; const k = j * n + i;
         if (d > 1) continue; const nz = Math.sqrt(1 - d); M[k] = 1; N[k * 3] = nx; N[k * 3 + 1] = ny; N[k * 3 + 2] = nz;
-        const lam = Math.max(0, nx * lx + ny * ly + nz * lz); L[k] = 0.38 + 0.78 * lam + 0.12 * Math.pow(1 - nz, 3);
+        const lam = Math.max(0, nx * lx + ny * ly + nz * lz); L[k] = S.flat ? (lam > 0.34 ? 1 : 0.66) : 0.38 + 0.78 * lam + 0.12 * Math.pow(1 - nz, 3); // gaya komik: bayangan dua nada
       }
       return (S.cache = { R: Rpx, n, N, L, M });
     }
@@ -84,28 +84,19 @@
     function draw() {
       const moving = S.drag || S.tween || Math.abs(S.vel[0]) + Math.abs(S.vel[1]) > 0.01 || (S.auto && !S.overlay?.selected);
       ctx.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-      const bg = ctx.createRadialGradient(S.w / 2, S.h / 2, 0, S.w / 2, S.h / 2, Math.max(S.w, S.h) * 0.75);
-      bg.addColorStop(0, S.dark ? '#0b1022' : '#16203d'); bg.addColorStop(1, '#02030a'); ctx.fillStyle = bg; ctx.fillRect(0, 0, S.w, S.h);
+      ctx.fillStyle = '#12172A'; ctx.fillRect(0, 0, S.w, S.h);
       for (const [x, y, r, a] of S.stars) { ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
       ctx.globalAlpha = 1;
-      // matahari (Johnny Storm / bintang)
-      const sx = S.w * 0.86, sy = S.h * 0.16, sg = ctx.createRadialGradient(sx, sy, 0, sx, sy, 120);
-      sg.addColorStop(0, '#fffbe6'); sg.addColorStop(0.15, '#ffd25a'); sg.addColorStop(0.45, 'rgba(255,140,40,.35)'); sg.addColorStop(1, 'rgba(255,120,30,0)');
-      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(sx, sy, 120, 0, 7); ctx.fill();
-      // atmosfer
+      // matahari & atmosfer: bidang datar, tanpa cahaya kabur
       const cx = S.w / 2 + S.offsetX, cy = S.h / 2 + S.offsetY;
-      const at = ctx.createRadialGradient(cx, cy, S.R * 0.96, cx, cy, S.R * 1.16);
-      at.addColorStop(0, 'rgba(120,190,255,.55)'); at.addColorStop(1, 'rgba(120,190,255,0)'); ctx.fillStyle = at; ctx.beginPath(); ctx.arc(cx, cy, S.R * 1.16, 0, 7); ctx.fill();
+      ctx.fillStyle = '#FFCF33'; ctx.beginPath(); ctx.arc(S.w * 0.1, S.h * 0.86, Math.min(26, S.w * 0.05), 0, 7); ctx.fill();
+      ctx.fillStyle = '#22366B'; ctx.beginPath(); ctx.arc(cx, cy, S.R * 1.045, 0, 7); ctx.fill();
       // bola
       if (S.dirty || moving || !buf.width) { renderSphere(moving ? 2 : 1); S.dirty = false; S.lastQ = moving ? 2 : 1; }
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(buf, cx - S.R, cy - S.R, S.R * 2, S.R * 2);
       // overlay
       const o = S.overlay; if (o) drawOverlay(o);
-      // kilau tepi
-      const rim = ctx.createRadialGradient(cx - S.R * 0.35, cy - S.R * 0.4, S.R * 0.1, cx, cy, S.R);
-      rim.addColorStop(0, 'rgba(255,255,255,.10)'); rim.addColorStop(0.6, 'rgba(255,255,255,0)'); rim.addColorStop(1, 'rgba(0,0,0,.25)');
-      ctx.fillStyle = rim; ctx.beginPath(); ctx.arc(cx, cy, S.R, 0, 7); ctx.fill();
     }
     function drawOverlay(o) {
       ctx.lineJoin = 'round';
@@ -118,7 +109,7 @@
           for (let i = 0; i < ring.length; i += 2) { const [X, Y, Z] = project(ring[i][0], ring[i][1]);
             if (Z < 0.02) { pen = false; continue; } if (pen) ctx.lineTo(X, Y); else { ctx.moveTo(X, Y); pen = true; } }
         }
-        ctx.strokeStyle = sel ? '#ffd84d' : hov ? '#ffffff' : o.borderColor; ctx.lineWidth = sel ? 3 : hov ? 2 : 0.8; ctx.globalAlpha = sel || hov ? 1 : 0.65; ctx.stroke();
+        ctx.strokeStyle = sel ? '#ffffff' : hov ? '#ffffff' : o.borderColor; ctx.lineWidth = sel ? 3 : hov ? 2 : 0.8; ctx.globalAlpha = sel || hov ? 1 : 0.65; ctx.stroke();
       }
       ctx.globalAlpha = 1;
       if (o.labels) {
@@ -127,14 +118,14 @@
         for (const l of o.labels) { const [X, Y, Z] = project(l.x, l.y); if (Z < 0.3) continue;
           if (l.minor && S.R < S.Rbase * 1.25) continue;
           ctx.globalAlpha = Math.min(1, (Z - 0.3) * 3); ctx.font = `700 ${fs * 1.15 * (l.scale || 1)}px "Almendra SC", Georgia, serif`;
-          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(l.text.toUpperCase(), X, Y); ctx.fillStyle = '#fff'; ctx.fillText(l.text.toUpperCase(), X, Y); }
+          if (!o.ink) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(l.text, X, Y); } ctx.fillStyle = o.ink ? '#12172A' : '#fff'; ctx.fillText(l.text, X, Y); }
         ctx.globalAlpha = 1;
       }
       for (const m of o.markers || []) { const [X, Y, Z] = project(m.x, m.y); if (Z < 0.15) continue;
         ctx.globalAlpha = Math.min(1, Z * 2);
-        if (m.issue != null) { ctx.fillStyle = m.on ? '#fff' : '#d4af37'; ctx.strokeStyle = '#1b1400'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X, Y, 10, 0, 7); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#1b1400'; ctx.font = '700 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.issue, X, Y + 0.5); }
-        else { ctx.font = '15px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.emoji, X, Y); } }
+        if (m.issue != null) { const q = m.on ? 13 : 9; ctx.fillStyle = '#FFCF33'; ctx.strokeStyle = '#12172A'; ctx.lineWidth = 1.5; ctx.fillRect(X - q, Y - q, q * 2, q * 2); ctx.strokeRect(X - q, Y - q, q * 2, q * 2);
+          ctx.fillStyle = '#12172A'; ctx.font = `800 ${m.on ? 16 : 12}px Archivo, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(m.issue, X, Y + 0.5); }
+        else { ctx.fillStyle = '#12172A'; ctx.fillRect(X - 10, Y - 10, 20, 20); ctx.save(); ctx.translate(X - 7, Y - 7); ctx.scale(14 / 24, 14 / 24); ctx.fillStyle = '#fff'; ctx.fill(m.path, 'evenodd'); ctx.restore(); } }
       ctx.globalAlpha = 1;
     }
 
@@ -198,7 +189,7 @@
       setOffset(px, py) { S.offsetX = px || 0; S.offsetY = py || 0; S.dirty = true; },
       focus(x, y, zoom) { const [lon, lat] = toLL(x, y); let a = S.lon0; while (lon - a > 180) a += 360; while (a - lon > 180) a -= 360;
         S.auto = false; S.vel = [0, 0]; S.tween = { t0: performance.now(), dur: 900, a: [a, S.lat0, S.R, S.offsetX], b: [lon, clampLat(lat), zoom ? S.Rbase * zoom : Math.max(S.R, S.Rbase), S.offsetX] }; },
-      zoomBy, setDark(v) { S.dark = v; }
+      zoomBy, setFlat(v) { if (S.flat !== v) { S.flat = v; S.cache = null; S.dirty = true; } }
     };
   }
   window.BWGlobe = { create, toLL, toXY, setWorld, world: W };

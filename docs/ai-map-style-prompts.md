@@ -4,7 +4,7 @@ Gambar hasil AI dipakai sebagai **gaya peta** (lapisan dasar) — bukan gambar k
 
 ## Alur kerja (disarankan: img2img / ControlNet)
 
-1. Buka aplikasi → ☰ → **Unduh template layout peta (PNG)**. Kamu dapat gambar 2048×2048 berisi bentuk tiap domain + namanya, untuk peta yang sedang aktif (2015, 1984, atau MCU). Template memuat **satu putaran penuh dunia**: tepi kiri bertemu tepi kanan.
+1. Buka aplikasi → menu → **Unduh template layout peta (PNG)**. Kamu dapat gambar 2048×2048 berisi bentuk tiap domain + namanya, untuk peta yang sedang aktif (2015, 1984, atau MCU). Template memuat **satu putaran penuh dunia**: tepi kiri bertemu tepi kanan.
    > Template lama (sebelum pembaruan 41 domain) sudah tidak cocok; unduh ulang.
 2. Masukkan template itu sebagai gambar acuan:
    - **Midjourney**: `--sref` tidak cukup akurat; pakai *Editor → Retexture* dengan template sebagai gambar, lalu tempel prompt di bawah.
@@ -12,7 +12,7 @@ Gambar hasil AI dipakai sebagai **gaya peta** (lapisan dasar) — bukan gambar k
    - **DALL·E / GPT-Image / Gemini / Ideogram**: unggah template, minta “*restyle this map, keep every border and coastline exactly where it is*”.
 3. Hasil harus **persegi 1:1**, minimal 2048×2048, **tanpa teks/label** (nama ditambahkan aplikasi). Aplikasi mengulang gambar ke samping dan membaurkan 6% tepi kanan supaya sambungannya halus.
 4. Pasang sebagai gaya:
-   - **Cepat (hanya di browsermu)**: Lapisan → **＋ Gambar…** → pilih file.
+   - **Cepat (hanya di browsermu)**: Lapisan → **+ Gambar…** → pilih file.
    - **Permanen untuk semua pengunjung**: taruh file di `public/styles/`, lalu tambahkan entri ke `public/data/styles.json`:
 
 ```json
