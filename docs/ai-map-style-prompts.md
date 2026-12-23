@@ -4,12 +4,13 @@ Gambar hasil AI dipakai sebagai **gaya peta** (lapisan dasar) — bukan gambar k
 
 ## Alur kerja (disarankan: img2img / ControlNet)
 
-1. Buka aplikasi → ☰ → **Unduh template layout peta (PNG)**. Kamu dapat gambar 2048×2048 berisi bentuk tiap domain + namanya, untuk peta yang sedang aktif (2015 atau 1984).
+1. Buka aplikasi → ☰ → **Unduh template layout peta (PNG)**. Kamu dapat gambar 2048×2048 berisi bentuk tiap domain + namanya, untuk peta yang sedang aktif (2015, 1984, atau MCU). Template memuat **satu putaran penuh dunia**: tepi kiri bertemu tepi kanan.
+   > Template lama (sebelum pembaruan 41 domain) sudah tidak cocok; unduh ulang.
 2. Masukkan template itu sebagai gambar acuan:
    - **Midjourney**: `--sref` tidak cukup akurat; pakai *Editor → Retexture* dengan template sebagai gambar, lalu tempel prompt di bawah.
    - **Stable Diffusion / SDXL / Flux**: img2img (*denoise* 0.45–0.6) **atau** ControlNet *Canny/Lineart* dari template (weight 0.8–1.0).
    - **DALL·E / GPT-Image / Gemini / Ideogram**: unggah template, minta “*restyle this map, keep every border and coastline exactly where it is*”.
-3. Hasil harus **persegi 1:1**, minimal 2048×2048, **tanpa teks/label** (nama ditambahkan aplikasi).
+3. Hasil harus **persegi 1:1**, minimal 2048×2048, **tanpa teks/label** (nama ditambahkan aplikasi). Aplikasi mengulang gambar ke samping dan membaurkan 6% tepi kanan supaya sambungannya halus.
 4. Pasang sebagai gaya:
    - **Cepat (hanya di browsermu)**: Lapisan → **＋ Gambar…** → pilih file.
    - **Permanen untuk semua pengunjung**: taruh file di `public/styles/`, lalu tambahkan entri ke `public/data/styles.json`:
@@ -30,7 +31,7 @@ Gambar hasil AI dipakai sebagai **gaya peta** (lapisan dasar) — bukan gambar k
 ## Bagian tetap (tambahkan ke setiap prompt)
 
 ```
-top-down orthographic map of a single fantasy continent, square 1:1 composition, the continent centered and filling 85% of the frame, ocean around the edges, keep the exact layout, borders and coastlines of the reference image, no text, no labels, no letters, no compass rose, no frame, no characters, no people, high detail, 4k
+top-down orthographic fantasy world map, square 1:1 composition, horizontally seamless and tileable (left edge continues into right edge), keep the exact layout, borders and coastlines of the reference image, no text, no labels, no letters, no compass rose, no frame, no characters, no people, high detail, 4k
 ```
 
 Negative prompt (SD/Flux): `text, letters, watermark, signature, logo, people, faces, characters, perspective view, horizon, border frame, blurry, low detail`
@@ -41,7 +42,7 @@ Negative prompt (SD/Flux): `text, letters, watermark, signature, logo, people, f
 
 ### 1. Lukisan klasik ala fresko (Esad Ribić-inspired)
 ```
-painted fantasy atlas in the style of a classical European oil painting and religious fresco, warm golden light, emerald and bronze palette, gothic city in the center with tall towers, patchwork kingdoms each with a distinct landscape: misty purple sword-and-sorcery wilds in the northwest, grey industrial ruins in the north, sandy desert in the northeast, a glowing neon-green gamma jungle in the south-center, wild-west badlands, a red demonic hellscape on the west coast, a turquoise tropical island on the far west, a giant endless stone wall crossing the whole south, rotting grey-green dead lands and cold metallic machine lands beyond the wall
+painted fantasy atlas in the style of a classical European oil painting and religious fresco, warm golden light, emerald and bronze palette, gothic city in the center with tall towers, patchwork kingdoms each with a distinct landscape: a long glowing gamma-green land stretching across the far north, a vast ochre tyrant's desert empire at the left and right edges, dusty wastelands on the east, neon future megacity in the east-center, misty purple sword-and-sorcery wilds west of center, war-torn plains in the center-south, a red demonic hellscape above the wall, a giant stone wall crossing the whole south, rotting grey-green dead lands and cold metallic machine lands beyond the wall
 ```
 
 ### 2. Satelit sinematik realistis

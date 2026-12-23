@@ -4,7 +4,7 @@ Peta interaktif ala Google Maps untuk **Battleworld** — Secret Wars (2015) dan
 Situs 100% statis (HTML/CSS/JS + Leaflet), siap dipublish ke **Cloudflare Pages**.
 
 ## Fitur
-- **2 peta**: Battleworld 2015 (Doom, 26 wilayah termasuk The Shield) & Battleworld 1984 (Beyonder).
+- **3 peta**: Battleworld 2015 (Doom, 41 domain bernomor sesuai peta Secret Wars #2), Battleworld 1984 (Beyonder), dan Battleworld MCU (spoiler Avengers: Doomsday).
 - **Mode globe 3D**: zoom out terus di peta datar (atau tekan 🌐) → planet bisa diputar; zoom in di globe → kembali ke peta datar. Bisa dimatikan di kotak Lapisan.
 - **Gaya peta**: Satelit, Politik, Atlas Kuno, Doom, plus **gaya dari gambar** (unggah gambar sendiri, atau daftarkan di `public/data/styles.json`). Prompt AI ada di `docs/ai-map-style-prompts.md`.
 - **Dua bahasa**: Indonesia (`/`) dan English (`/en/`), masing-masing halaman SEO sendiri (hreflang, Open Graph, JSON-LD, sitemap).

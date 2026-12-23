@@ -1,394 +1,1711 @@
 {
-  "id": "bw2015",
-  "title": "Battleworld 2015",
-  "subtitle": "Kerajaan Dewa-Kaisar Doom — Secret Wars (2015) #1–9",
-  "credit": "Secret Wars (2015) oleh Jonathan Hickman (penulis) & Esad Ribić (artis), warna Ive Svorcina.",
-  "intro": "Setelah semua multiverse hancur akibat Incursion, Doctor Doom — bersenjatakan kekuatan para Beyonder yang dicuri lewat Molecule Man — menjahit sisa-sisa realitas menjadi satu planet tambal-sulam: Battleworld. Setiap 'domain' adalah potongan dunia alternatif yang dipimpin seorang Baron dan tunduk kepada Dewa-Kaisar Doom. Di selatan, tembok raksasa The Shield menahan zombie, Ultron, dan horor lain.",
-  "generator": { "seed": 2015, "points": 7000, "R": 190, "noise": 0.22, "shield": { "y": 225, "amp": 18, "freq": 95, "half": 13 } },
-  "categories": {
-    "pusat": "Pusat Kekuasaan",
-    "mutan": "Mutan / X-Men",
-    "spider": "Spider-Verse",
-    "hulk": "Hulk & Gamma",
-    "sejarah": "Era Alternatif",
-    "teknologi": "Teknologi",
-    "sihir": "Sihir & Mistis",
-    "bahaya": "Zona Bahaya",
-    "pahlawan": "Pahlawan Alternatif"
-  },
-  "domains": [
+ "id": "bw2015",
+ "title": "Battleworld 2015",
+ "subtitle": "Kerajaan Dewa-Kaisar Doom — Secret Wars (2015) #1–9",
+ "credit": "Secret Wars (2015) oleh Jonathan Hickman (penulis) & Esad Ribić (artis), warna Ive Svorcina.",
+ "intro": "Setelah multiverse hancur akibat Incursion, Doctor Doom merebut kekuatan para Beyonder lewat Molecule Man dan menjahit sisa-sisa realitas menjadi satu planet: Battleworld. Peta resmi di Secret Wars #2 mencatat 41 domain bernomor. Tiap domain dipimpin seorang Baron di bawah Dewa-Kaisar Doom. Tiga domain paling berbahaya — Deadlands, Perfection, dan New Xandar — dikurung di balik The Shield. Tata letak di sini mengikuti peta bernomor itu, digambar ulang secara prosedural.",
+ "generator": {
+  "seed": 2015,
+  "layout": "bw2015",
+  "period": 1000,
+  "points": 15000
+ },
+ "categories": {
+  "pusat": "Pusat Kekuasaan",
+  "mutan": "Mutan / X-Men",
+  "spider": "Spider-Verse",
+  "hulk": "Hulk & Gamma",
+  "sejarah": "Era Alternatif",
+  "teknologi": "Teknologi",
+  "sihir": "Sihir & Mistis",
+  "bahaya": "Zona Bahaya",
+  "pahlawan": "Pahlawan Alternatif"
+ },
+ "domains": [
+  {
+   "id": "greenland",
+   "name": "Greenland",
+   "zone": "north",
+   "biome": "toxic",
+   "color": "#5fbf3a",
+   "category": [
+    "hulk",
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui (dulu Red King)",
+   "origin": "Tanah terpapar radiasi gamma",
+   "series": [
     {
-      "id": "doomstadt", "name": "Doomstadt", "seed": [500, 560], "labelAt": [490, 552], "w": 1.05, "zone": "north",
-      "biome": "city", "color": "#3f7a45", "category": ["pusat"],
-      "ruler": "Dewa-Kaisar Doom (God Emperor Doom)",
-      "origin": "Ibu kota yang diciptakan Doom sendiri",
-      "series": [
-        { "title": "Secret Wars (2015) #1–9", "creators": "Jonathan Hickman & Esad Ribić" },
-        { "title": "Thors (2015)", "creators": "Jason Aaron & Chris Sprouse" },
-        { "title": "Ghost Racers (2015)", "creators": "Felipe Smith & Juan Gedeon" }
-      ],
-      "characters": ["doom", "sue", "valeria", "franklin", "strange", "thor-corps", "ultimate-thor"],
-      "desc": "Ibu kota Battleworld dan pusat agama Doom. Di sini berdiri Castle Doom, tempat Doom bertakhta sebagai dewa sekaligus kaisar. Dari Doomstadt, Sheriff Strange dan Thor Corps menjaga hukum dan mengadili sengketa antar-Baron. Arena Killiseum juga menjadi hiburan rakyatnya.",
-      "art": "Esad Ribić menggambarkan Doomstadt dengan nuansa lukisan klasik Eropa: menara gotik kehijauan, patung Doom raksasa, dan langit keemasan yang terasa seperti fresko religius. Palet hijau-zamrud dan perunggu menegaskan bahwa kota ini adalah 'kuil' bagi Doom."
-    },
-    {
-      "id": "hala-field", "name": "Hala Field", "seed": [600, 500], "w": 0.42, "zone": "north",
-      "biome": "plains", "color": "#c7a14a", "category": ["pahlawan"],
-      "ruler": "—",
-      "origin": "Pangkalan udara pilot wanita (Banshee Squadron)",
-      "series": [{ "title": "Captain Marvel & the Carol Corps (2015)", "creators": "Kelly Sue DeConnick, Kelly Thompson & David Lopez" }],
-      "characters": ["carol-corps"],
-      "desc": "Lapangan udara tempat Carol Danvers dan skuadron pilotnya bertugas sebagai penjaga langit. Kisah Carol Corps berpusat pada kecurigaan mereka terhadap 'sejarah resmi' Battleworld yang diajarkan Doom.",
-      "art": "Gaya bersih dan cerah ala David Lopez: jet tempur, seragam militer retro, dan langit biru luas yang kontras dengan menara Doomstadt.",
-      "verify": true
-    },
-    {
-      "id": "weirdworld", "name": "Weirdworld", "seed": [170, 870], "w": 1.05, "zone": "north",
-      "biome": "jungle", "color": "#7a4fa3", "category": ["sihir"],
-      "ruler": "Morgan le Fay (penyihir)",
-      "origin": "Dunia fantasi pedang-dan-sihir",
-      "series": [{ "title": "Weirdworld (2015)", "creators": "Jason Aaron & Mike del Mundo" }],
-      "characters": ["arkon", "morgan"],
-      "desc": "Wilayah liar penuh monster, sihir, dan reruntuhan aneh. Arkon dari Polemachus tersesat di sini sambil mencari jalan pulang ke tanah airnya. Weirdworld dikenal sebagai tempat di mana arah dan peta tidak bisa dipercaya.",
-      "art": "Mike del Mundo melukis Weirdworld dengan cat digital yang berkabut dan psikedelik: ungu, magenta, dan hijau beracun, makhluk-makhluk aneh, dan komposisi seperti sampul album rock progresif 70-an."
-    },
-    {
-      "id": "sentinel", "name": "Sentinel Territories", "seed": [400, 905], "w": 1.0, "zone": "north",
-      "biome": "tech", "color": "#8a8f99", "category": ["mutan", "bahaya"],
-      "ruler": "Rezim Sentinel",
-      "origin": "Masa depan 'Days of Future Past'",
-      "series": [{ "title": "Years of Future Past (2015)", "creators": "Marguerite Bennett & Mike Norton" }],
-      "characters": ["kate-pryde"],
-      "desc": "Domain distopia tempat mutan diburu robot Sentinel dan dikurung di kamp. Sisa-sisa X-Men bertahan sebagai gerilyawan, termasuk Kate Pryde dan Colossus beserta anak mereka.",
-      "art": "Warna dingin abu-abu baja dan merah peringatan; siluet Sentinel raksasa mendominasi cakrawala kota yang hancur."
-    },
-    {
-      "id": "apocalypse", "name": "Domain of Apocalypse", "seed": [630, 905], "w": 1.0, "zone": "north",
-      "biome": "wasteland", "color": "#b5652e", "category": ["mutan", "bahaya"],
-      "ruler": "Apocalypse",
-      "origin": "Realitas 'Age of Apocalypse'",
-      "series": [{ "title": "Age of Apocalypse (2015)", "creators": "Fabian Nicieza & Gerardo Sandoval" }],
-      "characters": ["apocalypse"],
-      "desc": "Wilayah yang dikuasai En Sabah Nur, tempat hukum 'yang kuat bertahan' berlaku mutlak. Manusia biasa hidup dalam ketakutan sementara pasukan mutan Apocalypse berpatroli.",
-      "art": "Gaya ekspresif dan tajam: gurun jingga-tembaga, armor biomekanik, dan bayangan tebal ala era 90-an.",
-      "verify": true
-    },
-    {
-      "id": "monarchy-m", "name": "Monarchy of M", "seed": [810, 840], "w": 0.88, "zone": "north",
-      "biome": "city", "color": "#b33a3a", "category": ["mutan"],
-      "ruler": "Raja Magneto",
-      "origin": "Realitas 'House of M'",
-      "series": [{ "title": "House of M (2015)", "creators": "Dennis Hopeless & Marco Failla" }],
-      "characters": ["magneto"],
-      "desc": "Kerajaan tempat mutan menjadi kaum bangsawan dan manusia biasa menjadi warga kelas dua. Intrik keluarga Lehnsherr dan perebutan takhta menjadi inti ceritanya.",
-      "art": "Merah marun dan emas kerajaan; arsitektur megah dengan lambang 'M' di mana-mana.",
-      "verify": true
-    },
-    {
-      "id": "bar-sinister", "name": "Bar Sinister", "seed": [690, 745], "w": 0.8, "zone": "north",
-      "biome": "city", "color": "#5b2a4a", "category": ["mutan"],
-      "ruler": "Baron Mister Sinister",
-      "origin": "Domain eksperimen genetika",
-      "series": [{ "title": "Secret Wars (2015)", "creators": "Jonathan Hickman & Esad Ribić" }, { "title": "Inferno / X-Men tie-in terkait", "creators": "—" }],
-      "characters": ["sinister"],
-      "desc": "Kota bergaya Victoria yang dihuni klon-klon mutan hasil rekayasa Mister Sinister. Sinister adalah salah satu Baron paling licik dan kerap berselisih dengan Baron lain di hadapan Doom.",
-      "art": "Gaya gotik-Victoria: lampu gas, mantel panjang, dan wajah-wajah berpucat dengan berlian merah di dahi.",
-      "verify": true
-    },
-    {
-      "id": "westchester", "name": "Westchester", "seed": [530, 770], "w": 0.68, "zone": "north",
-      "biome": "plains", "color": "#3a6ea5", "category": ["mutan"],
-      "ruler": "—",
-      "origin": "Dunia X-Men '92 (serial animasi 90-an)",
-      "series": [{ "title": "X-Men '92 (2015)", "creators": "Chris Sims & Chad Bowers" }],
-      "characters": ["xmen-92"],
-      "desc": "Domain yang terasa seperti serial animasi X-Men tahun 90-an: tim X-Men klasik bekerja sebagai penegak hukum, lalu menemukan konspirasi di balik program 'rehabilitasi' mutan.",
-      "art": "Warna cerah dan garis tegas meniru sel animasi Saturday-morning: jaket kulit Wolverine, mantel Gambit, dan pose heroik berlebihan."
-    },
-    {
-      "id": "kunlun", "name": "K'un-Lun", "seed": [255, 705], "w": 0.9, "zone": "north",
-      "biome": "mountain", "color": "#c0392b", "category": ["sejarah"],
-      "ruler": "Kaisar Zheng Zu",
-      "origin": "Kekaisaran seni bela diri",
-      "series": [{ "title": "Master of Kung Fu (2015)", "creators": "Haden Blackman & Dalibor Talajić" }],
-      "characters": ["shang-chi"],
-      "desc": "Kekaisaran pegunungan yang diperintah lewat turnamen bela diri. Shang-Chi, putra sang kaisar, hidup sebagai rakyat biasa sampai ia harus menantang ayahnya sendiri.",
-      "art": "Puncak berkabut, kuil berundak merah, dan panel aksi ala film wuxia dengan gerak yang mengalir."
-    },
-    {
-      "id": "arcadia", "name": "Arcadia", "seed": [65, 560], "w": 0.72, "zone": "north", "island": true,
-      "biome": "island", "color": "#2fa59a", "category": ["pahlawan"],
-      "ruler": "Baroness Jennifer Walters (She-Hulk)",
-      "origin": "Pulau surga yang dijaga para pahlawan wanita",
-      "series": [{ "title": "A-Force (2015)", "creators": "G. Willow Wilson, Marguerite Bennett & Jorge Molina" }],
-      "characters": ["she-hulk", "a-force", "singularity", "america-chavez"],
-      "desc": "Pulau tenang yang dilindungi A-Force, tim pahlawan wanita pimpinan She-Hulk. Kedamaian Arcadia terguncang ketika sebuah pelanggaran hukum membuat salah satu anggotanya dibuang ke The Shield, dan makhluk kosmik bernama Singularity muncul.",
-      "art": "Jorge Molina menggambar Arcadia dengan laut toska, pantai cerah, dan kota pulau ala Mediterania; kostum para heroine tampil berwarna dan dinamis."
-    },
-    {
-      "id": "kingjames", "name": "King James' England", "seed": [205, 545], "w": 0.8, "zone": "north",
-      "biome": "forest", "color": "#6b8e3a", "category": ["sejarah", "sihir"],
-      "ruler": "Raja James",
-      "origin": "Realitas Marvel 1602",
-      "series": [{ "title": "1602 Witch Hunter Angela (2015)", "creators": "Marguerite Bennett, Kieron Gillen dkk." }],
-      "characters": ["angela"],
-      "desc": "Inggris era Elizabethan versi Marvel 1602. Angela dan Sera bekerja sebagai pemburu 'Witchbreed' — makhluk-makhluk dari masa depan yang dianggap sihir.",
-      "art": "Ilustrasi bergaya lukisan dan ukiran kayu abad ke-17; beberapa bab menampilkan gaya artis tamu yang berbeda-beda.",
-      "verify": true
-    },
-    {
-      "id": "timely", "name": "Timely", "seed": [275, 395], "w": 0.92, "zone": "north",
-      "biome": "desert", "color": "#c98b4b", "category": ["sejarah"],
-      "ruler": "Wali Kota Wilson Fisk",
-      "origin": "Wild West tahun 1872",
-      "series": [{ "title": "1872 (2015)", "creators": "Gerry Duggan & Nik Virella" }],
-      "characters": ["sheriff-rogers", "red-wolf"],
-      "desc": "Kota koboi berdebu yang dikuasai Wali Kota Fisk yang korup. Sheriff Steve Rogers menegakkan hukum dengan pistol dan prinsip, dibantu Red Wolf.",
-      "art": "Nuansa western sepia: saloon, kuda, topi koboi, dan duel di bawah matahari tengah hari."
-    },
-    {
-      "id": "greenland", "name": "Greenland", "seed": [415, 370], "w": 1.0, "zone": "north",
-      "biome": "toxic", "color": "#5fbf3a", "category": ["hulk", "bahaya"],
-      "ruler": "Tidak jelas — dihuni ribuan Hulk",
-      "origin": "Tanah terpapar radiasi gamma",
-      "series": [{ "title": "Planet Hulk (2015)", "creators": "Sam Humphries & Marc Laming" }],
-      "characters": ["gladiator-cap", "devil-dinosaur"],
-      "desc": "Wilayah terkutuk yang tercemar gamma; hampir semua penghuninya Hulk. Gladiator Steve Rogers dan Devil Dinosaur diutus dari arena Killiseum untuk menembus Greenland demi menyelamatkan sahabatnya.",
-      "art": "Hijau neon menyala, hutan mutan, dan ratusan siluet Hulk; gaya penuh aksi gladiator."
-    },
-    {
-      "id": "newquack", "name": "New Quack City", "seed": [385, 640], "w": 0.5, "zone": "north",
-      "biome": "city", "color": "#e3b23c", "category": ["pahlawan"],
-      "ruler": "—",
-      "origin": "Kota hewan antropomorfik",
-      "series": [{ "title": "Howard the Human (2015)", "creators": "Skottie Young & Jim Mahfood" }],
-      "characters": ["howard-human"],
-      "desc": "Kota parodi film noir yang dihuni hewan berbicara — dan satu-satunya 'manusia' di sana justru Howard. Domain paling absurd dan komedik di Battleworld.",
-      "art": "Gaya kartun liar Jim Mahfood: garis kasar, warna pop, dan suasana noir yang konyol."
-    },
-    {
-      "id": "utopolis", "name": "Utopolis", "seed": [745, 620], "w": 0.9, "zone": "north",
-      "biome": "city", "color": "#2f5fa8", "category": ["pahlawan"],
-      "ruler": "Baron Hyperion",
-      "origin": "Dunia Squadron Sinister",
-      "series": [{ "title": "Squadron Sinister (2015)", "creators": "Marc Guggenheim & Carlos Pacheco" }],
-      "characters": ["hyperion", "nighthawk"],
-      "desc": "Domain yang diperintah Squadron Sinister — tiruan jahat Justice League. Ambisi Hyperion dan Nighthawk memicu perang dengan domain-domain tetangga.",
-      "art": "Carlos Pacheco memakai gaya superhero klasik yang megah: kota futuristis putih-biru dan pose berwibawa."
-    },
-    {
-      "id": "technopolis", "name": "Technopolis", "seed": [865, 690], "w": 0.7, "zone": "north",
-      "biome": "tech", "color": "#c49a2c", "category": ["teknologi"],
-      "ruler": "Baron Tony Stark",
-      "origin": "Dunia tempat semua orang wajib memakai armor",
-      "series": [{ "title": "Armor Wars (2015)", "creators": "James Robinson & Marcio Takara" }],
-      "characters": ["tony-stark", "arno-stark"],
-      "desc": "Wabah misterius memaksa seluruh warga hidup di dalam baju zirah. Persaingan Tony dan Arno Stark berujung pada misteri pembunuhan dan perebutan kekuasaan.",
-      "art": "Kota emas-merah penuh armor ala Iron Man dengan berbagai desain; nuansa steampunk-tech."
-    },
-    {
-      "id": "yinsen", "name": "Yinsen City", "seed": [700, 470], "w": 0.66, "zone": "north",
-      "biome": "city", "color": "#2c8c7a", "category": ["pahlawan"],
-      "ruler": "—",
-      "origin": "Kota yang dinamai dari Ho Yinsen",
-      "series": [{ "title": "Captain Britain and the Mighty Defenders (2015)", "creators": "Al Ewing & Alan Davis" }],
-      "characters": ["faiza"],
-      "desc": "Kota tempat Faiza Hussain menjadi Captain Britain dan memimpin Mighty Defenders melawan tirani yang menindas warganya.",
-      "art": "Alan Davis menampilkan garis bersih klasik dan desain kostum heroik yang rapi.",
-      "verify": true
-    },
-    {
-      "id": "regency", "name": "The Regency", "seed": [830, 520], "w": 0.75, "zone": "north",
-      "biome": "city", "color": "#7d3c98", "category": ["spider"],
-      "ruler": "The Regent (Augustus Roman)",
-      "origin": "Dunia 'Renew Your Vows'",
-      "series": [{ "title": "Amazing Spider-Man: Renew Your Vows (2015)", "creators": "Dan Slott & Adam Kubert" }],
-      "characters": ["peter-mj", "regent"],
-      "desc": "Domain tempat Peter Parker tetap menikah dengan Mary Jane dan punya putri, Annie. The Regent memburu dan menyerap kekuatan para superhero, memaksa Peter memilih antara keluarga dan tanggung jawab.",
-      "art": "Adam Kubert menggambar aksi Spider-Man yang dinamis dengan nuansa kota yang muram dan diawasi."
-    },
-    {
-      "id": "manhattan", "name": "Manhattan", "seed": [560, 375], "w": 0.8, "zone": "north",
-      "biome": "city", "color": "#4a5d78", "category": ["pahlawan"],
-      "ruler": "—",
-      "origin": "Gabungan Manhattan Earth-616 & Ultimate (1610)",
-      "series": [{ "title": "Ultimate End (2015)", "creators": "Brian Michael Bendis & Mark Bagley" }],
-      "characters": ["miles", "ultimates"],
-      "desc": "Pulau kota tempat pahlawan versi utama dan versi Ultimate hidup berdampingan dan saling curiga. Penutup bagi semesta Ultimate yang telah berjalan 15 tahun.",
-      "art": "Mark Bagley — artis legendaris Ultimate Spider-Man — kembali dengan gaya khasnya untuk perpisahan semesta Ultimate."
-    },
-    {
-      "id": "limbo", "name": "Limbo", "seed": [130, 325], "w": 0.74, "zone": "north",
-      "biome": "magic", "color": "#a8323e", "category": ["sihir", "bahaya", "mutan"],
-      "ruler": "Goblin Queen (Madelyne Pryor) — penguasa iblis",
-      "origin": "Dimensi iblis 'Inferno'",
-      "series": [{ "title": "Inferno (2015)", "creators": "Dennis Hopeless & Javier Garrón" }],
-      "characters": ["colossus", "goblin-queen"],
-      "desc": "Wilayah yang dikuasai iblis setelah peristiwa Inferno. Colossus memimpin upaya bertahun-tahun untuk menyelamatkan adiknya, Illyana, dari cengkeraman iblis.",
-      "art": "Merah darah dan oranye api, batu-batu bergigi, dan makhluk iblis yang menyeramkan.",
-      "verify": true
-    },
-    {
-      "id": "killville", "name": "Killville", "seed": [735, 335], "w": 0.62, "zone": "north",
-      "biome": "wasteland", "color": "#8c2f2f", "category": ["bahaya"],
-      "ruler": "—",
-      "origin": "Terinspirasi 'Deadpool Kills the Marvel Universe'",
-      "series": [{ "title": "Domain latar di peta resmi Battleworld", "creators": "—" }],
-      "characters": ["deadpool"],
-      "desc": "Domain kecil yang namanya merujuk realitas tempat Deadpool membantai semesta Marvel. Lebih banyak muncul sebagai nama di peta ketimbang kisah utuh.",
-      "art": "Merah-hitam ala Deadpool, papan nama kota yang dicoret-coret dan humor gelap.",
-      "verify": true
-    },
-    {
-      "id": "spider-island", "name": "Spider-Island", "seed": [945, 430], "w": 0.55, "zone": "north", "island": true,
-      "biome": "island", "color": "#5a3a6e", "category": ["spider", "bahaya"],
-      "ruler": "Spider-Queen",
-      "origin": "Realitas 'Spider-Island' — warga berubah jadi laba-laba",
-      "series": [{ "title": "Spider-Island (2015)", "creators": "Christos Gage & Paco Diaz" }],
-      "characters": ["agent-venom"],
-      "desc": "Pulau tempat hampir semua penghuni berubah menjadi monster laba-laba di bawah Spider-Queen. Agent Venom dan para penyintas berjuang merebut kembali kemanusiaan mereka.",
-      "art": "Ungu gelap dan jaring di setiap sudut; desain monster laba-laba yang menyeramkan.",
-      "verify": true
-    },
-    {
-      "id": "arachnia", "name": "Arachnia", "seed": [860, 330], "w": 0.6, "zone": "north",
-      "biome": "city", "color": "#d1495b", "category": ["spider"],
-      "ruler": "—",
-      "origin": "Kumpulan Spider-hero lintas semesta",
-      "series": [{ "title": "Spider-Verse (2015)", "creators": "Mike Costa & André Araújo" }],
-      "characters": ["spider-gwen", "spider-ham"],
-      "desc": "Domain yang dihuni berbagai versi Spider: Spider-Gwen, Spider-Ham, Spider-Man India, Spider-Punk, dan lainnya, yang menyadari ada yang tidak beres dengan ingatan mereka.",
-      "art": "Gaya indie-modern André Araújo dengan palet pink-tosca; setiap Spider punya desain kostum khas.",
-      "verify": true
-    },
-    {
-      "id": "the-shield", "name": "The Shield", "seed": null, "w": 1, "zone": "shield",
-      "biome": "wall", "color": "#9a9a9a", "category": ["pusat", "bahaya"],
-      "ruler": "Komandan Abigail Brand",
-      "origin": "Tembok raksasa buatan Doom",
-      "series": [{ "title": "Siege (2015)", "creators": "Kieron Gillen & Filipe Andrade" }],
-      "characters": ["brand", "kate-bishop", "thing"],
-      "desc": "Tembok kolosal yang membentang di seluruh selatan Battleworld, memisahkan domain-domain beradab dari Deadlands dan Perfection. Para penjahat dan pelanggar hukum dihukum dengan dikirim ke sini untuk menjaga tembok dari gelombang zombie, Ultron, dan Annihilus.",
-      "art": "Filipe Andrade menggambar Shield dengan anatomi memanjang yang ekspresif: tembok batu tak berujung, prajurit lelah, dan gerombolan musuh di cakrawala."
-    },
-    {
-      "id": "deadlands", "name": "Deadlands", "seed": [330, 105], "w": 1.3, "zone": "south",
-      "biome": "dead", "color": "#4d5a3e", "category": ["bahaya"],
-      "ruler": "Tidak ada — gerombolan zombie",
-      "origin": "Realitas Marvel Zombies",
-      "series": [{ "title": "Marvel Zombies (2015)", "creators": "Simon Spurrier & Kev Walker" }],
-      "characters": ["elsa", "zombies"],
-      "desc": "Tanah mati di balik The Shield, dipenuhi zombie superhero yang lapar. Elsa Bloodstone terdampar di sini dan harus bertahan hidup. Di akhir cerita, pasukan zombie ini berperan dalam pertempuran besar.",
-      "art": "Kev Walker memakai palet kelabu-hijau busuk, langit kusam, dan desain zombie yang mengerikan namun berkarakter."
-    },
-    {
-      "id": "perfection", "name": "Perfection", "seed": [705, 105], "w": 1.2, "zone": "south",
-      "biome": "tech", "color": "#6c7a89", "category": ["bahaya", "teknologi"],
-      "ruler": "Ultron",
-      "origin": "Realitas 'Age of Ultron'",
-      "series": [{ "title": "Age of Ultron vs. Marvel Zombies (2015)", "creators": "James Robinson & Steve Pugh" }],
-      "characters": ["ultron", "hank-pym"],
-      "desc": "Wilayah mekanis di balik Shield yang dikuasai Ultron dan pasukan robotnya. Perfection berperang abadi melawan Deadlands di sebelahnya.",
-      "art": "Logam dingin, garis lurus, dan mata merah menyala; kontras tajam dengan Deadlands yang organik dan membusuk."
+     "title": "Planet Hulk (2015)",
+     "creators": "Sam Humphries & Marc Laming"
     }
-  ],
-  "landmarks": [
-    { "id": "castle-doom", "name": "Castle Doom", "at": [535, 615], "icon": "castle", "domain": "doomstadt",
-      "desc": "Istana sekaligus kuil Dewa-Kaisar Doom. Pusat kekuasaan Battleworld dan lokasi pertarungan terakhir di Secret Wars #9.", "characters": ["doom", "sue", "valeria"] },
-    { "id": "killiseum", "name": "Killiseum", "at": [592, 572], "icon": "arena", "domain": "doomstadt",
-      "desc": "Arena gladiator di Doomstadt. Tempat Steve Rogers bertarung di Planet Hulk dan lokasi balapan maut Ghost Racers.", "characters": ["gladiator-cap"] },
-    { "id": "thor-hall", "name": "Balai Thor Corps", "at": [440, 620], "icon": "hammer", "domain": "doomstadt",
-      "desc": "Markas para Thor — polisi Doom yang berasal dari banyak versi Thor dari berbagai realitas.", "characters": ["thor-corps", "ultimate-thor"], "verify": true },
-    { "id": "sun", "name": "Matahari Battleworld", "at": [500, 985], "icon": "sun", "domain": null,
-      "desc": "Matahari Battleworld bukanlah bintang biasa: ia adalah Johnny Storm (Human Torch) yang 'dijadikan' matahari oleh Doom.", "characters": ["johnny"] },
-    { "id": "underworld", "name": "Bawah Tanah Battleworld", "at": [415, 478], "icon": "core", "domain": null,
-      "desc": "Jauh di bawah permukaan, Molecule Man (Owen Reece) menjadi sumber kekuatan Doom. Black Panther dan Namor menempuh perjalanan ke sini menjelang akhir cerita.", "characters": ["molecule-man", "black-panther", "namor"] },
-    { "id": "shield-gate", "name": "Gerbang The Shield", "at": [500, 245], "icon": "gate", "domain": "the-shield",
-      "desc": "Titik jaga utama di tembok Shield, tempat para tahanan dan prajurit dikirim untuk menghadang serangan dari selatan.", "characters": ["brand"] },
-    { "id": "raft", "name": "Rakit Penyelamat (Life Raft)", "at": [420, 270], "icon": "raft", "domain": null,
-      "desc": "Rakit penyelamat Reed Richards dan kapal Cabal yang membawa para penyintas Earth-616 & Ultimate melewati kehancuran multiverse, lalu terbuka di Battleworld delapan tahun kemudian. Lokasi di peta ini perkiraan.", "characters": ["reed", "black-panther", "star-lord", "miles", "thanos"], "verify": true }
-  ],
-  "events": [
-    { "id": "sw1", "issue": 1, "title": "Incursion Terakhir", "loc": null,
-      "desc": "Earth-616 dan Earth-1610 (Ultimate) bertabrakan. Para pahlawan dan Cabal bertempur di tengah kehancuran, sementara Reed Richards meluncurkan rakit penyelamat. Semua realitas berakhir." },
-    { "id": "sw2", "issue": 2, "title": "Dunia Baru: Battleworld", "loc": "castle-doom",
-      "desc": "Pembaca diperkenalkan dengan Battleworld — domain-domain, para Baron, Thor Corps, dan Doom yang disembah sebagai dewa. Di akhir, rakit penyelamat terbuka." },
-    { "id": "sw3", "issue": 3, "title": "Para Penyintas Muncul", "loc": "raft",
-      "desc": "Para penyintas dari rakit — pahlawan 616 dan Cabal — mulai menjelajahi dunia asing ini dan menarik perhatian Sheriff Strange serta Thor Corps.", "verify": true },
-    { "id": "sw4", "issue": 4, "title": "Kebenaran & Pengkhianatan", "loc": "doomstadt",
-      "desc": "Strange mengumpulkan para penyintas dan mulai mengungkap rahasia Battleworld. Doom menghukum keras siapa pun yang mengancam tatanannya.", "verify": true },
-    { "id": "sw5", "issue": 5, "title": "Asal-usul Battleworld", "loc": "underworld",
-      "desc": "Kilas balik: Doom, Strange, dan Molecule Man menghadapi para Beyonder, lalu Doom merampas kekuatan mereka dan menciptakan Battleworld." },
-    { "id": "sw6", "issue": 6, "title": "Bara Pemberontakan", "loc": "greenland",
-      "desc": "Para pahlawan terpencar ke berbagai domain dan menggalang perlawanan terhadap Doom.", "verify": true },
-    { "id": "sw7", "issue": 7, "title": "Perang Dimulai", "loc": "doomstadt",
-      "desc": "Pasukan pemberontak bergerak, dan para Baron harus memilih berpihak pada Doom atau melawannya.", "verify": true },
-    { "id": "sw8", "issue": 8, "title": "The Shield Bergetar", "loc": "shield-gate",
-      "desc": "Pertempuran menjalar ke The Shield. Kekuatan yang lama tertidur bangkit dan gerombolan dari selatan bergerak.", "verify": true },
-    { "id": "sw9", "issue": 9, "title": "Pertarungan Terakhir", "loc": "castle-doom",
-      "desc": "Black Panther dan Namor menyerang Doomstadt. Molecule Man mengalihkan kekuatan Doom kepada Reed Richards, yang kemudian bersama Franklin dan Valeria membangun kembali multiverse." }
-  ],
-  "characters": {
-    "doom": { "name": "Dewa-Kaisar Doom", "real": "Victor von Doom", "desc": "Penguasa mutlak Battleworld yang merampas kekuatan para Beyonder. Disembah sebagai dewa, menikahi Susan Storm, dan membesarkan Franklin & Valeria." },
-    "sue": { "name": "Susan Storm", "real": "Invisible Woman", "desc": "Permaisuri Doom di Battleworld, tanpa ingatan tentang hidup lamanya bersama Reed." },
-    "valeria": { "name": "Valeria", "real": "Valeria Richards", "desc": "Anak jenius yang menjadi penasihat sains Doom; ia mulai curiga ketika bertemu Reed." },
-    "franklin": { "name": "Franklin", "real": "Franklin Richards", "desc": "Anak Sue yang kekuatan kosmiknya kelak membantu membangun kembali multiverse." },
-    "strange": { "name": "Sheriff Strange", "real": "Stephen Strange", "desc": "Tangan kanan Doom dan penegak hukum Battleworld. Satu-satunya yang tahu kebenaran tentang asal-usul dunia ini." },
-    "thor-corps": { "name": "Thor Corps", "real": "Para Thor", "desc": "Pasukan polisi Doom yang terdiri dari banyak versi Thor dari berbagai realitas." },
-    "ultimate-thor": { "name": "Thor (Ultimate)", "real": "Thor Odinson Earth-1610", "desc": "Detektif Thor Corps dalam seri Thors yang menyelidiki rangkaian pembunuhan misterius." },
-    "molecule-man": { "name": "Molecule Man", "real": "Owen Reece", "desc": "Kunci kekuatan Doom; 'bom' yang digunakan para Beyonder. Bersembunyi di bawah Battleworld." },
-    "reed": { "name": "Mister Fantastic", "real": "Reed Richards (616)", "desc": "Pemimpin penyintas Earth-616 di rakit penyelamat, rival abadi Doom." },
-    "black-panther": { "name": "Black Panther", "real": "T'Challa", "desc": "Raja Wakanda yang memegang peranan kunci di klimaks Secret Wars." },
-    "namor": { "name": "Namor", "real": "Namor McKenzie", "desc": "Raja Atlantis yang bersekutu dengan Black Panther meskipun hubungan mereka penuh dendam." },
-    "star-lord": { "name": "Star-Lord", "real": "Peter Quill", "desc": "Penyintas rakit yang berbaur dengan warga Battleworld." },
-    "miles": { "name": "Spider-Man (Miles)", "real": "Miles Morales", "desc": "Spider-Man dari semesta Ultimate yang selamat; di akhir, ia hidup di Earth-616 yang baru." },
-    "thanos": { "name": "Thanos", "real": "Thanos", "desc": "Anggota Cabal yang selamat dan mencoba menantang Doom." },
-    "johnny": { "name": "Human Torch", "real": "Johnny Storm", "desc": "Dijadikan matahari Battleworld oleh Doom." },
-    "thing": { "name": "The Thing", "real": "Ben Grimm", "desc": "Dalam Secret Wars, Ben Grimm memiliki peran tersembunyi yang berkaitan dengan The Shield.", "verify": true },
-    "carol-corps": { "name": "Carol Corps", "real": "Carol Danvers & Banshee Squadron", "desc": "Skuadron pilot yang dipimpin Captain Marvel di Hala Field." },
-    "arkon": { "name": "Arkon", "real": "Arkon the Magnificent", "desc": "Raja-pejuang Polemachus yang tersesat di Weirdworld." },
-    "morgan": { "name": "Morgan le Fay", "real": "Morgan le Fay", "desc": "Penyihir kuat yang berkuasa di Weirdworld.", "verify": true },
-    "kate-pryde": { "name": "Kate Pryde", "real": "Katherine Pryde", "desc": "Pemimpin perlawanan mutan di Sentinel Territories." },
-    "apocalypse": { "name": "Apocalypse", "real": "En Sabah Nur", "desc": "Mutan purba yang memerintah dengan prinsip 'hanya yang kuat bertahan'." },
-    "magneto": { "name": "Magneto", "real": "Max Eisenhardt", "desc": "Raja Monarchy of M, pemimpin dinasti mutan." },
-    "sinister": { "name": "Mister Sinister", "real": "Nathaniel Essex", "desc": "Baron Bar Sinister, ilmuwan genetika yang licik dan ambisius." },
-    "xmen-92": { "name": "X-Men '92", "real": "Cyclops, Jean, Wolverine, Storm, Gambit, Rogue, Jubilee, Beast", "desc": "Tim X-Men klasik ala serial animasi 90-an." },
-    "shang-chi": { "name": "Shang-Chi", "real": "Shang-Chi", "desc": "Master Kung Fu yang menantang ayahnya, Kaisar Zheng Zu." },
-    "she-hulk": { "name": "She-Hulk", "real": "Jennifer Walters", "desc": "Baroness Arcadia dan pemimpin A-Force." },
-    "a-force": { "name": "A-Force", "real": "Medusa, Dazzler, Nico Minoru, Captain Marvel, dll.", "desc": "Tim pahlawan wanita penjaga Arcadia." },
-    "singularity": { "name": "Singularity", "real": "Singularity", "desc": "Makhluk kosmik muda berwujud portal yang bersahabat dengan Nico Minoru." },
-    "america-chavez": { "name": "America Chavez", "real": "Miss America", "desc": "Anggota A-Force yang dihukum dan dikirim ke The Shield." },
-    "angela": { "name": "Angela", "real": "Aldrif Odinsdottir", "desc": "Pemburu Witchbreed di King James' England, bersama Sera." },
-    "sheriff-rogers": { "name": "Sheriff Rogers", "real": "Steve Rogers (1872)", "desc": "Sheriff jujur kota Timely yang melawan korupsi Wali Kota Fisk." },
-    "red-wolf": { "name": "Red Wolf", "real": "Red Wolf", "desc": "Pejuang Cheyenne yang menjadi sekutu Sheriff Rogers." },
-    "gladiator-cap": { "name": "Steve Rogers (Gladiator)", "real": "Steve Rogers", "desc": "Gladiator Killiseum yang menunggangi Devil Dinosaur ke Greenland." },
-    "devil-dinosaur": { "name": "Devil Dinosaur", "real": "Devil Dinosaur", "desc": "T-Rex merah yang menjadi tunggangan dan sahabat Steve Rogers." },
-    "howard-human": { "name": "Howard the Human", "real": "Howard", "desc": "Detektif 'manusia' di kota yang dihuni hewan-hewan." },
-    "hyperion": { "name": "Hyperion", "real": "Hyperion (Squadron Sinister)", "desc": "Baron Utopolis yang haus kekuasaan." },
-    "nighthawk": { "name": "Nighthawk", "real": "Kyle Richmond", "desc": "Anggota Squadron Sinister yang licik." },
-    "tony-stark": { "name": "Tony Stark", "real": "Tony Stark", "desc": "Baron Technopolis." },
-    "arno-stark": { "name": "Arno Stark", "real": "Arno Stark", "desc": "Saudara Tony yang menyelidiki misteri di Technopolis." },
-    "faiza": { "name": "Captain Britain", "real": "Faiza Hussain", "desc": "Pemimpin Mighty Defenders di Yinsen City." },
-    "peter-mj": { "name": "Peter & Mary Jane", "real": "Peter Parker, Mary Jane, Annie", "desc": "Keluarga Parker di dunia Renew Your Vows." },
-    "regent": { "name": "The Regent", "real": "Augustus Roman", "desc": "Diktator yang menyerap kekuatan para superhero." },
-    "ultimates": { "name": "Ultimates", "real": "Pahlawan Earth-1610", "desc": "Para pahlawan semesta Ultimate yang hidup berdampingan dengan versi 616." },
-    "colossus": { "name": "Colossus", "real": "Piotr Rasputin", "desc": "Berjuang menyelamatkan adiknya, Illyana, dari Limbo." },
-    "goblin-queen": { "name": "Goblin Queen", "real": "Madelyne Pryor", "desc": "Ratu iblis dalam kisah Inferno.", "verify": true },
-    "deadpool": { "name": "Deadpool", "real": "Wade Wilson", "desc": "Tentara bayaran banyak bicara; namanya terkait domain Killville." },
-    "agent-venom": { "name": "Agent Venom", "real": "Flash Thompson", "desc": "Pemimpin penyintas di Spider-Island." },
-    "spider-gwen": { "name": "Spider-Gwen", "real": "Gwen Stacy", "desc": "Spider-Woman dari Earth-65, penghuni Arachnia." },
-    "spider-ham": { "name": "Spider-Ham", "real": "Peter Porker", "desc": "Spider babi kartun yang lucu namun berani." },
-    "brand": { "name": "Abigail Brand", "real": "Abigail Brand", "desc": "Komandan The Shield yang keras dan pragmatis." },
-    "kate-bishop": { "name": "Kate Bishop", "real": "Hawkeye", "desc": "Salah satu pembela Shield dalam seri Siege." },
-    "elsa": { "name": "Elsa Bloodstone", "real": "Elsa Bloodstone", "desc": "Pemburu monster yang terdampar di Deadlands." },
-    "zombies": { "name": "Marvel Zombies", "real": "Superhero zombie", "desc": "Gerombolan pahlawan yang telah menjadi zombie lapar." },
-    "ultron": { "name": "Ultron", "real": "Ultron", "desc": "AI pembunuh yang menguasai Perfection." },
-    "hank-pym": { "name": "Hank Pym", "real": "Henry Pym", "desc": "Pencipta Ultron yang terjebak dalam perang Perfection vs Deadlands." }
+   ],
+   "characters": [
+    "gladiator-cap",
+    "devil-dinosaur",
+    "doc-green",
+    "red-king"
+   ],
+   "desc": "Domain terbesar di Battleworld. Bom gamma A.I.M. mengubahnya menjadi tanah tandus yang dikuasai berbagai jenis Hulk. Doom mengirim gladiator Steve Rogers (The Captain) dan T. rex-nya, The Devil, untuk membunuh Red King yang menawan Bucky. Doc Green menjadi pemandu mereka.",
+   "art": "Hijau neon menyala, hutan mutan, dan ratusan siluet Hulk; gaya penuh aksi gladiator.",
+   "no": 1,
+   "wiki": "Greenland_(Battleworld)"
   },
-  "sources": [
-    { "label": "Marvel Fandom — Battleworld", "url": "https://marvel.fandom.com/wiki/Battleworld" },
-    { "label": "Marvel Fandom — Battleworld (Latverion)", "url": "https://marvel.fandom.com/wiki/Battleworld_(Latverion)" },
-    { "label": "YouTube — video referensi Battleworld", "url": "https://youtu.be/3FQRDW3IaZ4" },
-    { "label": "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)", "url": "https://www.marvel.com/comics/series/36528/marvel_super_heroes_secret_wars_battleworld_2023_2024" }
-  ]
+  {
+   "id": "dystopia",
+   "name": "Dystopia",
+   "zone": "north",
+   "biome": "wasteland",
+   "color": "#5b7f3a",
+   "category": [
+    "hulk",
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui (dulu Maestro)",
+   "origin": "Masa depan suram yang dikuasai Maestro",
+   "series": [
+    {
+     "title": "Future Imperfect (2015)",
+     "creators": "Peter David & Greg Land"
+    }
+   ],
+   "characters": [
+    "maestro",
+    "thing-rebel",
+    "ruby-summers"
+   ],
+   "desc": "Maestro — Hulk tua yang kejam — memerintah kota ini dengan tangan besi dan membuang para pembangkang ke Greenland di sebelahnya. Perlawanan datang dari kelompok Rebels pimpinan The Thing, yang menampung orang-orang buangan. Di luar kota terbentang gurun mati bernama The Wastes.",
+   "art": "Kota reruntuhan bertembok dengan istana hijau Maestro menjulang di tengahnya, dikelilingi gurun kering.",
+   "no": 2,
+   "wiki": "Dystopia_(Battleworld)"
+  },
+  {
+   "id": "apocalypse",
+   "name": "Domain of Apocalypse",
+   "zone": "north",
+   "biome": "wasteland",
+   "color": "#b5652e",
+   "category": [
+    "mutan",
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui (dulu Apocalypse)",
+   "origin": "Realitas 'Age of Apocalypse'",
+   "series": [
+    {
+     "title": "Age of Apocalypse (2015)",
+     "creators": "Fabian Nicieza & Gerardo Sandoval"
+    }
+   ],
+   "characters": [
+    "apocalypse"
+   ],
+   "desc": "Dulu beberapa kerajaan milik para Horsemen, kini semuanya takluk pada Apocalypse. Karena Doom melarangnya menyerang tetangga, ia menekan domainnya sendiri lebih keras lagi. Cypher diburu karena mengetahui rahasia virus yang bisa memusnahkan seluruh mutan, sementara X-Men pimpinan Magneto melawan. Wilayahnya membentang melewati tepi peta: barat dan timur sebenarnya menyambung.",
+   "art": "Gaya ekspresif dan tajam: gurun jingga-tembaga, armor biomekanik, dan bayangan tebal ala era 90-an.",
+   "no": 3,
+   "wiki": "Domain_of_Apocalypse"
+  },
+  {
+   "id": "egyptia",
+   "name": "Egyptia",
+   "zone": "north",
+   "biome": "desert",
+   "color": "#d8b24a",
+   "category": [
+    "mutan",
+    "sihir"
+   ],
+   "ruler": "Dewi Khonshu",
+   "origin": "Mesir kuno yang diperintah dewi bulan",
+   "series": [
+    {
+     "title": "Secret Wars Journal (2015) #1",
+     "creators": "Matthew Rosenberg & Luca Pizzari"
+    }
+   ],
+   "characters": [
+    "khonshu"
+   ],
+   "desc": "Domain yang terbelah menjadi kerajaan atas dan bawah. Di kerajaan bawah, mutan diperbudak untuk membangun piramida bagi Khonshu. Wolverine dan kawan-kawannya merencanakan pembunuhan sang dewi, tetapi malah diubah menjadi manusia serigala. Black Panther dan Namor juga sempat terdampar di sini.",
+   "art": "Piramida, kuil, dan malam purnama di tepi Sungai Nil.",
+   "no": 4,
+   "wiki": "Egyptia"
+  },
+  {
+   "id": "technopolis",
+   "name": "Technopolis",
+   "zone": "north",
+   "biome": "tech",
+   "color": "#c49a2c",
+   "category": [
+    "teknologi"
+   ],
+   "ruler": "Baroness Kiri Oshiro (dulu Howard Stark, lalu Tony & Pepper Stark)",
+   "origin": "Dunia tempat semua orang wajib memakai armor",
+   "series": [
+    {
+     "title": "Armor Wars (2015)",
+     "creators": "James Robinson & Marcio Takara"
+    }
+   ],
+   "characters": [
+    "tony-stark",
+    "arno-stark"
+   ],
+   "desc": "Wabah misterius memaksa seluruh warga hidup di dalam baju zirah. Persaingan Tony dan Arno Stark berujung pada misteri pembunuhan dan perebutan kekuasaan.",
+   "art": "Kota emas-merah penuh armor ala Iron Man dengan berbagai desain; nuansa steampunk-tech.",
+   "no": 5,
+   "wiki": "Technopolis"
+  },
+  {
+   "id": "valley-doom",
+   "name": "Valley of Doom",
+   "zone": "north",
+   "biome": "desert",
+   "color": "#c98b4b",
+   "category": [
+    "sejarah"
+   ],
+   "ruler": "Gubernur Roxxon",
+   "origin": "Wild West tahun 1872",
+   "series": [
+    {
+     "title": "1872 (2015)",
+     "creators": "Gerry Duggan & Nik Virella"
+    }
+   ],
+   "characters": [
+    "sheriff-rogers",
+    "red-wolf"
+   ],
+   "desc": "Lembah koboi berdebu dengan kota Timely sebagai pusat ceritanya. Sheriff Steve Rogers menegakkan hukum di tengah cengkeraman Wali Kota Wilson Fisk dan perusahaan Roxxon, pemilik bendungan dan tambang perak, dibantu Red Wolf.",
+   "art": "Nuansa western sepia: saloon, kuda, topi koboi, dan duel di bawah matahari tengah hari.",
+   "no": 6,
+   "wiki": "Valley_of_Doom"
+  },
+  {
+   "id": "spider-island",
+   "name": "Spider-Island",
+   "zone": "north",
+   "biome": "island",
+   "color": "#5a3a6e",
+   "category": [
+    "spider",
+    "bahaya"
+   ],
+   "ruler": "Baron Spider-Man (dulu Spider-Queen)",
+   "origin": "Realitas 'Spider-Island' — warga berubah jadi laba-laba",
+   "series": [
+    {
+     "title": "Spider-Island (2015)",
+     "creators": "Christos Gage & Paco Diaz"
+    }
+   ],
+   "characters": [
+    "agent-venom"
+   ],
+   "desc": "Pulau tempat hampir semua penghuni berubah menjadi monster laba-laba di bawah Spider-Queen. Agent Venom dan para penyintas berjuang merebut kembali kemanusiaan mereka.",
+   "art": "Ungu gelap dan jaring di setiap sudut; desain monster laba-laba yang menyeramkan.",
+   "no": 7,
+   "wiki": "Spider-Island_(Battleworld)"
+  },
+  {
+   "id": "regency",
+   "name": "The Regency",
+   "zone": "north",
+   "biome": "city",
+   "color": "#7d3c98",
+   "category": [
+    "spider"
+   ],
+   "ruler": "Tidak diketahui (dulu Regent)",
+   "origin": "Dunia 'Renew Your Vows'",
+   "series": [
+    {
+     "title": "Amazing Spider-Man: Renew Your Vows (2015)",
+     "creators": "Dan Slott & Adam Kubert"
+    }
+   ],
+   "characters": [
+    "peter-mj",
+    "regent"
+   ],
+   "desc": "Domain tempat Peter Parker tetap menikah dengan Mary Jane dan punya putri, Annie. The Regent memburu dan menyerap kekuatan para superhero, memaksa Peter memilih antara keluarga dan tanggung jawab.",
+   "art": "Adam Kubert menggambar aksi Spider-Man yang dinamis dengan nuansa kota yang muram dan diawasi.",
+   "no": 8,
+   "wiki": "Regency"
+  },
+  {
+   "id": "kingjames",
+   "name": "King James' England",
+   "zone": "north",
+   "biome": "forest",
+   "color": "#6b8e3a",
+   "category": [
+    "sejarah",
+    "sihir"
+   ],
+   "ruler": "Raja Charles I (dulu Raja James)",
+   "origin": "Realitas Marvel 1602",
+   "series": [
+    {
+     "title": "1602 Witch Hunter Angela (2015)",
+     "creators": "Marguerite Bennett, Kieron Gillen dkk."
+    }
+   ],
+   "characters": [
+    "angela"
+   ],
+   "desc": "Inggris era Elizabethan versi Marvel 1602. Angela dan Sera bekerja sebagai pemburu 'Witchbreed' — makhluk-makhluk dari masa depan yang dianggap sihir.",
+   "art": "Ilustrasi bergaya lukisan dan ukiran kayu abad ke-17; beberapa bab menampilkan gaya artis tamu yang berbeda-beda.",
+   "no": 9,
+   "wiki": "King_James'_England"
+  },
+  {
+   "id": "weirdworld",
+   "name": "Weirdworld",
+   "zone": "north",
+   "biome": "jungle",
+   "color": "#7a4fa3",
+   "category": [
+    "sihir"
+   ],
+   "ruler": "Witch Queen le Fay (Morgan le Fay)",
+   "origin": "Dunia fantasi pedang-dan-sihir",
+   "series": [
+    {
+     "title": "Weirdworld (2015)",
+     "creators": "Jason Aaron & Mike del Mundo"
+    }
+   ],
+   "characters": [
+    "arkon",
+    "morgan"
+   ],
+   "desc": "Wilayah liar penuh monster, sihir, dan reruntuhan aneh. Arkon dari Polemachus tersesat di sini sambil mencari jalan pulang ke tanah airnya. Weirdworld dikenal sebagai tempat di mana arah dan peta tidak bisa dipercaya.",
+   "art": "Mike del Mundo melukis Weirdworld dengan cat digital yang berkabut dan psikedelik: ungu, magenta, dan hijau beracun, makhluk-makhluk aneh, dan komposisi seperti sampul album rock progresif 70-an.",
+   "no": 10
+  },
+  {
+   "id": "kunlun",
+   "name": "K'un-Lun",
+   "zone": "north",
+   "biome": "mountain",
+   "color": "#c0392b",
+   "category": [
+    "sejarah"
+   ],
+   "ruler": "Kaisar Shang-Chi (dulu Kaisar Zheng Zu)",
+   "origin": "Kekaisaran seni bela diri",
+   "series": [
+    {
+     "title": "Master of Kung Fu (2015)",
+     "creators": "Haden Blackman & Dalibor Talajić"
+    }
+   ],
+   "characters": [
+    "shang-chi"
+   ],
+   "desc": "Kekaisaran pegunungan yang diperintah lewat turnamen bela diri. Shang-Chi, putra sang kaisar, hidup sebagai rakyat biasa sampai ia harus menantang ayahnya sendiri.",
+   "art": "Puncak berkabut, kuil berundak merah, dan panel aksi ala film wuxia dengan gerak yang mengalir.",
+   "no": 11
+  },
+  {
+   "id": "utopolis",
+   "name": "Utopolis",
+   "zone": "north",
+   "biome": "city",
+   "color": "#2f5fa8",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Tidak diketahui (dulu Raja Hyperion)",
+   "origin": "Dunia Squadron Sinister",
+   "series": [
+    {
+     "title": "Squadron Sinister (2015)",
+     "creators": "Marc Guggenheim & Carlos Pacheco"
+    }
+   ],
+   "characters": [
+    "hyperion",
+    "nighthawk"
+   ],
+   "desc": "Domain yang diperintah Squadron Sinister — tiruan jahat Justice League. Ambisi Hyperion dan Nighthawk memicu perang dengan domain-domain tetangga.",
+   "art": "Carlos Pacheco memakai gaya superhero klasik yang megah: kota futuristis putih-biru dan pose berwibawa.",
+   "no": 12,
+   "wiki": "Utopolis"
+  },
+  {
+   "id": "new-mars",
+   "name": "New Mars",
+   "zone": "north",
+   "biome": "desert",
+   "color": "#d9a441",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Belum banyak diketahui",
+   "series": [
+    {
+     "title": "Inhumans: Attilan Rising (2015)",
+     "creators": "Charles Soule & John Timms"
+    }
+   ],
+   "characters": [
+    "black-bolt",
+    "medusa"
+   ],
+   "desc": "Sedikit yang diketahui tentang domain ini. Kelompok pemberontak Voice Unheard memakainya sebagai jalan rahasia menuju Warzone untuk mengantar obat-obatan. Di sini mereka dicegat Ratu Medusa, dan Black Bolt menyerahkan diri demi kebebasan rekan-rekannya.",
+   "art": "Dataran berwarna karat yang mengingatkan pada permukaan Mars.",
+   "no": 13,
+   "wiki": "New_Mars"
+  },
+  {
+   "id": "doomgard",
+   "name": "Doomgard",
+   "zone": "north",
+   "biome": "mountain",
+   "color": "#3f9a6a",
+   "category": [
+    "pusat"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Markas para Thor",
+   "series": [
+    {
+     "title": "Thors (2015)",
+     "creators": "Jason Aaron & Chris Sprouse"
+    },
+    {
+     "title": "Secret Wars (2015) #1–9",
+     "creators": "Jonathan Hickman & Esad Ribić"
+    }
+   ],
+   "characters": [
+    "thor-corps",
+    "ultimate-thor"
+   ],
+   "desc": "Tempat Thor Corps, polisi Battleworld, beroperasi. Calon dari berbagai domain diuji di balainya: siapa yang sanggup mengangkat Mjolnir menjadi Thor baru. Dari sini Ultimate Thor (Thorlief) menyelidiki pembunuhan berantai yang semua korbannya ternyata versi lain dari Jane Foster.",
+   "art": "Balai-balai Nordik megah bercampur suasana kantor polisi ala drama detektif.",
+   "no": 14,
+   "wiki": "Doomgard"
+  },
+  {
+   "id": "higher-avalon",
+   "name": "Higher Avalon",
+   "zone": "north",
+   "biome": "forest",
+   "color": "#7f86d6",
+   "category": [
+    "pahlawan",
+    "sihir"
+   ],
+   "ruler": "Baron Brian Braddock (dulu Jamie Braddock)",
+   "origin": "Negeri keluarga Braddock",
+   "series": [
+    {
+     "title": "Secret Wars (2015) #1–9",
+     "creators": "Jonathan Hickman & Esad Ribić"
+    }
+   ],
+   "characters": [
+    "brian-braddock",
+    "jamie-braddock"
+   ],
+   "desc": "Brian Braddock menuduh Mister Sinister bersekongkol dengan Raja Hyperion. Dalam persidangan di Doomstadt terungkap bahwa pengkhianatnya justru Jamie, saudaranya sendiri. Jamie dibuang ke The Shield dan Brian naik menjadi Baron.",
+   "art": "Negeri ksatria hijau dengan nuansa legenda Arthurian.",
+   "no": 15,
+   "wiki": "Higher_Avalon"
+  },
+  {
+   "id": "arachnia",
+   "name": "Arachnia",
+   "zone": "north",
+   "biome": "city",
+   "color": "#d1495b",
+   "category": [
+    "spider"
+   ],
+   "ruler": "Tidak diketahui (dulu Wali Kota Norman Osborn)",
+   "origin": "Kumpulan Spider-hero lintas semesta",
+   "series": [
+    {
+     "title": "Spider-Verse (2015)",
+     "creators": "Mike Costa & André Araújo"
+    }
+   ],
+   "characters": [
+    "spider-gwen",
+    "spider-ham"
+   ],
+   "desc": "New York yang mirip Earth-616, tetapi Spider-Man menghilang setelah Gwen Stacy tewas dan pembunuhnya, Norman Osborn, menjadi wali kota. Beberapa pahlawan laba-laba dari dunia lain — Gwen Stacy, Spider-Ham, Pavitr Prabhakar, Anya Corazon, Billy Braddock — hidup di sini dengan ingatan samar tentang masa lalu mereka.",
+   "art": "Gaya indie-modern André Araújo dengan palet pink-tosca; setiap Spider punya desain kostum khas.",
+   "no": 16,
+   "wiki": "Arachnia"
+  },
+  {
+   "id": "marville",
+   "name": "Marville",
+   "zone": "north",
+   "biome": "city",
+   "color": "#7fd0a8",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Kota versi cilik para pahlawan",
+   "series": [
+    {
+     "title": "Giant-Size Little Marvel: AVX (2015)",
+     "creators": "Skottie Young"
+    }
+   ],
+   "characters": [
+    "little-avx"
+   ],
+   "desc": "Penghuninya versi anak-anak dari Avengers dan X-Men yang selalu berlomba: jualan makanan, main bola, sampai berebut dua anak kembar baru, Zachary dan Zoe. Ujungnya selalu sama: berkelahi.",
+   "art": "Kartun Skottie Young: kepala besar, ekspresi heboh, warna ceria.",
+   "no": 17,
+   "wiki": "Marville"
+  },
+  {
+   "id": "agamotto",
+   "name": "The Hidden Isle of Agamotto",
+   "zone": "north",
+   "biome": "magic",
+   "color": "#e8d44d",
+   "category": [
+    "sihir",
+    "pusat"
+   ],
+   "ruler": "Tidak diketahui (dulu Sheriff Strange)",
+   "origin": "Sanctum Sanctorum rahasia Strange",
+   "series": [
+    {
+     "title": "Secret Wars (2015) #1–9",
+     "creators": "Jonathan Hickman & Esad Ribić"
+    }
+   ],
+   "characters": [
+    "strange",
+    "reed",
+    "black-panther",
+    "namor"
+   ],
+   "desc": "Pulau rahasia tempat Sheriff Strange mengenang Earth-616 yang hilang. Di sini ia menyimpan rakit penyelamat berisi para penyintas 616, dan di sini pula Black Panther dan Namor kelak mengambil Siege Courageous dan Infinity Gauntlet peninggalannya.",
+   "art": "Pulau kecil penuh artefak dan cahaya mistis di dekat pantai Doomstadt.",
+   "no": 18,
+   "wiki": "Isle_of_Agamotto"
+  },
+  {
+   "id": "doomstadt",
+   "name": "Doomstadt",
+   "zone": "north",
+   "biome": "city",
+   "color": "#3f7a45",
+   "category": [
+    "pusat"
+   ],
+   "ruler": "Dewa-Kaisar Doom (God Emperor Doom)",
+   "origin": "Ibu kota yang diciptakan Doom sendiri",
+   "series": [
+    {
+     "title": "Secret Wars (2015) #1–9",
+     "creators": "Jonathan Hickman & Esad Ribić"
+    },
+    {
+     "title": "Thors (2015)",
+     "creators": "Jason Aaron & Chris Sprouse"
+    },
+    {
+     "title": "Ghost Racers (2015)",
+     "creators": "Felipe Smith & Juan Gedeon"
+    }
+   ],
+   "characters": [
+    "doom",
+    "sue",
+    "valeria",
+    "franklin",
+    "strange",
+    "thor-corps",
+    "ultimate-thor"
+   ],
+   "desc": "Ibu kota Battleworld dan pusat agama Doom. Di sini berdiri Castle Doom, tempat Doom bertakhta sebagai dewa sekaligus kaisar. Dari Doomstadt, Sheriff Strange dan Thor Corps menjaga hukum dan mengadili sengketa antar-Baron. Arena Killiseum juga menjadi hiburan rakyatnya.",
+   "art": "Esad Ribić menggambarkan Doomstadt dengan nuansa lukisan klasik Eropa: menara gotik kehijauan, patung Doom raksasa, dan langit keemasan yang terasa seperti fresko religius. Palet hijau-zamrud dan perunggu menegaskan bahwa kota ini adalah 'kuil' bagi Doom.",
+   "no": 19
+  },
+  {
+   "id": "manhattan",
+   "name": "Manhattan",
+   "zone": "north",
+   "biome": "city",
+   "color": "#4a5d78",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Baron Black Bolt (dulu Ratu Medusa)",
+   "origin": "Gabungan Manhattan Earth-616 & Ultimate (1610)",
+   "series": [
+    {
+     "title": "Ultimate End (2015)",
+     "creators": "Brian Michael Bendis & Mark Bagley"
+    },
+    {
+     "title": "Inhumans: Attilan Rising (2015)",
+     "creators": "Charles Soule & John Timms"
+    }
+   ],
+   "characters": [
+    "black-bolt",
+    "medusa",
+    "miles",
+    "ultimates"
+   ],
+   "desc": "Pulau kota tempat pahlawan versi utama dan versi Ultimate hidup berdampingan dan saling curiga. Penutup bagi semesta Ultimate yang telah berjalan 15 tahun.",
+   "art": "Mark Bagley — artis legendaris Ultimate Spider-Man — kembali dengan gaya khasnya untuk perpisahan semesta Ultimate.",
+   "no": 20,
+   "wiki": "Kingdom_of_Manhattan"
+  },
+  {
+   "id": "city",
+   "name": "The City",
+   "zone": "north",
+   "biome": "city",
+   "color": "#c9a37a",
+   "category": [
+    "pahlawan",
+    "teknologi"
+   ],
+   "ruler": "Beberapa Baron: Korvac, Simon Williams, Ho Yinsen, Big Boss Hill",
+   "origin": "Gabungan beberapa kota-domain",
+   "series": [
+    {
+     "title": "Korvac Saga (2015)",
+     "creators": "Dan Abnett & Otto Schmidt"
+    },
+    {
+     "title": "Captain Britain and the Mighty Defenders (2015)",
+     "creators": "Al Ewing & Alan Davis"
+    }
+   ],
+   "characters": [
+    "korvac",
+    "wonder-man",
+    "faiza"
+   ],
+   "desc": "Satu nomor di peta, tetapi isinya beberapa domain: Forest Hills milik Baron Korvac, Holy Wood milik Wonder Man, Yinsen City yang damai, dan Mondo City yang represif. Forest Hills dan Holy Wood dihancurkan para Thor, sedangkan Yinsen City dan Mondo City akhirnya bersatu setelah kisah Captain Britain Faiza Hussain.",
+   "art": "Dari pinggiran kota rapi sampai kota penegak hukum bergaya fiksi ilmiah Inggris.",
+   "no": 21,
+   "wiki": "City_(Battleworld)"
+  },
+  {
+   "id": "warzone",
+   "name": "The Warzone",
+   "zone": "north",
+   "biome": "wasteland",
+   "color": "#3d8f5f",
+   "category": [
+    "pahlawan",
+    "bahaya"
+   ],
+   "ruler": "Baroness She-Hulk (dulu Presiden Tony Stark)",
+   "origin": "Civil War yang tidak pernah berakhir",
+   "series": [
+    {
+     "title": "Civil War (2015)",
+     "creators": "Charles Soule & Leinil Francis Yu"
+    }
+   ],
+   "characters": [
+    "stark-cw",
+    "rogers-cw"
+   ],
+   "desc": "Amerika yang terbelah dua. Ledakan di Penjara 42 menewaskan 15 juta orang di St. Louis, dan sejak itu perang saudara tidak pernah selesai. The Iron di timur dipimpin Presiden Stark, The Blue di barat dipimpin Jenderal Rogers. Di antaranya menganga jurang yang disebut The Divide.",
+   "art": "Kota industri futuristis di satu sisi, wilayah tandus bebas di sisi lain, dipisahkan jurang.",
+   "no": 22,
+   "wiki": "Warzone_(Battleworld)"
+  },
+  {
+   "id": "newquack",
+   "name": "New Quack City",
+   "zone": "north",
+   "biome": "city",
+   "color": "#e3b23c",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Kota hewan antropomorfik",
+   "series": [
+    {
+     "title": "Howard the Human (2015)",
+     "creators": "Skottie Young & Jim Mahfood"
+    }
+   ],
+   "characters": [
+    "howard-human"
+   ],
+   "desc": "Kota parodi film noir yang dihuni hewan berbicara — dan satu-satunya 'manusia' di sana justru Howard. Domain paling absurd dan komedik di Battleworld.",
+   "art": "Gaya kartun liar Jim Mahfood: garis kasar, warna pop, dan suasana noir yang konyol.",
+   "no": 23,
+   "wiki": "New_Quack_City"
+  },
+  {
+   "id": "far-east",
+   "name": "The Far East",
+   "zone": "north",
+   "biome": "jungle",
+   "color": "#8a6a4f",
+   "category": [
+    "sejarah"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Asia era petualangan pesawat baling-baling",
+   "series": [
+    {
+     "title": "Where Monsters Dwell (2015)",
+     "creators": "Garth Ennis & Russell Braun"
+    }
+   ],
+   "characters": [
+    "karl-kaufman",
+    "clemmie"
+   ],
+   "desc": "Domain bernuansa Asia tempat pilot Karl Kaufmann bertemu Clementine Franklin-Cox, penumpang yang ketinggalan kereta ke Singapura. Penerbangan mereka diterjang badai dan jatuh di Valley of Flame.",
+   "art": "Pelabuhan ramai, rimba, dan pesawat Bristol tua.",
+   "no": 24,
+   "wiki": "Far_East_(Battleworld)"
+  },
+  {
+   "id": "valley-flame",
+   "name": "Valley of Flame",
+   "zone": "north",
+   "biome": "jungle",
+   "color": "#5a55a8",
+   "category": [
+    "sejarah",
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Rimba prasejarah",
+   "series": [
+    {
+     "title": "Where Monsters Dwell (2015)",
+     "creators": "Garth Ennis & Russell Braun"
+    }
+   ],
+   "characters": [
+    "karl-kaufman",
+    "clemmie",
+    "devil-dinosaur"
+   ],
+   "desc": "Rimba purba penuh dinosaurus. Karl dan Clemmie diserang kawanan Pteranodon, dikejar Tyrannosaurus, lalu ditangkap suku Amazon. Clemmie diterima sebagai anggota suku, sedangkan nasib Karl jauh lebih buruk.",
+   "art": "Komik petualangan rimba gaya lama dengan humor gelap Garth Ennis.",
+   "no": 25,
+   "wiki": "Valley_of_Flame"
+  },
+  {
+   "id": "hydra-empire",
+   "name": "The Hydra Empire",
+   "zone": "north",
+   "biome": "city",
+   "color": "#d97b2b",
+   "category": [
+    "bahaya"
+   ],
+   "ruler": "United Confederacy of Hydra (Arnim Zola)",
+   "origin": "Dunia yang dimenangkan Hydra",
+   "series": [
+    {
+     "title": "Hail Hydra (2015)",
+     "creators": "Rick Remender & Roland Boschi"
+    }
+   ],
+   "characters": [
+    "nomad",
+    "leopold-zola"
+   ],
+   "desc": "Kota yang sejak awal didirikan Hydra. Nomad (Ian Rogers) tiba lewat Infinite Elevator, menyelamatkan tahanan dari pabrik manusia, lalu berhadapan dengan Captain Hydra, Leopold Zola, yang ternyata versi lain dari dirinya sendiri.",
+   "art": "New York dengan spanduk tengkorak-gurita dan patroli jetpack.",
+   "no": 26,
+   "wiki": "Hydra_Empire"
+  },
+  {
+   "id": "nueva-2099",
+   "name": "2099",
+   "zone": "north",
+   "biome": "tech",
+   "color": "#a07a5a",
+   "category": [
+    "teknologi",
+    "spider"
+   ],
+   "ruler": "Baron Miguel Stone (dulu Tyler Stone)",
+   "origin": "Nueva York tahun 2099",
+   "series": [
+    {
+     "title": "Secret Wars 2099 (2015)",
+     "creators": "Peter David & Will Sliney"
+    }
+   ],
+   "characters": [
+    "miguel-stone",
+    "cap-2099"
+   ],
+   "desc": "Kota masa depan yang dikendalikan perusahaan Alchemax. Avengers 2099 bekerja untuk Alchemax, sedangkan Defenders menolak dan otomatis dianggap kriminal. Keduanya harus bersiap menghadapi kedatangan makhluk yang disebut Dweller.",
+   "art": "Menara neon dan mobil terbang khas lini Marvel 2099.",
+   "no": 27,
+   "wiki": "2099_(Battleworld)"
+  },
+  {
+   "id": "hala-field",
+   "name": "Hala Field",
+   "zone": "north",
+   "biome": "plains",
+   "color": "#c7a14a",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Baroness Jacqueline Cochran",
+   "origin": "Pangkalan udara pilot wanita (Banshee Squadron)",
+   "series": [
+    {
+     "title": "Captain Marvel & the Carol Corps (2015)",
+     "creators": "Kelly Sue DeConnick, Kelly Thompson & David Lopez"
+    }
+   ],
+   "characters": [
+    "carol-corps"
+   ],
+   "desc": "Pangkalan Banshee Squadron yang dipimpin Captain Marvel. Setelah diperintah menembak jatuh sebuah kapal, Carol menemukan penyintasnya manusia, Jim Rhodes dari Limbo. Ia mulai meragukan Doom dan bersama pasukannya merancang pesawat yang sanggup terbang melampaui langit Battleworld.",
+   "art": "Gaya bersih dan cerah ala David Lopez: jet tempur, seragam militer retro, dan langit biru luas yang kontras dengan menara Doomstadt.",
+   "no": 28,
+   "wiki": "Hala_Field"
+  },
+  {
+   "id": "monarchy-m",
+   "name": "Monarchy of M",
+   "zone": "north",
+   "biome": "city",
+   "color": "#b33a3a",
+   "category": [
+    "mutan"
+   ],
+   "ruler": "Raja Erik Magnus (Magneto), sempat direbut Pietro Magnus",
+   "origin": "Realitas 'House of M'",
+   "series": [
+    {
+     "title": "House of M (2015)",
+     "creators": "Dennis Hopeless & Marco Failla"
+    }
+   ],
+   "characters": [
+    "magneto"
+   ],
+   "desc": "Kerajaan mutan yang dibangun Erik Magnus setelah merebutnya dari manusia. Red Guard menumpas Human Resistance Movement, tetapi ancaman terbesar datang dari dalam: Pangeran Pietro bersekutu dengan Namor dari Atlantis untuk menyerang House of Magnus.",
+   "art": "Merah marun dan emas kerajaan; arsitektur megah dengan lambang 'M' di mana-mana.",
+   "no": 29,
+   "wiki": "Monarchy_of_M"
+  },
+  {
+   "id": "sentinel",
+   "name": "Sentinel Territories",
+   "zone": "north",
+   "biome": "tech",
+   "color": "#8a8f99",
+   "category": [
+    "mutan",
+    "bahaya"
+   ],
+   "ruler": "Presiden Robert Kelly",
+   "origin": "Masa depan 'Days of Future Past'",
+   "series": [
+    {
+     "title": "Years of Future Past (2015)",
+     "creators": "Marguerite Bennett & Mike Norton"
+    }
+   ],
+   "characters": [
+    "kate-pryde"
+   ],
+   "desc": "Domain distopia tempat mutan diburu robot Sentinel dan dikurung di kamp. Sisa-sisa X-Men bertahan sebagai gerilyawan, termasuk Kate Pryde dan Colossus beserta anak mereka.",
+   "art": "Warna dingin abu-abu baja dan merah peringatan; siluet Sentinel raksasa mendominasi cakrawala kota yang hancur.",
+   "no": 30,
+   "wiki": "Sentinel_Territories"
+  },
+  {
+   "id": "wastelands",
+   "name": "The Wastelands",
+   "zone": "north",
+   "biome": "desert",
+   "color": "#d98a3d",
+   "category": [
+    "mutan",
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Amerika setelah para penjahat menang",
+   "series": [
+    {
+     "title": "Old Man Logan (2015)",
+     "creators": "Brian Michael Bendis & Andrea Sorrentino"
+    }
+   ],
+   "characters": [
+    "old-logan"
+   ],
+   "desc": "Amerika gersang yang dibagi-bagi para penjahat super. Logan tua, yang lama menolak bertarung, meninggalkan rumahnya setelah menemukan kepala Ultron dan nekat melintasi perbatasan antar-domain.",
+   "art": "Jalan raya kosong, langit merah, dan tata panel Andrea Sorrentino yang eksperimental.",
+   "verify": true,
+   "no": 31
+  },
+  {
+   "id": "mutopia",
+   "name": "Mutopia",
+   "zone": "north",
+   "biome": "city",
+   "color": "#2f8f5a",
+   "category": [
+    "mutan"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Mutan menjadi spesies dominan",
+   "series": [
+    {
+     "title": "E Is for Extinction (2015)",
+     "creators": "Chris Burnham & Ramon Villalobos"
+    }
+   ],
+   "characters": [
+    "cyclops-old",
+    "magneto"
+   ],
+   "desc": "Umat manusia menyusut dan mutan menjadi selebritas. Setelah Profesor X wafat, Magneto memimpin Atom Institute dan diam-diam menyembunyikan Jean Grey di dalam telur Phoenix. Cyclops mengumpulkan mantan X-Men, Emma Frost dan Wolverine, untuk membebaskannya.",
+   "art": "Kota modis dan aneh, dengan energi era New X-Men.",
+   "no": 32,
+   "wiki": "Mutopia"
+  },
+  {
+   "id": "westchester",
+   "name": "Westchester",
+   "zone": "north",
+   "biome": "plains",
+   "color": "#3a6ea5",
+   "category": [
+    "mutan"
+   ],
+   "ruler": "Baron Robert Kelly",
+   "origin": "Dunia X-Men '92 (serial animasi 90-an)",
+   "series": [
+    {
+     "title": "X-Men '92 (2015)",
+     "creators": "Chris Sims & Chad Bowers"
+    }
+   ],
+   "characters": [
+    "xmen-92"
+   ],
+   "desc": "Domain yang terasa seperti serial animasi X-Men tahun 90-an: tim X-Men klasik bekerja sebagai penegak hukum, lalu menemukan konspirasi di balik program 'rehabilitasi' mutan.",
+   "art": "Warna cerah dan garis tegas meniru sel animasi Saturday-morning: jaket kulit Wolverine, mantel Gambit, dan pose heroik berlebihan.",
+   "no": 33
+  },
+  {
+   "id": "killville",
+   "name": "Killville",
+   "zone": "north",
+   "biome": "wasteland",
+   "color": "#8c2f2f",
+   "category": [
+    "bahaya"
+   ],
+   "ruler": "Baron M.O.D.O.K. (dulu Karl Mordo)",
+   "origin": "Dunia para pembunuh bayaran",
+   "series": [
+    {
+     "title": "M.O.D.O.K. Assassin (2015)",
+     "creators": "Christopher Yost & Amilcar Pinna"
+    }
+   ],
+   "characters": [
+    "modok"
+   ],
+   "desc": "Dunia tempat M.O.D.O.K. telah membunuh semua superhero, dan warga biasa hidup di tengah perang antar-pembunuh bayaran. Saat berpatroli di perbatasan, M.O.D.O.K. menemukan seorang Thor yang jatuh dari langit, dan malah jatuh hati.",
+   "art": "Komedi aksi brutal dengan kota kumuh, papan neon, dan wajah raksasa M.O.D.O.K.",
+   "no": 34,
+   "wiki": "Killville"
+  },
+  {
+   "id": "arcadia",
+   "name": "Arcadia",
+   "zone": "north",
+   "biome": "island",
+   "color": "#2fa59a",
+   "category": [
+    "pahlawan"
+   ],
+   "ruler": "Baroness She-Hulk (Jennifer Walters)",
+   "origin": "Pulau surga yang dijaga para pahlawan wanita",
+   "series": [
+    {
+     "title": "A-Force (2015)",
+     "creators": "G. Willow Wilson, Marguerite Bennett & Jorge Molina"
+    }
+   ],
+   "characters": [
+    "she-hulk",
+    "a-force",
+    "singularity",
+    "america-chavez"
+   ],
+   "desc": "Pulau tenang yang dilindungi A-Force, tim pahlawan wanita pimpinan She-Hulk. Kedamaian Arcadia terguncang ketika sebuah pelanggaran hukum membuat salah satu anggotanya dibuang ke The Shield, dan makhluk kosmik bernama Singularity muncul.",
+   "art": "Jorge Molina menggambar Arcadia dengan laut toska, pantai cerah, dan kota pulau ala Mediterania; kostum para heroine tampil berwarna dan dinamis.",
+   "no": 35,
+   "wiki": "Arcadia_(Battleworld)"
+  },
+  {
+   "id": "bar-sinister",
+   "name": "Bar Sinister",
+   "zone": "north",
+   "biome": "city",
+   "color": "#5b2a4a",
+   "category": [
+    "mutan"
+   ],
+   "ruler": "Baron Mister Sinister",
+   "origin": "Domain eksperimen genetika",
+   "series": [
+    {
+     "title": "Secret Wars (2015) #1–9",
+     "creators": "Jonathan Hickman & Esad Ribić"
+    }
+   ],
+   "characters": [
+    "sinister"
+   ],
+   "desc": "Sisa dunia yang didominasi Mister Sinister dan pasukan klonnya. Thor Corps pernah menyeretnya dari sini ke Doomstadt untuk diadili. Di dapurnya, juru masak Matt Murdock (Fare-Devil) berencana meracuni sang Baron, tanpa tahu Sinister sudah mengetahui semuanya.",
+   "art": "Gaya gotik-Victoria: lampu gas, mantel panjang, dan wajah-wajah berpucat dengan berlian merah di dahi.",
+   "no": 36,
+   "wiki": "Bar_Sinister"
+  },
+  {
+   "id": "limbo",
+   "name": "Limbo",
+   "zone": "north",
+   "biome": "magic",
+   "color": "#a8323e",
+   "category": [
+    "sihir",
+    "bahaya",
+    "mutan"
+   ],
+   "ruler": "Baroness Madelyne Pryor (dulu Scott Summers, Darkchild)",
+   "origin": "Dimensi iblis 'Inferno'",
+   "series": [
+    {
+     "title": "Inferno (2015)",
+     "creators": "Dennis Hopeless & Javier Garrón"
+    }
+   ],
+   "characters": [
+    "colossus",
+    "goblin-queen"
+   ],
+   "desc": "New York yang terbelah: sebagian aman di bawah Baron Scott Summers dan X-Men, sebagian lagi di sekitar Empire State Building dikuasai iblis dan Darkchild. Setiap tahun Colossus memimpin pasukan untuk membebaskan adiknya, dan selalu gagal. Madelyne Pryor, mantan penguasa domain ini, menawarkan persekutuan.",
+   "art": "Merah darah dan oranye api, batu-batu bergigi, dan makhluk iblis yang menyeramkan.",
+   "no": 37,
+   "wiki": "Limbo_(Battleworld)"
+  },
+  {
+   "id": "deadlands",
+   "name": "Deadlands",
+   "zone": "south",
+   "biome": "dead",
+   "color": "#4d5a3e",
+   "category": [
+    "bahaya"
+   ],
+   "ruler": "Di luar kekuasaan Doom",
+   "origin": "Realitas Marvel Zombies",
+   "series": [
+    {
+     "title": "Marvel Zombies (2015)",
+     "creators": "Simon Spurrier & Kev Walker"
+    }
+   ],
+   "characters": [
+    "elsa",
+    "zombies"
+   ],
+   "desc": "Tanah mati di balik The Shield, dipenuhi zombie superhero yang lapar. Elsa Bloodstone terdampar di sini dan harus bertahan hidup. Di akhir cerita, pasukan zombie ini berperan dalam pertempuran besar.",
+   "art": "Kev Walker memakai palet kelabu-hijau busuk, langit kusam, dan desain zombie yang mengerikan namun berkarakter.",
+   "no": 38,
+   "wiki": "Deadlands_(Battleworld)"
+  },
+  {
+   "id": "perfection",
+   "name": "Perfection",
+   "zone": "south",
+   "biome": "tech",
+   "color": "#6c7a89",
+   "category": [
+    "bahaya",
+    "teknologi"
+   ],
+   "ruler": "Lord Ultron (di luar kekuasaan Doom)",
+   "origin": "Realitas 'Age of Ultron'",
+   "series": [
+    {
+     "title": "Age of Ultron vs. Marvel Zombies (2015)",
+     "creators": "James Robinson & Steve Pugh"
+    }
+   ],
+   "characters": [
+    "ultron",
+    "hank-pym"
+   ],
+   "desc": "Wilayah mekanis di balik Shield yang dikuasai Ultron dan pasukan robotnya. Perfection berperang abadi melawan Deadlands di sebelahnya.",
+   "art": "Logam dingin, garis lurus, dan mata merah menyala; kontras tajam dengan Deadlands yang organik dan membusuk.",
+   "no": 39,
+   "wiki": "Perfection_(Battleworld)"
+  },
+  {
+   "id": "new-xandar",
+   "name": "New Xandar",
+   "zone": "south",
+   "biome": "dead",
+   "color": "#d977b0",
+   "category": [
+    "bahaya"
+   ],
+   "ruler": "Tidak diketahui (dulu Adam Warlock)",
+   "origin": "Dunia yang ditelan Annihilation Wave",
+   "series": [
+    {
+     "title": "Infinity Gauntlet (2015)",
+     "creators": "Gerry Duggan & Dustin Weaver"
+    }
+   ],
+   "characters": [
+    "anwen",
+    "thanos",
+    "star-lord"
+   ],
+   "desc": "Salah satu dari tiga domain di balik The Shield. Nova Corps gagal menahan gelombang serangga Annihilus. Keluarga Bakian bertahan hidup, dan putri mereka, Anwen, menemukan Mind Gem. Thanos mengincar seluruh Infinity Gems dari balik bayangan.",
+   "art": "Reruntuhan kota yang dikerubungi serangga raksasa.",
+   "no": 40,
+   "wiki": "New_Xandar"
+  },
+  {
+   "id": "the-shield",
+   "name": "The Shield",
+   "zone": "shield",
+   "biome": "wall",
+   "color": "#9a9a9a",
+   "category": [
+    "pusat",
+    "bahaya"
+   ],
+   "ruler": "Tidak ada (dulu Abigail Brand & Nick Fury)",
+   "origin": "Tembok raksasa buatan Doom",
+   "series": [
+    {
+     "title": "Siege (2015)",
+     "creators": "Kieron Gillen & Filipe Andrade"
+    }
+   ],
+   "characters": [
+    "brand",
+    "kate-bishop",
+    "thing"
+   ],
+   "desc": "Tembok kolosal yang membentang di seluruh selatan Battleworld, memisahkan domain-domain beradab dari Deadlands dan Perfection. Para penjahat dan pelanggar hukum dihukum dengan dikirim ke sini untuk menjaga tembok dari gelombang zombie, Ultron, dan Annihilus.",
+   "art": "Filipe Andrade menggambar Shield dengan anatomi memanjang yang ekspresif: tembok batu tak berujung, prajurit lelah, dan gerombolan musuh di cakrawala.",
+   "no": 41,
+   "wiki": "Shield_(Battleworld)"
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "castle-doom",
+   "name": "Castle Doom",
+   "icon": "castle",
+   "domain": "doomstadt",
+   "desc": "Istana sekaligus kuil Dewa-Kaisar Doom. Pusat kekuasaan Battleworld dan lokasi pertarungan terakhir di Secret Wars #9.",
+   "characters": [
+    "doom",
+    "sue",
+    "valeria"
+   ]
+  },
+  {
+   "id": "killiseum",
+   "name": "Killiseum",
+   "icon": "arena",
+   "domain": "doomstadt",
+   "desc": "Arena gladiator di Doomstadt. Tempat Steve Rogers bertarung di Planet Hulk dan lokasi balapan maut Ghost Racers.",
+   "characters": [
+    "gladiator-cap"
+   ]
+  },
+  {
+   "id": "thor-hall",
+   "name": "Balai Thor Corps",
+   "icon": "hammer",
+   "domain": "doomgard",
+   "desc": "Markas para Thor — polisi Doom yang berasal dari banyak versi Thor dari berbagai realitas.",
+   "characters": [
+    "thor-corps",
+    "ultimate-thor"
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "Matahari Battleworld",
+   "icon": "sun",
+   "domain": null,
+   "desc": "Matahari Battleworld bukanlah bintang biasa: ia adalah Johnny Storm (Human Torch) yang 'dijadikan' matahari oleh Doom.",
+   "characters": [
+    "johnny"
+   ]
+  },
+  {
+   "id": "underworld",
+   "name": "Ruang Molecule Man",
+   "icon": "core",
+   "domain": "doomstadt",
+   "desc": "Di bawah patung Molecule Man di taman Castle Doom ada tangga menuju Owen Reece, baterai di balik kekuatan Doom. Duo Spider-Man menemukannya lebih dulu; di sini pula Reed dan Doom bertarung untuk terakhir kali.",
+   "characters": [
+    "molecule-man",
+    "miles",
+    "reed"
+   ]
+  },
+  {
+   "id": "shield-gate",
+   "name": "Gerbang The Shield",
+   "icon": "gate",
+   "domain": "the-shield",
+   "desc": "Titik jaga utama di tembok Shield, tempat para tahanan dan prajurit dikirim untuk menghadang serangan dari selatan.",
+   "characters": [
+    "brand"
+   ]
+  },
+  {
+   "id": "raft",
+   "name": "Rakit Penyelamat (Life Raft)",
+   "icon": "raft",
+   "domain": "utopolis",
+   "desc": "Rakit milik Cabal dan Maker ditemukan Foundation terkubur separuh di Utopolis. Miles Morales ikut menyusup di dalamnya. Rakit para pahlawan 616 sudah lebih dulu disembunyikan Strange di Isle of Agamotto, tiga tahun sebelumnya.",
+   "characters": [
+    "thanos",
+    "miles",
+    "reed"
+   ]
+  },
+  {
+   "id": "knowhere",
+   "name": "Knowhere",
+   "icon": "moon",
+   "domain": null,
+   "desc": "\"Bulan\" Battleworld: kepala Celestial raksasa. Konon Celestial itu datang untuk merebut Battleworld, lalu dihancurkan Doom dan kepalanya dibiarkan melayang sebagai peringatan.",
+   "characters": [
+    "star-lord"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "sw1",
+   "issue": 1,
+   "title": "Incursion Terakhir",
+   "loc": null,
+   "desc": "Earth-616 dan Earth-1610 (Ultimate) bertabrakan. Para pahlawan dan Cabal bertempur di tengah kehancuran, sementara Reed Richards meluncurkan rakit penyelamat. Semua realitas berakhir."
+  },
+  {
+   "id": "sw2",
+   "issue": 2,
+   "title": "Dunia Baru: Battleworld",
+   "loc": "castle-doom",
+   "desc": "Thor baru dilantik di Doomgard. Mister Sinister diadili di Castle Doom, lalu terungkap bahwa pengkhianatnya Jamie Braddock. Di Utopolis, Foundation menemukan rakit penyelamat; Cabal keluar dan membunuh Old Man Thor."
+  },
+  {
+   "id": "sw3",
+   "issue": 3,
+   "title": "Para Penyintas Muncul",
+   "loc": "agamotto",
+   "desc": "Strange membawa Miles Morales ke Isle of Agamotto dan membuka rakit kedua berisi para pahlawan Earth-616. Mereka baru tahu delapan tahun telah berlalu."
+  },
+  {
+   "id": "sw4",
+   "issue": 4,
+   "title": "Kebenaran & Pengkhianatan",
+   "loc": "utopolis",
+   "desc": "Para pahlawan membantu Thor melawan Cabal di Utopolis. Doom datang, membunuh Cyclops, dan ketika Strange menyelamatkan para pendatang dengan sihirnya, Doom membunuhnya juga."
+  },
+  {
+   "id": "sw5",
+   "issue": 5,
+   "title": "Asal-usul Battleworld",
+   "loc": "underworld",
+   "desc": "Setelah pemakaman Strange, Doom menemui Molecule Man di bawah tamannya. Kilas balik menunjukkan bagaimana mereka mengalahkan para Beyonder dan merebut kekuatannya."
+  },
+  {
+   "id": "sw6",
+   "issue": 6,
+   "title": "Sang Nabi & Bangkitnya The Shield",
+   "loc": "shield-gate",
+   "desc": "Tiga minggu kemudian, pemberontakan pecah di berbagai domain di bawah \"Sang Nabi\". Duo Spider-Man menemukan sumber kekuatan Doom, Black Panther dan Namor mewarisi Infinity Gauntlet, dan Thanos membujuk The Thing — wujud asli The Shield — untuk bangkit."
+  },
+  {
+   "id": "sw7",
+   "issue": 7,
+   "title": "Pengepungan Castle Doom",
+   "loc": "doomstadt",
+   "desc": "Sang Nabi, ternyata Maximus, menyerbu Doomstadt. Sinister berkhianat lalu ditebas Apocalypse, Thor Corps berbalik melawan Doom, dan Maestro datang membawa pasukan Worldbreaker."
+  },
+  {
+   "id": "sw8",
+   "issue": 8,
+   "title": "Runtuhnya Istana",
+   "loc": "castle-doom",
+   "desc": "The Thing berhadapan dengan Galactus milik Franklin, lalu menyerah. Yggdrasill berubah menjadi Groot raksasa dan merobohkan istana. Doom membunuh Thanos, dan pasukan zombie Black Panther datang."
+  },
+  {
+   "id": "sw9",
+   "issue": 9,
+   "title": "Pertarungan Terakhir",
+   "loc": "underworld",
+   "desc": "Pertarungan T'Challa melawan Doom ternyata hanya pengalih perhatian. Di ruang Molecule Man, Reed dan Doom bertarung setara sampai Doom mengakui Reed akan berbuat lebih baik. Kekuatan berpindah, Battleworld runtuh, dan multiverse lahir kembali."
+  }
+ ],
+ "characters": {
+  "doom": {
+   "name": "Dewa-Kaisar Doom",
+   "real": "Victor von Doom",
+   "desc": "Penguasa mutlak Battleworld yang merampas kekuatan para Beyonder. Disembah sebagai dewa, menikahi Susan Storm, dan membesarkan Franklin & Valeria."
+  },
+  "sue": {
+   "name": "Susan Storm",
+   "real": "Invisible Woman",
+   "desc": "Permaisuri Doom di Battleworld, tanpa ingatan tentang hidup lamanya bersama Reed."
+  },
+  "valeria": {
+   "name": "Valeria",
+   "real": "Valeria Richards",
+   "desc": "Anak jenius yang menjadi penasihat sains Doom; ia mulai curiga ketika bertemu Reed."
+  },
+  "franklin": {
+   "name": "Franklin",
+   "real": "Franklin Richards",
+   "desc": "Anak Sue yang kekuatan kosmiknya kelak membantu membangun kembali multiverse."
+  },
+  "strange": {
+   "name": "Sheriff Strange",
+   "real": "Stephen Strange",
+   "desc": "Tangan kanan Doom dan penegak hukum Battleworld. Satu-satunya yang tahu kebenaran tentang asal-usul dunia ini."
+  },
+  "thor-corps": {
+   "name": "Thor Corps",
+   "real": "Para Thor",
+   "desc": "Pasukan polisi Doom yang terdiri dari banyak versi Thor dari berbagai realitas."
+  },
+  "ultimate-thor": {
+   "name": "Thor (Ultimate)",
+   "real": "Thor Odinson Earth-1610",
+   "desc": "Detektif Thor Corps dalam seri Thors yang menyelidiki rangkaian pembunuhan misterius."
+  },
+  "molecule-man": {
+   "name": "Molecule Man",
+   "real": "Owen Reece",
+   "desc": "Kunci kekuatan Doom; 'bom' yang digunakan para Beyonder. Bersembunyi di bawah Battleworld."
+  },
+  "reed": {
+   "name": "Mister Fantastic",
+   "real": "Reed Richards (616)",
+   "desc": "Pemimpin penyintas Earth-616 di rakit penyelamat, rival abadi Doom."
+  },
+  "black-panther": {
+   "name": "Black Panther",
+   "real": "T'Challa",
+   "desc": "Raja Wakanda yang memegang peranan kunci di klimaks Secret Wars."
+  },
+  "namor": {
+   "name": "Namor",
+   "real": "Namor McKenzie",
+   "desc": "Raja Atlantis yang bersekutu dengan Black Panther meskipun hubungan mereka penuh dendam."
+  },
+  "star-lord": {
+   "name": "Star-Lord",
+   "real": "Peter Quill",
+   "desc": "Penyintas rakit yang berbaur dengan warga Battleworld."
+  },
+  "miles": {
+   "name": "Spider-Man (Miles)",
+   "real": "Miles Morales",
+   "desc": "Spider-Man dari semesta Ultimate yang selamat; di akhir, ia hidup di Earth-616 yang baru."
+  },
+  "thanos": {
+   "name": "Thanos",
+   "real": "Thanos",
+   "desc": "Anggota Cabal yang selamat dan mencoba menantang Doom."
+  },
+  "johnny": {
+   "name": "Human Torch",
+   "real": "Johnny Storm",
+   "desc": "Dijadikan matahari Battleworld oleh Doom."
+  },
+  "thing": {
+   "name": "The Thing",
+   "real": "Ben Grimm",
+   "desc": "Dalam Secret Wars, Ben Grimm memiliki peran tersembunyi yang berkaitan dengan The Shield.",
+   "verify": true
+  },
+  "carol-corps": {
+   "name": "Carol Corps",
+   "real": "Carol Danvers & Banshee Squadron",
+   "desc": "Skuadron pilot yang dipimpin Captain Marvel di Hala Field."
+  },
+  "arkon": {
+   "name": "Arkon",
+   "real": "Arkon the Magnificent",
+   "desc": "Raja-pejuang Polemachus yang tersesat di Weirdworld."
+  },
+  "morgan": {
+   "name": "Morgan le Fay",
+   "real": "Morgan le Fay",
+   "desc": "Penyihir kuat yang berkuasa di Weirdworld.",
+   "verify": true
+  },
+  "kate-pryde": {
+   "name": "Kate Pryde",
+   "real": "Katherine Pryde",
+   "desc": "Pemimpin perlawanan mutan di Sentinel Territories."
+  },
+  "apocalypse": {
+   "name": "Apocalypse",
+   "real": "En Sabah Nur",
+   "desc": "Mutan purba yang memerintah dengan prinsip 'hanya yang kuat bertahan'."
+  },
+  "magneto": {
+   "name": "Magneto",
+   "real": "Max Eisenhardt",
+   "desc": "Raja Monarchy of M, pemimpin dinasti mutan."
+  },
+  "sinister": {
+   "name": "Mister Sinister",
+   "real": "Nathaniel Essex",
+   "desc": "Baron Bar Sinister, ilmuwan genetika yang licik dan ambisius."
+  },
+  "xmen-92": {
+   "name": "X-Men '92",
+   "real": "Cyclops, Jean, Wolverine, Storm, Gambit, Rogue, Jubilee, Beast",
+   "desc": "Tim X-Men klasik ala serial animasi 90-an."
+  },
+  "shang-chi": {
+   "name": "Shang-Chi",
+   "real": "Shang-Chi",
+   "desc": "Master Kung Fu yang menantang ayahnya, Kaisar Zheng Zu."
+  },
+  "she-hulk": {
+   "name": "She-Hulk",
+   "real": "Jennifer Walters",
+   "desc": "Baroness Arcadia dan pemimpin A-Force."
+  },
+  "a-force": {
+   "name": "A-Force",
+   "real": "Medusa, Dazzler, Nico Minoru, Captain Marvel, dll.",
+   "desc": "Tim pahlawan wanita penjaga Arcadia."
+  },
+  "singularity": {
+   "name": "Singularity",
+   "real": "Singularity",
+   "desc": "Makhluk kosmik muda berwujud portal yang bersahabat dengan Nico Minoru."
+  },
+  "america-chavez": {
+   "name": "America Chavez",
+   "real": "Miss America",
+   "desc": "Anggota A-Force yang dihukum dan dikirim ke The Shield."
+  },
+  "angela": {
+   "name": "Angela",
+   "real": "Aldrif Odinsdottir",
+   "desc": "Pemburu Witchbreed di King James' England, bersama Sera."
+  },
+  "sheriff-rogers": {
+   "name": "Sheriff Rogers",
+   "real": "Steve Rogers (1872)",
+   "desc": "Sheriff jujur kota Timely yang melawan korupsi Wali Kota Fisk."
+  },
+  "red-wolf": {
+   "name": "Red Wolf",
+   "real": "Red Wolf",
+   "desc": "Pejuang Cheyenne yang menjadi sekutu Sheriff Rogers."
+  },
+  "gladiator-cap": {
+   "name": "Steve Rogers (Gladiator)",
+   "real": "Steve Rogers",
+   "desc": "Gladiator Killiseum yang menunggangi Devil Dinosaur ke Greenland."
+  },
+  "devil-dinosaur": {
+   "name": "Devil Dinosaur",
+   "real": "Devil Dinosaur",
+   "desc": "T-Rex merah yang menjadi tunggangan dan sahabat Steve Rogers."
+  },
+  "howard-human": {
+   "name": "Howard the Human",
+   "real": "Howard",
+   "desc": "Detektif 'manusia' di kota yang dihuni hewan-hewan."
+  },
+  "hyperion": {
+   "name": "Hyperion",
+   "real": "Hyperion (Squadron Sinister)",
+   "desc": "Baron Utopolis yang haus kekuasaan."
+  },
+  "nighthawk": {
+   "name": "Nighthawk",
+   "real": "Kyle Richmond",
+   "desc": "Anggota Squadron Sinister yang licik."
+  },
+  "tony-stark": {
+   "name": "Tony Stark",
+   "real": "Tony Stark",
+   "desc": "Baron Technopolis."
+  },
+  "arno-stark": {
+   "name": "Arno Stark",
+   "real": "Arno Stark",
+   "desc": "Saudara Tony yang menyelidiki misteri di Technopolis."
+  },
+  "faiza": {
+   "name": "Captain Britain",
+   "real": "Faiza Hussain",
+   "desc": "Pemimpin Mighty Defenders di Yinsen City."
+  },
+  "peter-mj": {
+   "name": "Peter & Mary Jane",
+   "real": "Peter Parker, Mary Jane, Annie",
+   "desc": "Keluarga Parker di dunia Renew Your Vows."
+  },
+  "regent": {
+   "name": "The Regent",
+   "real": "Augustus Roman",
+   "desc": "Diktator yang menyerap kekuatan para superhero."
+  },
+  "ultimates": {
+   "name": "Ultimates",
+   "real": "Pahlawan Earth-1610",
+   "desc": "Para pahlawan semesta Ultimate yang hidup berdampingan dengan versi 616."
+  },
+  "colossus": {
+   "name": "Colossus",
+   "real": "Piotr Rasputin",
+   "desc": "Berjuang menyelamatkan adiknya, Illyana, dari Limbo."
+  },
+  "goblin-queen": {
+   "name": "Goblin Queen",
+   "real": "Madelyne Pryor",
+   "desc": "Ratu iblis dalam kisah Inferno.",
+   "verify": true
+  },
+  "agent-venom": {
+   "name": "Agent Venom",
+   "real": "Flash Thompson",
+   "desc": "Pemimpin penyintas di Spider-Island."
+  },
+  "spider-gwen": {
+   "name": "Spider-Gwen",
+   "real": "Gwen Stacy",
+   "desc": "Spider-Woman dari Earth-65, penghuni Arachnia."
+  },
+  "spider-ham": {
+   "name": "Spider-Ham",
+   "real": "Peter Porker",
+   "desc": "Spider babi kartun yang lucu namun berani."
+  },
+  "brand": {
+   "name": "Abigail Brand",
+   "real": "Abigail Brand",
+   "desc": "Komandan The Shield yang keras dan pragmatis."
+  },
+  "kate-bishop": {
+   "name": "Kate Bishop",
+   "real": "Hawkeye",
+   "desc": "Salah satu pembela Shield dalam seri Siege."
+  },
+  "elsa": {
+   "name": "Elsa Bloodstone",
+   "real": "Elsa Bloodstone",
+   "desc": "Pemburu monster yang terdampar di Deadlands."
+  },
+  "zombies": {
+   "name": "Marvel Zombies",
+   "real": "Superhero zombie",
+   "desc": "Gerombolan pahlawan yang telah menjadi zombie lapar."
+  },
+  "ultron": {
+   "name": "Ultron",
+   "real": "Ultron",
+   "desc": "AI pembunuh yang menguasai Perfection."
+  },
+  "hank-pym": {
+   "name": "Hank Pym",
+   "real": "Henry Pym",
+   "desc": "Pencipta Ultron yang terjebak dalam perang Perfection vs Deadlands."
+  },
+  "maestro": {
+   "name": "Maestro",
+   "real": "Bruce Banner",
+   "desc": "Baron Dystopia: Hulk masa depan yang jenius sekaligus tiran. Setelah Battleworld runtuh, ia menyatukannya lagi dengan ISO-Sphere dalam Contest of Champions."
+  },
+  "thing-rebel": {
+   "name": "The Thing (Rebels)",
+   "real": "Ben Grimm",
+   "desc": "Pemimpin pemberontak yang menampung orang-orang buangan Maestro."
+  },
+  "ruby-summers": {
+   "name": "Ruby Summers",
+   "real": "Ruby Summers",
+   "desc": "Pemberontak Dystopia yang tertipu Maestro saat ia menyamar sebagai Odin."
+  },
+  "khonshu": {
+   "name": "Khonshu",
+   "real": "Khonshu",
+   "desc": "Dewi bulan penguasa Egyptia yang memperbudak mutan."
+  },
+  "black-bolt": {
+   "name": "Black Bolt",
+   "real": "Blackagar Boltagon",
+   "desc": "Pemimpin Voice Unheard, gerakan bawah tanah melawan Doom, dan kelak Baron Manhattan."
+  },
+  "medusa": {
+   "name": "Ratu Medusa",
+   "real": "Medusalith Amaquelin",
+   "desc": "Penguasa New Attilan di Kingdom of Manhattan yang setia kepada Doom."
+  },
+  "brian-braddock": {
+   "name": "Brian Braddock",
+   "real": "Brian Braddock",
+   "desc": "Baron Higher Avalon setelah pengkhianatan saudaranya terbongkar."
+  },
+  "jamie-braddock": {
+   "name": "Jamie Braddock",
+   "real": "James Braddock",
+   "desc": "Mantan Baron Higher Avalon. Dibuang ke The Shield, tewas, lalu bangkit sebagai zombie."
+  },
+  "little-avx": {
+   "name": "Avengers & X-Men cilik",
+   "real": "Little Marvel",
+   "desc": "Versi anak-anak para pahlawan yang terus bersaing di Marville."
+  },
+  "korvac": {
+   "name": "Baron Korvac",
+   "real": "Michael Korvac",
+   "desc": "Baron Forest Hills, sekutu yang waswas terhadap ambisi Wonder Man."
+  },
+  "wonder-man": {
+   "name": "Baron Wonder Man",
+   "real": "Simon Williams",
+   "desc": "Baron Holy Wood yang ingin menyatukan kedua domain di bawah dirinya."
+  },
+  "stark-cw": {
+   "name": "Presiden Stark",
+   "real": "Tony Stark",
+   "desc": "Pemimpin The Iron di Warzone."
+  },
+  "rogers-cw": {
+   "name": "Jenderal Rogers",
+   "real": "Steve Rogers",
+   "desc": "Pemimpin The Blue di Warzone."
+  },
+  "karl-kaufman": {
+   "name": "Karl Kaufmann",
+   "real": "Karl Kaufmann",
+   "desc": "Pilot petualang yang jatuh di Valley of Flame."
+  },
+  "clemmie": {
+   "name": "Clemmie Franklin-Cox",
+   "real": "Clementine Franklin-Cox",
+   "desc": "Penumpang Karl yang ternyata jauh lebih tangguh dan diterima suku Amazon."
+  },
+  "nomad": {
+   "name": "Nomad",
+   "real": "Ian Rogers",
+   "desc": "Pejuang yang terdampar di Hydra Empire dan memilih bertahan untuk menolong tahanan."
+  },
+  "leopold-zola": {
+   "name": "Captain Hydra",
+   "real": "Leopold Zola",
+   "desc": "Versi Nomad yang dibesarkan Arnim Zola sebagai senjata Hydra."
+  },
+  "miguel-stone": {
+   "name": "Miguel Stone",
+   "real": "Miguel Stone",
+   "desc": "Pimpinan Alchemax dan Baron 2099."
+  },
+  "cap-2099": {
+   "name": "Captain America 2099",
+   "real": "Roberta Mendez",
+   "desc": "Anggota Avengers 2099 yang selamat dari percobaan pembunuhan."
+  },
+  "old-logan": {
+   "name": "Old Man Logan",
+   "real": "James \"Logan\" Howlett",
+   "desc": "Wolverine tua dari Wastelands yang melintasi perbatasan domain."
+  },
+  "cyclops-old": {
+   "name": "Cyclops (Mutopia)",
+   "real": "Scott Summers",
+   "desc": "Memimpin X-Men lama untuk membebaskan Jean Grey dari Atom Institute."
+  },
+  "anwen": {
+   "name": "Anwen Bakian",
+   "real": "Anwen Bakian",
+   "desc": "Gadis penyintas New Xandar yang menemukan Mind Gem dan menjadi Nova."
+  },
+  "modok": {
+   "name": "M.O.D.O.K.",
+   "real": "George Tarleton",
+   "desc": "Baron Killville, pembunuh dengan ego sebesar kepalanya."
+  },
+  "red-king": {
+   "name": "Red King",
+   "real": "Red King",
+   "desc": "Baron Greenland dan penguasa Mud Kingdom."
+  },
+  "doc-green": {
+   "name": "Doc Green",
+   "real": "Bruce Banner",
+   "desc": "Hulk cerdas yang memandu The Captain melintasi Greenland."
+  }
+ },
+ "sources": [
+  {
+   "label": "Marvel Fandom — Battleworld",
+   "url": "https://marvel.fandom.com/wiki/Battleworld"
+  },
+  {
+   "label": "Marvel Fandom — Battleworld (Latverion)",
+   "url": "https://marvel.fandom.com/wiki/Battleworld_(Latverion)"
+  },
+  {
+   "label": "YouTube — video referensi Battleworld",
+   "url": "https://youtu.be/3FQRDW3IaZ4"
+  },
+  {
+   "label": "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)",
+   "url": "https://www.marvel.com/comics/series/36528/marvel_super_heroes_secret_wars_battleworld_2023_2024"
+  },
+  {
+   "label": "Marvel Fandom — Secret Wars (2015)",
+   "url": "https://marvel.fandom.com/wiki/Secret_Wars_(2015_Event)"
+  }
+ ],
+ "kmPerUnit": 60,
+ "view": [
+  165,
+  835
+ ]
 }

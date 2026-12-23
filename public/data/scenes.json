@@ -1,102 +1,343 @@
 {
-  "note": {
-    "id": "Setiap adegan punya slot gambar. Taruh screenshot komikmu di images/scenes/<id-adegan>-<nomor>.jpg. Teks keterangan ditulis ulang, bukan kutipan dialog komik.",
-    "en": "Each scene has an image slot. Put your comic screenshot at images/scenes/<scene-id>-<number>.jpg. Captions are paraphrased, not quoted comic dialogue."
-  },
-  "bw2015": {
-    "sw1": [
-      { "cap": { "id": "Dua Bumi berada di jalur tabrakan — Earth-616 dan Earth-1610 saling mendekat di langit.", "en": "Two Earths on a collision course — Earth-616 and Earth-1610 loom in each other's skies." },
-        "need": { "id": "Secret Wars (2015) #1 — dua Bumi raksasa saling mendekat di langit.", "en": "Secret Wars (2015) #1 — two giant Earths closing in across the sky." } },
-      { "cap": { "id": "Para pahlawan dan Cabal bertempur habis-habisan di detik-detik terakhir.", "en": "Heroes and the Cabal fight all-out in the final moments." },
-        "need": { "id": "#1 — pertempuran besar pahlawan melawan Cabal / Ultimates.", "en": "#1 — the big battle of heroes against the Cabal / Ultimates." } },
-      { "cap": { "id": "Reed Richards meluncurkan rakit penyelamat saat segalanya berakhir.", "en": "Reed Richards launches the life raft as everything ends." },
-        "need": { "id": "#1 — Reed di rakit penyelamat / halaman penutup isu #1.", "en": "#1 — Reed in the life raft / the closing page of issue #1." } }
-    ],
-    "sw2": [
-      { "cap": { "id": "Castle Doom berdiri megah di jantung Doomstadt.", "en": "Castle Doom towers over the heart of Doomstadt." },
-        "need": { "id": "#2 — panorama Doomstadt dan Castle Doom.", "en": "#2 — a panorama of Doomstadt and Castle Doom." } },
-      { "cap": { "id": "Para Baron menghadap Dewa-Kaisar Doom untuk menyelesaikan sengketa.", "en": "The Barons come before God Emperor Doom to settle their disputes." },
-        "need": { "id": "#2 — Doom di takhta bersama para Baron.", "en": "#2 — Doom on his throne with the Barons." } },
-      { "cap": { "id": "Thor Corps menegakkan hukum Doom di seluruh domain.", "en": "The Thor Corps enforces Doom's law across the domains." },
-        "need": { "id": "#2 — Thor Corps beraksi.", "en": "#2 — the Thor Corps in action." } }
-    ],
-    "sw3": [
-      { "cap": { "id": "Rakit penyelamat terbuka; para penyintas melangkah ke dunia yang asing.", "en": "The life raft opens; the survivors step into a strange world." },
-        "need": { "id": "#2–3 — rakit terbuka dan para pahlawan keluar.", "en": "#2–3 — the raft opening and the heroes emerging." } },
-      { "cap": { "id": "Sheriff Strange menyadari ada pendatang yang seharusnya tidak ada.", "en": "Sheriff Strange realizes there are arrivals who should not exist." },
-        "need": { "id": "#3 — Doctor Strange menyelidiki para pendatang.", "en": "#3 — Doctor Strange investigating the newcomers." } }
-    ],
-    "sw4": [
-      { "cap": { "id": "Strange mengumpulkan para penyintas dan mulai membuka rahasia Battleworld.", "en": "Strange gathers the survivors and begins to reveal Battleworld's secrets." },
-        "need": { "id": "#4 — Strange bersama para penyintas.", "en": "#4 — Strange with the survivors." } },
-      { "cap": { "id": "Doom datang, dan murkanya terasa di seluruh Doomstadt.", "en": "Doom arrives, and his wrath is felt across Doomstadt." },
-        "need": { "id": "#4 — Doom menghadapi Strange.", "en": "#4 — Doom confronting Strange." } }
-    ],
-    "sw5": [
-      { "cap": { "id": "Kilas balik: Doom, Strange, dan Molecule Man menghadapi para Beyonder.", "en": "Flashback: Doom, Strange, and Molecule Man face the Beyonders." },
-        "need": { "id": "#5 — kilas balik pertemuan dengan para Beyonder.", "en": "#5 — the flashback encounter with the Beyonders." } },
-      { "cap": { "id": "Kekuatan tak terbatas berpindah ke tangan Doom, dan Battleworld pun terbentuk.", "en": "Infinite power passes to Doom, and Battleworld takes shape." },
-        "need": { "id": "#5 — Doom menyerap kekuatan dan membentuk Battleworld.", "en": "#5 — Doom absorbing the power and shaping Battleworld." } }
-    ],
-    "sw6": [
-      { "cap": { "id": "Para pahlawan berpencar ke berbagai domain untuk menggalang perlawanan.", "en": "The heroes scatter across the domains to rally a resistance." },
-        "need": { "id": "#6 — para pahlawan di domain-domain yang berbeda.", "en": "#6 — heroes in different domains." } }
-    ],
-    "sw7": [
-      { "cap": { "id": "Pasukan pemberontak bergerak; para Baron harus memilih pihak.", "en": "The rebel armies march; the Barons must choose a side." },
-        "need": { "id": "#7 — pasukan berbaris, perang dimulai.", "en": "#7 — armies marching as the war begins." } }
-    ],
-    "sw8": [
-      { "cap": { "id": "The Shield bergetar ketika kekuatan yang lama tertidur bangkit.", "en": "The Shield trembles as a long-dormant power awakens." },
-        "need": { "id": "#8 — adegan di tembok The Shield.", "en": "#8 — a scene at the Shield wall." } },
-      { "cap": { "id": "Gerombolan dari selatan mulai bergerak.", "en": "The hordes from the south begin to move." },
-        "need": { "id": "#8 — gerombolan bergerak dari balik Shield.", "en": "#8 — the horde advancing from beyond the Shield." } }
-    ],
-    "sw9": [
-      { "cap": { "id": "Black Panther dan Namor menyerbu Doomstadt.", "en": "Black Panther and Namor storm Doomstadt." },
-        "need": { "id": "#9 — serangan ke Doomstadt.", "en": "#9 — the assault on Doomstadt." } },
-      { "cap": { "id": "Reed dan Doom berhadapan untuk terakhir kalinya.", "en": "Reed and Doom face each other one last time." },
-        "need": { "id": "#9 — Reed melawan Doom.", "en": "#9 — Reed versus Doom." } },
-      { "cap": { "id": "Multiverse lahir kembali.", "en": "The multiverse is reborn." },
-        "need": { "id": "#9 — halaman akhir: keluarga Richards membangun ulang multiverse.", "en": "#9 — the final pages: the Richards family rebuilding the multiverse." } }
-    ]
-  },
-  "bw1984": {
-    "msh1": [
-      { "cap": { "id": "Para pahlawan dan penjahat tiba-tiba terseret ke luar angkasa.", "en": "Heroes and villains are suddenly pulled into deep space." },
-        "need": { "id": "Secret Wars (1984) #1 — para pahlawan muncul di konstruksi Beyonder.", "en": "Secret Wars (1984) #1 — the heroes appearing in the Beyonder's construct." } },
-      { "cap": { "id": "Pesan Beyonder menggema di langit.", "en": "The Beyonder's message echoes through the sky." },
-        "need": { "id": "#1 — cahaya Beyonder dan pesannya.", "en": "#1 — the Beyonder's light and message." } }
-    ],
-    "msh3": [
-      { "cap": { "id": "Doom mengubah dua warga Denver menjadi Titania dan Volcana.", "en": "Doom transforms two Denver residents into Titania and Volcana." },
-        "need": { "id": "#3 — transformasi Titania dan Volcana.", "en": "#3 — Titania and Volcana's transformation." } }
-    ],
-    "msh4": [
-      { "cap": { "id": "Molecule Man mengangkat pegunungan raksasa.", "en": "Molecule Man lifts an enormous mountain range." },
-        "need": { "id": "#4 — gunung diangkat ke udara.", "en": "#4 — the mountain lifted into the air." } },
-      { "cap": { "id": "Hulk menahan beban gunung di atas kepalanya.", "en": "The Hulk holds the mountain's weight above his head." },
-        "need": { "id": "#4 — Hulk menahan gunung.", "en": "#4 — the Hulk holding up the mountain." } }
-    ],
-    "msh8": [
-      { "cap": { "id": "Spider-Man menemukan mesin alien di markas pahlawan.", "en": "Spider-Man finds an alien machine in the heroes' base." },
-        "need": { "id": "#8 — Spider-Man di depan mesin.", "en": "#8 — Spider-Man in front of the machine." } },
-      { "cap": { "id": "Kostum hitam menyelimuti tubuhnya untuk pertama kali.", "en": "The black costume covers him for the first time." },
-        "need": { "id": "#8 — kemunculan pertama kostum hitam.", "en": "#8 — the first appearance of the black costume." } }
-    ],
-    "msh9": [
-      { "cap": { "id": "Galactus bersiap melahap Battleworld.", "en": "Galactus prepares to devour Battleworld." },
-        "need": { "id": "#9 — Galactus dan mesinnya.", "en": "#9 — Galactus and his machine." } }
-    ],
-    "msh10": [
-      { "cap": { "id": "Doom merampas kekuatan Beyonder.", "en": "Doom seizes the Beyonder's power." },
-        "need": { "id": "#10 — Doom menjadi mahakuasa.", "en": "#10 — Doom becoming all-powerful." } }
-    ],
-    "msh12": [
-      { "cap": { "id": "Para pahlawan pulang ke Bumi.", "en": "The heroes return to Earth." },
-        "need": { "id": "#12 — kepulangan para pahlawan.", "en": "#12 — the heroes' homecoming." } },
-      { "cap": { "id": "Ben Grimm memilih tinggal di Battleworld.", "en": "Ben Grimm chooses to stay on Battleworld." },
-        "need": { "id": "#12 — Thing memilih tinggal.", "en": "#12 — the Thing staying behind." } }
-    ]
-  }
+ "note": {
+  "id": "Setiap adegan punya slot gambar. Taruh screenshot komikmu di images/scenes/<id-adegan>-<nomor>.jpg. Teks keterangan ditulis ulang, bukan kutipan dialog komik.",
+  "en": "Each scene has an image slot. Put your comic screenshot at images/scenes/<scene-id>-<number>.jpg. Captions are paraphrased, not quoted comic dialogue."
+ },
+ "bw2015": {
+  "sw1": [
+   {
+    "cap": {
+     "id": "Dua Bumi berada di jalur tabrakan — Earth-616 dan Earth-1610 saling mendekat di langit.",
+     "en": "Two Earths on a collision course — Earth-616 and Earth-1610 loom in each other's skies."
+    },
+    "need": {
+     "id": "Secret Wars (2015) #1 — dua Bumi raksasa saling mendekat di langit.",
+     "en": "Secret Wars (2015) #1 — two giant Earths closing in across the sky."
+    }
+   },
+   {
+    "cap": {
+     "id": "Para pahlawan dan Cabal bertempur habis-habisan di detik-detik terakhir.",
+     "en": "Heroes and the Cabal fight all-out in the final moments."
+    },
+    "need": {
+     "id": "#1 — pertempuran besar pahlawan melawan Cabal / Ultimates.",
+     "en": "#1 — the big battle of heroes against the Cabal / Ultimates."
+    }
+   },
+   {
+    "cap": {
+     "id": "Reed Richards meluncurkan rakit penyelamat saat segalanya berakhir.",
+     "en": "Reed Richards launches the life raft as everything ends."
+    },
+    "need": {
+     "id": "#1 — Reed di rakit penyelamat / halaman penutup isu #1.",
+     "en": "#1 — Reed in the life raft / the closing page of issue #1."
+    }
+   }
+  ],
+  "sw2": [
+   {
+    "cap": {
+     "id": "Castle Doom berdiri megah di jantung Doomstadt.",
+     "en": "Castle Doom towers over the heart of Doomstadt."
+    },
+    "need": {
+     "id": "#2 — panorama Doomstadt dan Castle Doom.",
+     "en": "#2 — a panorama of Doomstadt and Castle Doom."
+    }
+   },
+   {
+    "cap": {
+     "id": "Para Baron menghadap Dewa-Kaisar Doom untuk menyelesaikan sengketa.",
+     "en": "The Barons come before God Emperor Doom to settle their disputes."
+    },
+    "need": {
+     "id": "#2 — Doom di takhta bersama para Baron.",
+     "en": "#2 — Doom on his throne with the Barons."
+    }
+   },
+   {
+    "cap": {
+     "id": "Thor Corps menegakkan hukum Doom di seluruh domain.",
+     "en": "The Thor Corps enforces Doom's law across the domains."
+    },
+    "need": {
+     "id": "#2 — Thor Corps beraksi.",
+     "en": "#2 — the Thor Corps in action."
+    }
+   }
+  ],
+  "sw3": [
+   {
+    "cap": {
+     "id": "Rakit penyelamat terbuka; para penyintas melangkah ke dunia yang asing.",
+     "en": "The life raft opens; the survivors step into a strange world."
+    },
+    "need": {
+     "id": "#2–3 — rakit terbuka dan para pahlawan keluar.",
+     "en": "#2–3 — the raft opening and the heroes emerging."
+    }
+   },
+   {
+    "cap": {
+     "id": "Sheriff Strange menyadari ada pendatang yang seharusnya tidak ada.",
+     "en": "Sheriff Strange realizes there are arrivals who should not exist."
+    },
+    "need": {
+     "id": "#3 — Doctor Strange menyelidiki para pendatang.",
+     "en": "#3 — Doctor Strange investigating the newcomers."
+    }
+   }
+  ],
+  "sw4": [
+   {
+    "cap": {
+     "id": "Strange mengumpulkan para penyintas dan mulai membuka rahasia Battleworld.",
+     "en": "Strange gathers the survivors and begins to reveal Battleworld's secrets."
+    },
+    "need": {
+     "id": "#4 — Strange bersama para penyintas.",
+     "en": "#4 — Strange with the survivors."
+    }
+   },
+   {
+    "cap": {
+     "id": "Doom datang, dan murkanya terasa di seluruh Doomstadt.",
+     "en": "Doom arrives, and his wrath is felt across Doomstadt."
+    },
+    "need": {
+     "id": "#4 — Doom menghadapi Strange.",
+     "en": "#4 — Doom confronting Strange."
+    }
+   }
+  ],
+  "sw5": [
+   {
+    "cap": {
+     "id": "Kilas balik: Doom, Strange, dan Molecule Man menghadapi para Beyonder.",
+     "en": "Flashback: Doom, Strange, and Molecule Man face the Beyonders."
+    },
+    "need": {
+     "id": "#5 — kilas balik pertemuan dengan para Beyonder.",
+     "en": "#5 — the flashback encounter with the Beyonders."
+    }
+   },
+   {
+    "cap": {
+     "id": "Kekuatan tak terbatas berpindah ke tangan Doom, dan Battleworld pun terbentuk.",
+     "en": "Infinite power passes to Doom, and Battleworld takes shape."
+    },
+    "need": {
+     "id": "#5 — Doom menyerap kekuatan dan membentuk Battleworld.",
+     "en": "#5 — Doom absorbing the power and shaping Battleworld."
+    }
+   }
+  ],
+  "sw6": [
+   {
+    "cap": {
+     "id": "Thanos berbicara dengan tembok yang ternyata bernyawa.",
+     "en": "Thanos speaks to a wall that turns out to be alive."
+    },
+    "need": {
+     "id": "#6 — Thanos di The Shield bersama sosok The Thing raksasa.",
+     "en": "#6 — Thanos at the Shield with the giant Thing."
+    }
+   }
+  ],
+  "sw7": [
+   {
+    "cap": {
+     "id": "Pasukan Sang Nabi mengepung Castle Doom.",
+     "en": "The Prophet's army besieges Castle Doom."
+    },
+    "need": {
+     "id": "#7 — pertempuran para Baron di depan Castle Doom.",
+     "en": "#7 — the Barons' battle before Castle Doom."
+    }
+   }
+  ],
+  "sw8": [
+   {
+    "cap": {
+     "id": "The Thing raksasa berhadapan dengan Galactus.",
+     "en": "The giant Thing faces Galactus."
+    },
+    "need": {
+     "id": "#8 — The Thing melawan Galactus milik Franklin.",
+     "en": "#8 — the Thing versus Franklin's Galactus."
+    }
+   },
+   {
+    "cap": {
+     "id": "Zombie dari Deadlands membanjiri medan perang.",
+     "en": "Zombies from the Deadlands flood the battlefield."
+    },
+    "need": {
+     "id": "#8 — Black Panther dan Namor muncul bersama pasukan zombie.",
+     "en": "#8 — Black Panther and Namor arrive with the zombie army."
+    }
+   }
+  ],
+  "sw9": [
+   {
+    "cap": {
+     "id": "Black Panther dan Namor menyerbu Doomstadt.",
+     "en": "Black Panther and Namor storm Doomstadt."
+    },
+    "need": {
+     "id": "#9 — serangan ke Doomstadt.",
+     "en": "#9 — the assault on Doomstadt."
+    }
+   },
+   {
+    "cap": {
+     "id": "Reed dan Doom berhadapan untuk terakhir kalinya.",
+     "en": "Reed and Doom face each other one last time."
+    },
+    "need": {
+     "id": "#9 — Reed melawan Doom.",
+     "en": "#9 — Reed versus Doom."
+    }
+   },
+   {
+    "cap": {
+     "id": "Multiverse lahir kembali.",
+     "en": "The multiverse is reborn."
+    },
+    "need": {
+     "id": "#9 — halaman akhir: keluarga Richards membangun ulang multiverse.",
+     "en": "#9 — the final pages: the Richards family rebuilding the multiverse."
+    }
+   }
+  ]
+ },
+ "bw1984": {
+  "msh1": [
+   {
+    "cap": {
+     "id": "Para pahlawan dan penjahat tiba-tiba terseret ke luar angkasa.",
+     "en": "Heroes and villains are suddenly pulled into deep space."
+    },
+    "need": {
+     "id": "Secret Wars (1984) #1 — para pahlawan muncul di konstruksi Beyonder.",
+     "en": "Secret Wars (1984) #1 — the heroes appearing in the Beyonder's construct."
+    }
+   },
+   {
+    "cap": {
+     "id": "Pesan Beyonder menggema di langit.",
+     "en": "The Beyonder's message echoes through the sky."
+    },
+    "need": {
+     "id": "#1 — cahaya Beyonder dan pesannya.",
+     "en": "#1 — the Beyonder's light and message."
+    }
+   }
+  ],
+  "msh3": [
+   {
+    "cap": {
+     "id": "Doom mengubah dua warga Denver menjadi Titania dan Volcana.",
+     "en": "Doom transforms two Denver residents into Titania and Volcana."
+    },
+    "need": {
+     "id": "#3 — transformasi Titania dan Volcana.",
+     "en": "#3 — Titania and Volcana's transformation."
+    }
+   }
+  ],
+  "msh4": [
+   {
+    "cap": {
+     "id": "Molecule Man mengangkat pegunungan raksasa.",
+     "en": "Molecule Man lifts an enormous mountain range."
+    },
+    "need": {
+     "id": "#4 — gunung diangkat ke udara.",
+     "en": "#4 — the mountain lifted into the air."
+    }
+   },
+   {
+    "cap": {
+     "id": "Hulk menahan beban gunung di atas kepalanya.",
+     "en": "The Hulk holds the mountain's weight above his head."
+    },
+    "need": {
+     "id": "#4 — Hulk menahan gunung.",
+     "en": "#4 — the Hulk holding up the mountain."
+    }
+   }
+  ],
+  "msh8": [
+   {
+    "cap": {
+     "id": "Spider-Man menemukan mesin alien di markas pahlawan.",
+     "en": "Spider-Man finds an alien machine in the heroes' base."
+    },
+    "need": {
+     "id": "#8 — Spider-Man di depan mesin.",
+     "en": "#8 — Spider-Man in front of the machine."
+    }
+   },
+   {
+    "cap": {
+     "id": "Kostum hitam menyelimuti tubuhnya untuk pertama kali.",
+     "en": "The black costume covers him for the first time."
+    },
+    "need": {
+     "id": "#8 — kemunculan pertama kostum hitam.",
+     "en": "#8 — the first appearance of the black costume."
+    }
+   }
+  ],
+  "msh9": [
+   {
+    "cap": {
+     "id": "Galactus bersiap melahap Battleworld.",
+     "en": "Galactus prepares to devour Battleworld."
+    },
+    "need": {
+     "id": "#9 — Galactus dan mesinnya.",
+     "en": "#9 — Galactus and his machine."
+    }
+   }
+  ],
+  "msh10": [
+   {
+    "cap": {
+     "id": "Doom merampas kekuatan Beyonder.",
+     "en": "Doom seizes the Beyonder's power."
+    },
+    "need": {
+     "id": "#10 — Doom menjadi mahakuasa.",
+     "en": "#10 — Doom becoming all-powerful."
+    }
+   }
+  ],
+  "msh12": [
+   {
+    "cap": {
+     "id": "Para pahlawan pulang ke Bumi.",
+     "en": "The heroes return to Earth."
+    },
+    "need": {
+     "id": "#12 — kepulangan para pahlawan.",
+     "en": "#12 — the heroes' homecoming."
+    }
+   },
+   {
+    "cap": {
+     "id": "Ben Grimm memilih tinggal di Battleworld.",
+     "en": "Ben Grimm chooses to stay on Battleworld."
+    },
+    "need": {
+     "id": "#12 — Thing memilih tinggal.",
+     "en": "#12 — the Thing staying behind."
+    }
+   }
+  ]
+ },
+ "bwmcu": {}
 }

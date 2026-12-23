@@ -7,7 +7,7 @@ const SITE = (process.env.SITE_URL || 'https://battleworld-map.pages.dev').repla
 const J = p => JSON.parse(readFileSync(p, 'utf8'));
 const tpl = readFileSync('tools/page.template.html', 'utf8');
 const en = J('public/data/i18n/en.json');
-const maps = ['bw2015', 'bw1984'].map(id => J(`public/data/${id}.json`));
+const maps = ['bw2015', 'bw1984', 'bwmcu'].map(id => J(`public/data/${id}.json`));
 const glossary = J('public/data/glossary.json');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -19,14 +19,14 @@ const META = {
   id: {
     path: '/', ogLocale: 'id_ID', ogLocaleAlt: 'en_US', h1: 'Peta Interaktif Battleworld — Secret Wars',
     title: 'Peta Battleworld Interaktif — Secret Wars 2015 & 1984 | Battleworld Atlas',
-    desc: 'Jelajahi peta interaktif Battleworld Marvel ala Google Maps: 26 domain Secret Wars (2015), planet Beyonder (1984), mode globe 3D, karakter, glosarium lore, dan alur cerita per isu.',
+    desc: 'Jelajahi peta interaktif Battleworld Marvel ala Google Maps: 41 domain resmi Secret Wars (2015), planet Beyonder (1984), mode globe 3D, karakter, glosarium lore, dan alur cerita per isu.',
     keywords: 'Battleworld, peta Battleworld, Secret Wars 2015, Secret Wars 1984, Doom, Marvel, domain Battleworld, The Shield, Doomstadt, glosarium Marvel',
     tagline: 'Peta interaktif Secret Wars', listTitle: 'Domain di Battleworld', termsTitle: 'Glosarium'
   },
   en: {
     path: '/en/', ogLocale: 'en_US', ogLocaleAlt: 'id_ID', h1: 'Interactive Battleworld Map — Secret Wars',
     title: 'Interactive Battleworld Map — Secret Wars 2015 & 1984 | Battleworld Atlas',
-    desc: 'Explore an interactive, Google-Maps-style map of Marvel\'s Battleworld: all 26 Secret Wars (2015) domains, the Beyonder\'s 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.',
+    desc: 'Explore an interactive, Google-Maps-style map of Marvel\'s Battleworld: all 41 official Secret Wars (2015) domains, the Beyonder\'s 1984 planet, a 3D globe mode, characters, a lore glossary and an issue-by-issue story timeline.',
     keywords: 'Battleworld, Battleworld map, Secret Wars 2015, Secret Wars 1984, God Emperor Doom, Marvel, Battleworld domains, The Shield, Doomstadt, Marvel glossary',
     tagline: 'Interactive Secret Wars map', listTitle: 'Domains of Battleworld', termsTitle: 'Glossary'
   }

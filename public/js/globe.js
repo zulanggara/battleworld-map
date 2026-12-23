@@ -126,7 +126,7 @@
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         for (const l of o.labels) { const [X, Y, Z] = project(l.x, l.y); if (Z < 0.3) continue;
           if (l.minor && S.R < S.Rbase * 1.25) continue;
-          ctx.globalAlpha = Math.min(1, (Z - 0.3) * 3); ctx.font = `700 ${fs * (l.scale || 1)}px "Barlow Condensed", "Arial Narrow", sans-serif`;
+          ctx.globalAlpha = Math.min(1, (Z - 0.3) * 3); ctx.font = `700 ${fs * 1.15 * (l.scale || 1)}px "Almendra SC", Georgia, serif`;
           ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(l.text.toUpperCase(), X, Y); ctx.fillStyle = '#fff'; ctx.fillText(l.text.toUpperCase(), X, Y); }
         ctx.globalAlpha = 1;
       }

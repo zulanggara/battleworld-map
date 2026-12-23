@@ -1,0 +1,196 @@
+{
+ "id": "bwmcu",
+ "title": "Battleworld MCU",
+ "subtitle": "Avengers: Doomsday (2026) — mengandung spoiler",
+ "credit": "Avengers: Doomsday (2026), Marvel Studios. Data dari Marvel Cinematic Universe Wiki.",
+ "intro": "SPOILER. Versi film Battleworld: Doom menciptakannya dari World Heart dan jiwa murni James Rogers setelah incursion terakhir. Berbeda dari komik, di sini Doom sendiri yang sengaja menghancurkan multiverse. Baru empat wilayah yang diketahui namanya. Bentuk dan posisinya di peta ini rekaan.",
+ "generator": {
+  "seed": 2026,
+  "points": 6000,
+  "R": 215,
+  "noise": 0.24,
+  "rx": 430,
+  "ry": 400
+ },
+ "kmPerUnit": 40,
+ "spoiler": true,
+ "categories": {
+  "pusat": "Pusat Kekuasaan",
+  "liar": "Wilayah Liar"
+ },
+ "domains": [
+  {
+   "id": "mcu-doomstadt",
+   "name": "Doomstadt",
+   "seed": [
+    500,
+    520
+   ],
+   "w": 1.0,
+   "zone": "north",
+   "biome": "city",
+   "color": "#3f7a45",
+   "category": [
+    "pusat"
+   ],
+   "ruler": "Dewa-Kaisar Doom",
+   "origin": "Ibu kota Doom",
+   "series": [
+    {
+     "title": "Avengers: Doomsday (2026)",
+     "creators": "Anthony & Joe Russo"
+    }
+   ],
+   "characters": [
+    "mcu-doom",
+    "mcu-reed",
+    "mcu-sue",
+    "mcu-johnny",
+    "mcu-ben",
+    "mcu-franklin"
+   ],
+   "desc": "Pusat kekuasaan Doom, ditandai menara Doomstadt Tower. Fantastic Four, yang ingatannya diganti, menjadi penegak kehendaknya; Reed Richards menjadi pewartanya.",
+   "art": "Menara raksasa di tengah ibu kota."
+  },
+  {
+   "id": "mcu-avalon",
+   "name": "Avalon",
+   "seed": [
+    270,
+    700
+   ],
+   "w": 0.95,
+   "zone": "north",
+   "biome": "forest",
+   "color": "#7f86d6",
+   "category": [
+    "liar"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Negeri kaum witchbreed",
+   "series": [
+    {
+     "title": "Avengers: Doomsday (2026)",
+     "creators": "Anthony & Joe Russo"
+    }
+   ],
+   "characters": [],
+   "desc": "Disebut dalam khotbah Reed Richards sebagai tempat tinggal kaum witchbreed. Belum banyak yang diketahui.",
+   "art": "Belum ada deskripsi visual di sumber."
+  },
+  {
+   "id": "mcu-savage-land",
+   "name": "Savage Land",
+   "seed": [
+    290,
+    320
+   ],
+   "w": 1.0,
+   "zone": "north",
+   "biome": "jungle",
+   "color": "#4f8f4a",
+   "category": [
+    "liar"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Negeri iblis merah",
+   "series": [
+    {
+     "title": "Avengers: Doomsday (2026)",
+     "creators": "Anthony & Joe Russo"
+    }
+   ],
+   "characters": [],
+   "desc": "Wilayah liar yang dihuni iblis-iblis merah, menurut khotbah yang sama.",
+   "art": "Belum ada deskripsi visual di sumber."
+  },
+  {
+   "id": "mcu-helios",
+   "name": "Helios",
+   "seed": [
+    740,
+    400
+   ],
+   "w": 1.0,
+   "zone": "north",
+   "biome": "desert",
+   "color": "#d98a3d",
+   "category": [
+    "liar"
+   ],
+   "ruler": "Tidak diketahui",
+   "origin": "Arena gladiator",
+   "series": [
+    {
+     "title": "Avengers: Doomsday (2026)",
+     "creators": "Anthony & Joe Russo"
+    }
+   ],
+   "characters": [
+    "mcu-steve"
+   ],
+   "desc": "Terkenal dengan arena pertarungannya. Doom menghukum Steve Rogers menjadi gladiator di sini.",
+   "art": "Arena pertarungan gladiator."
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "mcu-tower",
+   "name": "Doomstadt Tower",
+   "at": [
+    520,
+    560
+   ],
+   "icon": "castle",
+   "domain": "mcu-doomstadt",
+   "desc": "Menara utama di Doomstadt.",
+   "characters": [
+    "mcu-doom"
+   ]
+  }
+ ],
+ "events": [],
+ "characters": {
+  "mcu-doom": {
+   "name": "Dewa-Kaisar Doom",
+   "real": "Victor von Doom",
+   "desc": "Pencipta dan penguasa Battleworld versi film."
+  },
+  "mcu-reed": {
+   "name": "Mister Fantastic",
+   "real": "Reed Richards",
+   "desc": "Pewarta Doom setelah \"Awakening\"."
+  },
+  "mcu-sue": {
+   "name": "Malice",
+   "real": "Sue Storm",
+   "desc": "Penegak kehendak Doom."
+  },
+  "mcu-johnny": {
+   "name": "Human Torch",
+   "real": "Johnny Storm",
+   "desc": "Penegak kehendak Doom."
+  },
+  "mcu-ben": {
+   "name": "The Thing",
+   "real": "Ben Grimm",
+   "desc": "Penegak kehendak Doom."
+  },
+  "mcu-franklin": {
+   "name": "Franklin Richards",
+   "real": "Franklin Richards",
+   "desc": "Tercatat sebagai penghuni Battleworld."
+  },
+  "mcu-steve": {
+   "name": "Nomad",
+   "real": "Steve Rogers",
+   "desc": "Dihukum menjadi gladiator di Helios."
+  }
+ },
+ "sources": [
+  {
+   "label": "MCU Wiki — Battleworld",
+   "url": "https://marvelcinematicuniverse.fandom.com/wiki/Battleworld"
+  }
+ ]
+}

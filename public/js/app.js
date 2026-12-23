@@ -6,25 +6,27 @@
 
   const MAPS = [
     { id: 'bw2015', title: 'Battleworld 2015', desc: { id: 'Secret Wars (2015) #1–9 — kerajaan Dewa-Kaisar Doom', en: 'Secret Wars (2015) #1–9 — God Emperor Doom\'s realm' } },
-    { id: 'bw1984', title: 'Battleworld 1984', desc: { id: 'Planet Beyonder — Secret Wars (1984) & Battleworld (2023–24)', en: 'The Beyonder\'s planet — Secret Wars (1984) & Battleworld (2023–24)' } }
+    { id: 'bw1984', title: 'Battleworld 1984', desc: { id: 'Planet Beyonder — Secret Wars (1984) & Battleworld (2023–24)', en: 'The Beyonder\'s planet — Secret Wars (1984) & Battleworld (2023–24)' } },
+    { id: 'bwmcu', title: 'Battleworld MCU', spoiler: true, desc: { id: '⚠ Spoiler Avengers: Doomsday (2026)', en: '⚠ Spoilers for Avengers: Doomsday (2026)' } }
   ];
   const BUILTIN_STYLES = [
     { id: 'satellite', name: () => t('styleSatellite'), ocean: '#0e3a56', light: true, thumb: 'linear-gradient(135deg,#365a2a,#77736a 45%,#15567a 46%)' },
-    { id: 'political', name: () => t('stylePolitical'), ocean: '#a8d4ea', thumb: 'linear-gradient(135deg,#d1495b 0 33%,#3f7a45 33% 66%,#a8d4ea 66%)' },
+    { id: 'political', name: () => t('stylePolitical'), ocean: '#6d8fc4', thumb: 'linear-gradient(135deg,#ecd3c3 0 33%,#cfe6c0 33% 66%,#6d8fc4 66%)' },
     { id: 'atlas', name: () => t('styleAtlas'), ocean: '#d9c79c', thumb: 'linear-gradient(135deg,#efe2bf,#cdbb8f 60%,#a88a55)' },
     { id: 'doom', name: () => t('styleDoom'), ocean: '#06100c', light: true, dark: true, thumb: 'linear-gradient(135deg,#06100c 40%,#2bd67b 41% 44%,#0d1f17 45%)' }
   ];
-  const KM_PER_UNIT = 12;
+  // id domain lama → domain resmi yang memuatnya (tautan lama tetap jalan)
+  const LEGACY = { timely: 'valley-doom', yinsen: 'city' };
   const MODES = [
     { id: 'walk', key: 'mWalk', icon: '🚶', kmh: 5 }, { id: 'dino', key: 'mDino', icon: '🦖', kmh: 45 },
     { id: 'jet', key: 'mJet', icon: '✈️', kmh: 2200 }, { id: 'thor', key: 'mThor', icon: '⚡', kmh: 60000 }
   ];
-  const LM_ICON = { castle: '🏰', arena: '🏟️', hammer: '🔨', sun: '☀️', core: '⚛️', gate: '🛡️', raft: '🛟', mountain: '⛰️' };
+  const LM_ICON = { castle: '🏰', arena: '🏟️', hammer: '🔨', sun: '☀️', core: '⚛️', gate: '🛡️', raft: '🛟', mountain: '⛰️', moon: '🌑' };
 
   // ---------- state ----------
   const S = {
     mapId: localStorage.getItem('bw:map') || 'bw2015',
-    style: localStorage.getItem('bw:style') || 'satellite',
+    style: localStorage.getItem('bw:style') || 'political',
     data: null, geo: null, polys: {}, labels: {}, landmarks: {}, events: [], pins: {},
     layers: { labels: true, landmarks: true, events: true, pins: true, grid: false },
     autoGlobe: localStorage.getItem('bw:autoGlobe') !== '0',
@@ -42,7 +44,9 @@
     set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
   };
   const uKey = k => `bw:${S.mapId}:${k}`;
-  const fandom = q => `https://marvel.fandom.com/wiki/Special:Search?query=${encodeURIComponent(q)}`;
+  const wikiHost = () => S.mapId === 'bwmcu' ? 'marvelcinematicuniverse' : 'marvel';
+  const fandom = q => `https://${wikiHost()}.fandom.com/wiki/Special:Search?query=${encodeURIComponent(q)}`;
+  const wikiPage = d => d.wiki ? `https://marvel.fandom.com/wiki/${encodeURI(d.wiki)}` : null;
   const initials = s => String(s).replace(/\(.*?\)/g, '').split(/[\s-]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   function hashColor(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return `hsl(${Math.abs(h) % 360} 48% 38%)`; }
   function toast(msg) { const el = $('#toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 2600); }
@@ -51,15 +55,25 @@
   const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(u); return r.json(); });
 
   // ---------- dunia melingkar: peta diulang ke samping (laut antar daratan 20%) ----------
-  const KS = [-2, -1, 0, 1, 2];
+  const KS = innerWidth < 900 ? [-1, 0, 1] : [-2, -1, 0, 1, 2]; // HP: lebih sedikit salinan = lebih ringan
   const offs = () => KS.map(k => k * (S.world ? S.world.P : 0));
   const wrapX = x => S.world ? S.world.x0 + (((x - S.world.x0) % S.world.P) + S.world.P) % S.world.P : x;
   const nearShift = x => S.world ? Math.round((map.getCenter().lng - x) / S.world.P) * S.world.P : 0;
   function computeWorld() {
     let mn = 1e9, mx = -1e9;
     for (const g of Object.values(S.geo.domains)) for (const r of g.rings) for (const p of r) { if (p[0] < mn) mn = p[0]; if (p[0] > mx) mx = p[0]; }
-    const P = Math.round((mx - mn) / 0.8), cx = (mn + mx) / 2;
+    // peta 2015 sudah melingkar (geo.period); peta lain diberi jeda laut 20%
+    const P = S.geo.period || Math.round((mx - mn) / 0.8), cx = S.geo.period ? P / 2 : (mn + mx) / 2;
     S.world = { P, cx, x0: cx - P / 2 }; BWGlobe.setWorld(P, cx);
+  }
+
+  // jarak nyata di permukaan bola (peta datar = Mercator, jadi skala mengecil ke arah kutub)
+  const kmU = () => S.data.kmPerUnit || 12;
+  const latCos = y => Math.cos(BWGlobe.toLL(0, y)[1] * Math.PI / 180);
+  function distKm(a, b) {
+    const D = Math.PI / 180, [o1, l1] = BWGlobe.toLL(...a), [o2, l2] = BWGlobe.toLL(...b);
+    const h = Math.sin((l2 - l1) * D / 2) ** 2 + Math.cos(l1 * D) * Math.cos(l2 * D) * Math.sin((o2 - o1) * D / 2) ** 2;
+    return 2 * Math.asin(Math.min(1, Math.sqrt(h))) * S.world.P * kmU() / (2 * Math.PI);
   }
 
   // ---------- gambar (manifest dari folder images/) ----------
@@ -72,7 +86,7 @@
   function slot(kind, id, need, opts = {}) {
     const list = images(kind, id);
     if (list.length) return list.slice(0, opts.max || 1).map(src => `<figure class="slot filled ${opts.cls || ''}"><img src="${esc(src)}" alt="${esc(opts.alt || need)}" loading="lazy" data-full="${esc(src)}"></figure>`).join('');
-    return `<figure class="slot empty ${opts.cls || ''}"><div><b>🖼️ ${t('imgMissing')}</b><span>${t('imgNeed')}: ${esc(need)}</span><code>images/${kind}/${esc(id)}.jpg</code></div></figure>`;
+    return `<figure class="slot empty ${opts.cls || ''}"><div><b>🖼️ ${t('imgMissing')}</b><span>${t('imgNeed')}: ${esc(need)}</span><code>images/${kind}/${esc(id)}.jpg</code><a href="${esc(opts.wiki || fandom((opts.alt || need).split(' — ')[0].replace(/\(.*?\)/g, '').trim()))}" target="_blank" rel="noopener">${t('findWiki')} ↗</a></div></figure>`;
   }
 
   // ---------- map ----------
@@ -81,11 +95,12 @@
     zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90, maxBoundsViscosity: 0.8
   });
   map.setMaxBounds([[-450, -1e7], [1450, 1e7]]);
-  ['texture', 'domains', 'grid', 'route', 'labels', 'markers'].forEach((p, i) => { map.createPane(p).style.zIndex = 350 + i * 10; });
+  ['texture', 'domains', 'grid', 'route', 'places', 'labels', 'markers'].forEach((p, i) => { map.createPane(p).style.zIndex = 350 + i * 10; });
   map.getPane('labels').style.pointerEvents = 'none';
+  map.getPane('places').style.pointerEvents = 'none';
   map.getPane('grid').style.pointerEvents = 'none';
   const groups = {
-    texture: L.layerGroup().addTo(map), domains: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map),
+    texture: L.layerGroup().addTo(map), domains: L.layerGroup().addTo(map), labels: L.layerGroup().addTo(map), places: L.layerGroup().addTo(map),
     landmarks: L.layerGroup().addTo(map), events: L.layerGroup().addTo(map), pins: L.layerGroup().addTo(map),
     grid: L.layerGroup(), route: L.layerGroup().addTo(map)
   };
@@ -114,11 +129,11 @@
     map.setView(ll(xy), S.fitZoom + 0.75, { animate: false });
   }
   function globeOverlay() {
-    const st = currentStyle();
+    const st = currentStyle(), maxA = Math.max(...Object.values(S.geo.domains).map(g => g.area));
     return {
       domains: S.data.domains.filter(d => S.geo.domains[d.id]).map(d => ({ id: d.id, rings: S.geo.domains[d.id].rings })),
-      borders: true, borderColor: st.id === 'political' ? '#ffffff' : st.id === 'atlas' ? '#5a3e1b' : 'rgba(255,255,255,.8)',
-      labels: S.layers.labels ? S.data.domains.filter(d => S.geo.domains[d.id]).map(d => { const g = S.geo.domains[d.id]; return { x: (d.labelAt || g.label)[0], y: (d.labelAt || g.label)[1], text: d.name, minor: g.area < 9000 }; }) : [],
+      borders: true, borderColor: st.id === 'political' ? '#3c4260' : st.id === 'atlas' ? '#5a3e1b' : 'rgba(255,255,255,.8)',
+      labels: S.layers.labels ? S.data.domains.filter(d => S.geo.domains[d.id]).map(d => { const g = S.geo.domains[d.id]; return { x: (d.labelAt || g.label)[0], y: (d.labelAt || g.label)[1], text: d.name, minor: g.area < maxA * 0.05, scale: Math.max(.8, Math.min(1.25, .7 + Math.sqrt(g.area / maxA))) }; }) : [],
       markers: [
         ...(S.layers.landmarks ? (S.data.landmarks || []).map(l => ({ x: l.at[0], y: l.at[1], emoji: LM_ICON[l.icon] || '📍' })) : []),
         ...(S.layers.events ? (S.data.events || []).filter(e => eventPos(e) && (!S.issue || e.issue === S.issue)).map(e => { const p = eventPos(e); return { x: p[0] + 18, y: p[1] - 18, issue: e.issue, on: e.issue === S.issue }; }) : [])
@@ -129,8 +144,8 @@
   async function refreshGlobeTexture() {
     const st = currentStyle(), k = `${S.mapId}:${st.id}`;
     if (!S.globeTex[k]) {
-      const src = st.custom ? await loadImg(await customUrl(st)) : await buildTexture(st.id);
-      const span = st.custom ? { x0: 0, w: 1000 } : { x0: S.world.x0, w: S.world.P };
+      const src = st.custom ? await tiledImage(st) : await buildTexture(st.id);
+      const span = { x0: S.world.x0, w: S.world.P };
       S.globeTex[k] = BWTexture.globe(src, span, st.ocean, innerWidth < 900 ? 768 : 1024, S.world);
     }
     globe.setTexture(S.globeTex[k], st.ocean); globe.setDark(!!st.dark);
@@ -163,13 +178,17 @@
   async function loadMap(id, keepView) {
     S.mapId = id; localStorage.setItem('bw:map', id);
     const [data, geo] = await Promise.all([getJSON(`/data/${id}.json`), getJSON(`/data/${id}.geo.json`)]);
-    S.data = localize(data); S.geo = geo; computeWorld(); S.selected = null; S.filter = null; S.issue = 0; stopPlay(); clearRoute();
+    S.data = localize(data); S.geo = geo; computeWorld();
+    for (const l of S.data.landmarks || []) l.at = l.at || geo.landmarks?.[l.id] || [500, 500];
+    S.places = (geo.places || []).map(([dom, name, x, y, tier]) => ({ dom, name, at: [x, y], tier }));
+    S.selected = null; S.filter = null; S.issue = 0; stopPlay(); clearRoute();
     S.adj = {};
     for (const [a, b] of geo.adjacency) { (S.adj[a] ||= new Set()).add(b); (S.adj[b] ||= new Set()).add(a); }
     Object.values(groups).forEach(g => g.clearLayers());
     buildDomains(); buildLabels(); buildLandmarks(); buildEvents(); buildPins(); buildGrid();
     await applyStyle(S.style);
     renderChips(); renderIssues(); renderDrawer();
+    $('#timeline').hidden = !(S.data.events || []).length;
     $('#credit').textContent = S.data.credit;
     if (!$('#panel').hidden) closePanel();
     if (!keepView) fitAll(false);
@@ -179,9 +198,10 @@
   function fitAll(animate = true) {
     if (globe.active) return globe.focus(500, 520, 1);
     const pad = innerWidth < 900 ? [10, 10] : [60, 60];
-    S.fitZoom = map.getBoundsZoom([[0, 0], [1000, 1000]], false, L.point(pad[0] * 2, pad[1] * 2));
+    const [lo, hi] = S.data.view || [0, 1000], half = S.data.view ? 270 : 500, b = [[lo, 500 - half], [hi, 500 + half]];
+    S.fitZoom = map.getBoundsZoom(b, false, L.point(pad[0] * 2, pad[1] * 2));
     map.setMinZoom(S.fitZoom - 0.75);
-    map.fitBounds([[0, 0], [1000, 1000]], { padding: pad, animate });
+    map.fitBounds(b, { padding: pad, animate });
   }
 
   // ---------- domains ----------
@@ -192,7 +212,7 @@
     const base = {
       satellite: { color: '#ffffff', weight: 1.2, opacity: .7, dashArray: '4 4', fillColor: d.color, fillOpacity: .06 },
       custom: { color: st.light ? '#ffffff' : '#222222', weight: 1, opacity: .45, dashArray: '4 4', fillColor: d.color, fillOpacity: .02 },
-      political: { color: '#ffffff', weight: 1.6, opacity: 1, fillColor: d.color, fillOpacity: .0 },
+      political: { color: '#4a4a60', weight: 1.5, opacity: .8, dashArray: '4 4', fillColor: d.color, fillOpacity: .0 },
       atlas: { color: '#5a3e1b', weight: 1.4, opacity: .85, dashArray: '6 3 1 3', fillColor: d.color, fillOpacity: .1 },
       doom: { color: d.color, weight: 1.6, opacity: .95, fillColor: d.color, fillOpacity: .06 }
     }[kind];
@@ -224,24 +244,35 @@
   function restyleDomains() { for (const d of S.data.domains) S.polys[d.id]?.setStyle(domainStyle(d, S.selected === d.id ? 'sel' : null)); }
 
   // ---------- labels ----------
+  // Nama wilayah ala peta Azgaar: ukuran huruf menempel pada peta (ikut membesar saat zoom), miring mengikuti
+  // bentuk wilayah. Yang belum terbaca diganti nomor resminya; nama tempat muncul bertahap saat zoom.
+  const splitName = n => { const w = n.split(' '); if (w.length < 2) return [n]; let best = 1, bd = 1e9; for (let i = 1; i < w.length; i++) { const d = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (d < bd) { bd = d; best = i; } } return [w.slice(0, best).join(' '), w.slice(best).join(' ')]; };
   function buildLabels() {
     S.labels = {};
-    const maxA = Math.max(...Object.values(S.geo.domains).map(g => g.area));
     for (const d of S.data.domains) {
       const g = S.geo.domains[d.id]; if (!g) continue;
-      const fs = Math.round(10 + 9 * Math.sqrt(g.area / maxA)), minor = g.area / maxA < 0.12;
-      const words = d.name.split(' ');
-      let nm = esc(d.name);
-      if (d.name.length > 13 && words.length > 1) { let best = 1, bd = 1e9; for (let i = 1; i < words.length; i++) { const a = words.slice(0, i).join(' ').length, b = words.slice(i).join(' ').length; if (Math.abs(a - b) < bd) { bd = Math.abs(a - b); best = i; } } nm = esc(words.slice(0, best).join(' ')) + '<br>' + esc(words.slice(best).join(' ')); }
-      const at = d.zone === 'shield' ? [880, 255] : (d.labelAt || g.label);
-      S.labels[d.id] = offs().map(dx => L.marker(ll([at[0] + dx, at[1]]), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="dom-label ${minor ? 'minor' : ''}" style="--fs:${fs}px"><span>${nm}</span></div>`, iconSize: [0, 0] }) }).addTo(groups.labels));
+      const fit = lines => Math.min(g.len * 0.9 / (Math.max(...lines.map(l => l.length)) * 0.56), g.hgt * 0.8 / lines.length);
+      const one = [d.name], two = splitName(d.name), lines = fit(two) > fit(one) * 1.12 ? two : one;
+      const shield = d.zone === 'shield', u = shield ? 7 : Math.max(5, Math.min(S.data.domains.length > 20 ? 21 : 44, fit(lines)));
+      const at = shield && !S.geo.period ? [880, 255] : (d.labelAt || g.label);
+      S.labels[d.id] = offs().map(dx => L.marker(ll([at[0] + dx, at[1]]), { pane: 'labels', interactive: false, keyboard: false, icon: L.divIcon({ className: '', html: `<div class="dom-label" style="--u:${u.toFixed(2)};--rot:${shield ? 0 : -g.rot}deg"><span>${(shield ? one : lines).map(esc).join('<br>')}</span>${d.no ? `<b>${d.no}</b>` : ''}</div>`, iconSize: [0, 0] }) }).addTo(groups.labels));
+      S.labels[d.id].u = u;
     }
     updateLabelScale();
   }
   function updateLabelScale() {
-    const z = map.getZoom();
-    document.documentElement.style.setProperty('--ls', Math.max(0.72, Math.min(2.2, Math.pow(1.55, z))).toFixed(3));
-    document.body.classList.toggle('lbl-small', z < -0.4);
+    const k = Math.pow(2, map.getZoom());
+    document.documentElement.style.setProperty('--z', k.toFixed(4));
+    for (const list of Object.values(S.labels)) { const px = list.u * k;
+      for (const m of list) { const el = m.getElement()?.firstElementChild; if (!el) continue; el.classList.toggle('tiny', px < 9); el.classList.toggle('huge', px > 54); } }
+  }
+  // hanya tempat yang terlihat di layar yang dibuat, supaya tetap ringan
+  function renderPlaces() {
+    groups.places.clearLayers(); const z = map.getZoom(); if (!S.places?.length || !S.layers.labels || z < 0.9) return;
+    const b = map.getBounds().pad(0.15);
+    for (const p of S.places) { if (p.tier > 1 && z < 1.6) continue;
+      for (const dx of offs()) { const at = ll([p.at[0] + dx, p.at[1]]); if (!b.contains(at)) continue;
+        L.marker(at, { pane: 'places', interactive: false, keyboard: false, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<div class="place t${p.tier}"><i></i><span>${esc(p.name)}</span></div>` }) }).addTo(groups.places); } }
   }
   function refreshLabelDim() {
     for (const d of S.data.domains) for (const m of S.labels[d.id] || []) { const el = m.getElement()?.firstElementChild; if (el) el.classList.toggle('dim', !!S.filter && !d.category.includes(S.filter)); }
@@ -325,8 +356,19 @@
     if (!S.customUrls[st.id]) { const rec = await idb.get(st.id); S.customUrls[st.id] = URL.createObjectURL(rec.blob); }
     return S.customUrls[st.id];
   }
+  // gambar gaya kustom menutupi satu putaran dunia; 6% tepi kanan dibaurkan dengan cerminan tepi kiri agar sambungan halus
+  async function tiledImage(st) {
+    if (S.tiled?.[st.id]) return S.tiled[st.id];
+    const img = await loadImg(await customUrl(st)), k = Math.min(1, 2560 / Math.max(img.naturalWidth, img.naturalHeight));
+    const w = Math.round(img.naturalWidth * k), h = Math.round(img.naturalHeight * k), e = Math.round(w * 0.06);
+    const mk = (a, b) => Object.assign(document.createElement('canvas'), { width: a, height: b }), cv = mk(w, h), c = cv.getContext('2d');
+    c.drawImage(img, 0, 0, w, h);
+    const s = mk(e, h), x = s.getContext('2d'); x.translate(e, 0); x.scale(-1, 1); x.drawImage(cv, 0, 0, e, h, 0, 0, e, h); x.setTransform(1, 0, 0, 1, 0, 0);
+    const g = x.createLinearGradient(0, 0, e, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, '#000'); x.globalCompositeOperation = 'destination-in'; x.fillStyle = g; x.fillRect(0, 0, e, h);
+    c.drawImage(s, w - e, 0); return ((S.tiled ||= {})[st.id] = cv);
+  }
   async function applyStyle(id) {
-    if (!S.styles.some(s => s.id === id)) id = 'satellite';
+    if (!S.styles.some(s => s.id === id)) id = 'political';
     S.style = id; localStorage.setItem('bw:style', id);
     const st = currentStyle();
     document.body.className = document.body.className.replace(/\bst-[\w-]+/g, '').trim() + ` st-${st.custom ? 'custom' : id}`;
@@ -335,10 +377,10 @@
     $('#map').style.background = st.ocean;
     groups.texture.clearLayers();
     let url = null;
-    if (st.custom) url = await customUrl(st);
+    if (st.custom) { const cv = await tiledImage(st); url = cv._url || (cv._url = cv.toDataURL('image/jpeg', 0.9)); }
     else if (id === 'satellite' || id === 'atlas') { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/jpeg', 0.86)); }
     else { const cv = await buildTexture(id); url = cv._url || (cv._url = cv.toDataURL('image/png')); }
-    if (url) for (const dx of offs()) { const b = st.custom ? [[0, dx], [1000, 1000 + dx]] : [[0, S.world.x0 + dx], [1000, S.world.x0 + S.world.P + dx]]; L.imageOverlay(url, b, { pane: 'texture', interactive: false }).addTo(groups.texture); }
+    if (url) for (const dx of offs()) { const b = [[0, S.world.x0 + dx], [1000, S.world.x0 + S.world.P + dx + 0.8]]; /* +0.8: tumpang tindih tipis agar tak ada garis sambungan */ L.imageOverlay(url, b, { pane: 'texture', interactive: false }).addTo(groups.texture); }
     const gridColor = id === 'political' ? '#335' : id === 'atlas' ? '#5a3e1b' : '#fff';
     groups.grid.eachLayer(l => l.setStyle && l.setStyle({ color: gridColor }));
     restyleDomains();
@@ -382,10 +424,11 @@
     };
   }
   function downloadTemplate() {
-    const cv = BWTexture.build(S.data, S.geo, 'political', 2048), ctx = cv.getContext('2d'), k = 2048 / 1000;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 34px Arial Narrow, Arial, sans-serif';
+    const src = BWTexture.build(S.data, S.geo, 'political', 2048, { x0: S.world.x0, w: S.world.P }), cv = Object.assign(document.createElement('canvas'), { width: 2048, height: 2048 });
+    const ctx = cv.getContext('2d'), k = 2048 / 1000, px = x => (x - S.world.x0) / S.world.P * 2048; ctx.drawImage(src, 0, 0, 2048, 2048);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `700 ${S.data.domains.length > 20 ? 20 : 34}px Arial Narrow, Arial, sans-serif`;
     for (const d of S.data.domains) { const g = S.geo.domains[d.id]; if (!g) continue; const p = d.labelAt || g.label;
-      ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.strokeText(d.name.toUpperCase(), p[0] * k, (1000 - p[1]) * k); ctx.fillStyle = '#111'; ctx.fillText(d.name.toUpperCase(), p[0] * k, (1000 - p[1]) * k); }
+      ctx.lineWidth = 6; ctx.strokeStyle = '#fff'; ctx.strokeText(d.name.toUpperCase(), px(p[0]), (1000 - p[1]) * k); ctx.fillStyle = '#111'; ctx.fillText(d.name.toUpperCase(), px(p[0]), (1000 - p[1]) * k); }
     cv.toBlob(b => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(b), download: `${S.mapId}-layout-template.png` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); });
   }
 
@@ -402,7 +445,7 @@
   }
   function renderDrawer() {
     $('#mapChoices').innerHTML = MAPS.map(m => `<button class="map-choice ${m.id === S.mapId ? 'on' : ''}" data-map="${m.id}">
-      <span class="mc-thumb" style="background:${m.id === 'bw2015' ? 'linear-gradient(135deg,#3f7a45,#5fbf3a 40%,#9a9a9a 41% 47%,#4d5a3e 48%)' : 'linear-gradient(135deg,#2f6fb0,#7a4fa3 50%,#b5652e)'}"></span>
+      <span class="mc-thumb" style="background:${m.id === 'bw2015' ? 'linear-gradient(135deg,#3f7a45,#5fbf3a 40%,#9a9a9a 41% 47%,#4d5a3e 48%)' : m.id === 'bwmcu' ? 'linear-gradient(135deg,#0f2f1d,#2b7a4b 60%,#d4af37)' : 'linear-gradient(135deg,#2f6fb0,#7a4fa3 50%,#b5652e)'}"></span>
       <span><b>${esc(m.title)}</b><small>${esc(loc(m.desc))}</small></span></button>`).join('');
     $('#langChoices').innerHTML = Object.entries(LANGS).map(([k, v]) => `<a class="lang-choice ${k === lang ? 'on' : ''}" href="${v.path}${location.hash}" hreflang="${k}" data-lang="${k}">${v.short} · ${v.label}</a>`).join('');
   }
@@ -478,6 +521,7 @@
   }
 
   function selectDomain(id, opts = {}) {
+    id = domById(id) ? id : LEGACY[id] || id;
     const d = domById(id); if (!d) return;
     if (S.selected && S.selected !== id) { const p = domById(S.selected); S.polys[p.id]?.setStyle(domainStyle(p)); }
     S.selected = id; S.polys[id]?.setStyle(domainStyle(d, 'sel')); S.polys[id]?.bringToFront();
@@ -487,7 +531,7 @@
     const evs = (S.data.events || []).filter(e => e.loc === id || lmById(e.loc)?.domain === id);
     const saved = store.get(uKey('saved'), []).includes(id);
     const dImg = images('domains', id)[0];
-    const areaKm = Math.round(g.area * KM_PER_UNIT * KM_PER_UNIT / 1000) * 1000;
+    const areaKm = Math.round(g.area * (kmU() * latCos(g.label[1])) ** 2 / 1000) * 1000;
     openPanel(`
       <div class="hero"><div class="art">${emblem(d)}</div>${dImg ? `<div class="hero-img" style="background-image:url('${esc(dImg)}')"></div>` : ''}
         <div class="hero-text"><h1>${esc(d.name)}</h1><p>${esc(d.origin)}</p></div></div>
@@ -499,6 +543,7 @@
         <button class="action" data-act="share" data-id="${id}"><span>⇪</span>${t('rShare')}</button>
       </div>
       <div class="rows">
+        ${d.no ? `<div class="row"><span class="ri">🗺️</span><div>${t('officialNo', d.no)}<small>Secret Wars #2</small></div></div>` : ''}
         <div class="row"><span class="ri">👑</span><div>${esc(d.ruler)}<small>${t('ruler')}</small></div></div>
         ${d.series.map(s => `<div class="row"><span class="ri">📚</span><div>${esc(s.title)}<small>${esc(s.creators)}</small></div></div>`).join('')}
         <div class="row"><span class="ri">📐</span><div>± ${fmt(areaKm)} km²<small>${t('area')} · Grid ${gridRef(...g.label)}</small></div></div>
@@ -506,12 +551,13 @@
       </div>
       <div class="p-section"><h3>${t('about')}</h3><p>${esc(d.desc)}</p></div>
       ${evs.some(e => scenesOf(e).length) ? `<div class="p-section"><h3>${t('scenes')}</h3>${evs.map(e => sceneStrip(e, true)).join('')}</div>` : ''}
-      <div class="p-section"><h3>${t('characters')}</h3>${charChips(d.characters)}</div>
-      <div class="p-section"><h3>${t('artDesc')}</h3>${dImg ? '' : slot('domains', id, `${d.name} — ${d.series[0].title}`, { cls: 'wide' })}<p style="margin-top:8px">${esc(d.art)}</p></div>
+      ${S.places.some(p => p.dom === id) ? `<div class="p-section"><h3>${t('places')}</h3><div class="chars">${S.places.filter(p => p.dom === id).map(p => `<button class="place-chip" data-place="${S.places.indexOf(p)}">${esc(p.name)}</button>`).join('')}</div></div>` : ''}
+      ${d.characters.length ? `<div class="p-section"><h3>${t('characters')}</h3>${charChips(d.characters)}</div>` : ''}
+      <div class="p-section"><h3>${t('artDesc')}</h3>${dImg ? '' : slot('domains', id, `${d.name} — ${d.series[0].title}`, { cls: 'wide', wiki: wikiPage(d) })}<p style="margin-top:8px">${esc(d.art)}</p></div>
       ${lms.length ? `<div class="p-section flush"><h3>${t('landmarks')}</h3>${lms.map(l => `<button class="list-btn" data-lm="${l.id}"><span class="num dark">${LM_ICON[l.icon] || '📍'}</span><span><b>${esc(l.name)}</b><small>${esc(l.desc.slice(0, 80))}…</small></span></button>`).join('')}</div>` : ''}
       ${evs.length ? `<div class="p-section flush"><h3>${t('happenedHere')}</h3>${evs.map(e => `<button class="list-btn" data-ev="${e.id}"><span class="num">${e.issue}</span><span><b>${esc(e.title)}</b><small>${t('issue')} #${e.issue}</small></span></button>`).join('')}</div>` : ''}
       ${galleryHtml('domain', id)}
-      <div class="p-section"><h3>${t('refs')}</h3>${refList(`${d.name} Battleworld`, d.series.filter(s => s.title.includes('(')).map(s => ({ label: `Fandom: ${s.title}`, url: fandom(s.title.replace(/#.*/, '').trim()) })))}</div>`);
+      <div class="p-section"><h3>${t('refs')}</h3>${refList(`${d.name} Battleworld`, [...(d.wiki ? [{ label: `Marvel Database: ${d.name}`, url: wikiPage(d) }] : []), ...d.series].filter(s => s.url || s.title.includes('(')).map(s => s.url ? s : ({ label: `Fandom: ${s.title}`, url: fandom(s.title.replace(/#.*/, '').trim()) })))}</div>`);
     history.replaceState(null, '', `#${S.mapId}/${id}`);
     if (globe.active) globe.setOverlay(globeOverlay());
     if (opts.fly !== false) flyToBounds(S.polys[id].getBounds());
@@ -616,7 +662,8 @@
   // ---------- geometry ----------
   function domainAt(pt) {
     const inRing = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
-    for (const d of S.data.domains) { const g = S.geo.domains[d.id]; if (!g) continue; let c = false; for (const r of g.rings) if (inRing(pt, r)) c = !c; if (c) return d; }
+    for (const d of S.data.domains) { const g = S.geo.domains[d.id]; if (!g) continue;
+      for (const dx of [0, S.world.P, -S.world.P]) { let c = false; for (const r of g.rings) if (inRing([pt[0] + dx, pt[1]], r)) c = !c; if (c) return d; } }
     return null;
   }
   function coordText([x, y]) {
@@ -630,7 +677,7 @@
     while (Q.size) {
       let u = null; for (const q of Q) if (dist[q] !== undefined && (u === null || dist[q] < dist[u])) u = q;
       if (u === null || u === b) break; Q.delete(u);
-      for (const v of S.adj[u] || []) { const nd = dist[u] + Math.hypot(pos(u)[0] - pos(v)[0], pos(u)[1] - pos(v)[1]); if (dist[v] === undefined || nd < dist[v]) { dist[v] = nd; prev[v] = u; } }
+      for (const v of S.adj[u] || []) { const nd = dist[u] + distKm(pos(u), pos(v)); if (dist[v] === undefined || nd < dist[v]) { dist[v] = nd; prev[v] = u; } }
     }
     if (dist[b] === undefined) return null;
     const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]); return path;
@@ -655,8 +702,8 @@
   }
   function renderRouteOut() {
     const { path } = S.route, pos = id => S.geo.domains[id].label;
-    let units = 0; for (let i = 1; i < path.length; i++) units += Math.hypot(pos(path[i])[0] - pos(path[i - 1])[0], pos(path[i])[1] - pos(path[i - 1])[1]);
-    const km = Math.round(units * KM_PER_UNIT), mode = MODES.find(m => m.id === S.routeMode), hrs = km / mode.kmh;
+    let sum = 0; for (let i = 1; i < path.length; i++) sum += distKm(pos(path[i]), pos(path[i - 1]));
+    const km = Math.round(sum / 10) * 10, mode = MODES.find(m => m.id === S.routeMode), hrs = km / mode.kmh;
     const time = hrs < 1 / 60 ? t('instant') : hrs < 1 ? t('minutes', Math.round(hrs * 60)) : hrs < 48 ? t('hours', hrs.toFixed(1)) : t('days', Math.round(hrs / 24));
     const crossesShield = path.some(id => domById(id).zone === 'shield');
     const danger = path.filter(id => domById(id).category.includes('bahaya') && domById(id).zone !== 'shield');
@@ -667,12 +714,15 @@
   }
   function drawRoute(r, fly = true) {
     groups.route.clearLayers(); S.routeLayer = null; if (!r) return;
-    const pts = r.path.map(id => ll(S.geo.domains[id].label));
+    // titik berurutan diambil lewat sisi terdekat (boleh melintasi tepi peta), lalu digambar di tiap salinan dunia
+    const xy = []; for (const id of r.path) { const p = [...S.geo.domains[id].label], q = xy[xy.length - 1]; if (q) p[0] += Math.round((q[0] - p[0]) / S.world.P) * S.world.P; xy.push(p); }
+    const base = xy.map(ll);
+    for (const dx of offs()) { const pts = base.map(([y, x]) => [y, x + dx]);
     L.polyline(pts, { pane: 'route', color: S.style === 'political' ? '#fff' : '#0b2a5b', weight: 9, opacity: .9, lineJoin: 'round', interactive: false }).addTo(groups.route);
     S.routeLayer = L.polyline(pts, { pane: 'route', color: '#4c8df6', weight: 5, lineJoin: 'round', dashArray: S.routeMode === 'walk' ? '1 9' : null, lineCap: 'round', interactive: false }).addTo(groups.route);
     L.circleMarker(pts[0], { pane: 'route', radius: 7, color: '#fff', weight: 3, fillColor: '#1a73e8', fillOpacity: 1 }).addTo(groups.route);
-    L.circleMarker(pts[pts.length - 1], { pane: 'route', radius: 8, color: '#fff', weight: 3, fillColor: '#d93025', fillOpacity: 1 }).addTo(groups.route);
-    if (fly) flyToBounds(L.latLngBounds(pts).pad(0.15));
+    L.circleMarker(pts[pts.length - 1], { pane: 'route', radius: 8, color: '#fff', weight: 3, fillColor: '#d93025', fillOpacity: 1 }).addTo(groups.route); }
+    if (fly) flyToBounds(L.latLngBounds(base).pad(0.15));
   }
   function clearRoute() { S.route = null; groups.route.clearLayers(); S.routeLayer = null; }
 
@@ -691,6 +741,7 @@
     const out = [];
     for (const d of S.data.domains) out.push({ t: 'domain', id: d.id, name: d.name, sub: `${t('domainKind')} · ${d.ruler}`, ico: '🗺️', hay: `${d.name} ${d.ruler} ${d.origin} ${d.series.map(s => s.title).join(' ')}` });
     for (const l of S.data.landmarks || []) out.push({ t: 'lm', id: l.id, name: l.name, sub: t('landmark'), ico: LM_ICON[l.icon] || '📍', hay: `${l.name} ${l.desc}` });
+    S.places.forEach((p, i) => out.push({ t: 'place', id: i, name: p.name, sub: `${t('placeKind')} · ${domById(p.dom)?.name || ''}`, ico: '📍', hay: p.name }));
     for (const [id, c] of Object.entries(S.data.characters)) out.push({ t: 'char', id, name: c.name, sub: `${t('charKind')} · ${c.real}`, ico: '🦸', hay: `${c.name} ${c.real}` });
     for (const p of getPins()) out.push({ t: 'pin', id: p.id, name: p.name, sub: t('pinKind'), ico: p.emoji, hay: `${p.name} ${p.desc}` });
     for (const e of S.data.events || []) out.push({ t: 'ev', id: e.id, name: `#${e.issue} ${e.title}`, sub: t('eventKind'), ico: '📖', hay: `${e.title} ${t('issue')} ${e.issue} #${e.issue}` });
@@ -707,9 +758,10 @@
     box.innerHTML = results.length ? results.map((r, i) => `<li role="option" data-i="${i}" aria-selected="${i === 0}"><span class="ico">${r.ico}</span><span><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></span></li>`).join('') : `<li><span class="muted">${t('noResult')}</span></li>`;
     box.hidden = false;
   }
+  function goPlace(i) { const p = S.places[i]; if (!p) return; selectDomain(p.dom, { fly: false }); flyToPoint(p.at, Math.max(map.getZoom(), p.tier === 1 ? 2 : 2.4)); }
   function pick(r) {
     if (!r) return; $('#searchResults').hidden = true; $('#search').value = r.name; $('#search').blur();
-    ({ domain: selectDomain, lm: selectLandmark, char: showCharacter, pin: showPin, ev: showEvent, term: id => openGlossary('lore', id) })[r.t](r.id);
+    ({ domain: selectDomain, place: goPlace, lm: selectLandmark, char: showCharacter, pin: showPin, ev: showEvent, term: id => openGlossary('lore', id) })[r.t](r.id);
   }
 
   // ---------- glosarium & daftar gambar ----------
@@ -794,7 +846,7 @@
     } else if (a === 'pins') {
       openPanel(`<div class="p-section pt"><h3>${t('pinsTitle')} · ${esc(S.data.title)}</h3><p class="muted">${t('pinsHint')}</p></div>
         ${getPins().map(p => `<button class="list-btn" data-pin="${p.id}"><span class="num" style="background:#7c3aed">${esc(p.emoji)}</span><span><b>${esc(p.name)}</b><small>${esc((p.desc || '').slice(0, 60))}</small></span></button>`).join('')}`);
-    } else if (a === 'story') showEvent(S.data.events[0]);
+    } else if (a === 'story') { if (S.data.events[0]) showEvent(S.data.events[0]); else toast(t('noStory')); }
     else if (a === 'glossary') openGlossary('chars');
     else if (a === 'images') openGlossary('images');
     else if (a === 'template') downloadTemplate();
@@ -814,6 +866,7 @@
 
   // ---------- wiring ----------
   map.on('zoomend', updateLabelScale);
+  map.on('moveend zoomend', renderPlaces);
   map.on('zoomend moveend', updateScaleBar);
   map.on('mousemove', e => { const p = [wrapX(e.latlng.lng), e.latlng.lat]; const d = p[0] >= 0 && p[0] <= 1000 && p[1] >= 0 && p[1] <= 1000 ? domainAt(p) : null; $('#coords').textContent = `${coordText(p)} · ${gridRef(...p)}${d ? ' · ' + d.name : ''}`; });
   map.on('click', e => { if (S.editMode) addPinAt(e.latlng); });
@@ -826,20 +879,25 @@
     if (map.getZoom() <= map.getMinZoom() + 0.01 && e.deltaY > 0) { if (performance.now() - wheelT > 700) wheelAcc = 0; wheelT = performance.now(); wheelAcc += e.deltaY; if (wheelAcc > 220) { wheelAcc = 0; enterGlobe(); } }
     else wheelAcc = 0;
   }, { passive: true });
+  // skala bersegmen seperti Azgaar; memperhitungkan lintang di tengah layar
   function updateScaleBar() {
-    const unitsPerPx = 1 / Math.pow(2, map.getZoom()), km = 100 * unitsPerPx * KM_PER_UNIT;
-    const nice = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find(n => n >= km * 0.6) || 5000;
-    $('#scaleBar').style.width = `${Math.round(nice / (unitsPerPx * KM_PER_UNIT))}px`; $('#scaleText').textContent = `${fmt(nice)} km`;
+    if (!S.data) return;
+    const y = Math.max(20, Math.min(980, map.getCenter().lat)), perPx = kmU() * latCos(y) / Math.pow(2, map.getZoom()), max = innerWidth < 900 ? 150 : 210;
+    const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000].filter(n => n * 5 / perPx <= max).pop() || 1, w = step / perPx, W = w * 5;
+    $('#scaleBar').innerHTML = `<svg width="${W + 56}" height="30" viewBox="-12 0 ${W + 56} 30" role="img" aria-label="${fmt(step * 5)} km">
+      ${[0, 1, 2, 3, 4].map(i => `<rect x="${i * w}" y="19" width="${w}" height="5" class="${i % 2 ? 'b' : 'a'}"/>`).join('')}<path d="${[0, 1, 2, 3, 4, 5].map(i => `M${i * w} 15v9`).join('')}M0 24h${W}"/>
+      ${[0, 1, 2, 3, 4, 5].map(i => W < 130 && i % 5 && i !== 5 ? '' : `<text x="${i * w}" y="11" text-anchor="${i === 5 ? 'start' : 'middle'}" ${i === 5 ? 'dx="-9"' : ''}>${fmt(step * i)}${i === 5 ? ' km' : ''}</text>`).join('')}</svg>`;
   }
 
   document.addEventListener('click', e => {
-    const el = e.target.closest('[data-goto],[data-goto-btn],[data-lm],[data-lm-link],[data-ev],[data-char],[data-pin],[data-act],[data-cat],[data-issue],[data-style],[data-map],[data-action],[data-mode],[data-delimg],[data-g-tab],[data-g-open],.gallery img,.slot.filled img');
+    const el = e.target.closest('[data-goto],[data-goto-btn],[data-place],[data-lm],[data-lm-link],[data-ev],[data-char],[data-pin],[data-act],[data-cat],[data-issue],[data-style],[data-map],[data-action],[data-mode],[data-delimg],[data-g-tab],[data-g-open],.gallery img,.slot.filled img');
     if (!el) return; const ds = el.dataset;
     if (el.matches('.gallery img, .slot.filled img')) { const lb = Object.assign(document.createElement('div'), { className: 'lightbox' }); lb.innerHTML = `<img src="${esc(ds.full || el.src)}" alt="">`; lb.onclick = () => lb.remove(); document.body.append(lb); return; }
     if (ds.gTab) { G.tab = ds.gTab; G.focus = null; return renderGlossary(); }
     if (ds.gOpen) { const [m, id] = ds.gOpen.split('|'); closeGlossary(); if (m !== S.mapId) loadMap(m).then(() => selectDomain(id)); else selectDomain(id); return; }
     if (ds.goto) { e.preventDefault(); return selectDomain(ds.goto); }
     if (ds.gotoBtn) return selectDomain(ds.gotoBtn);
+    if (ds.place) return goPlace(+ds.place);
     if (ds.lm || ds.lmLink) { e.preventDefault(); return selectLandmark(ds.lm || ds.lmLink); }
     if (ds.ev) return showEvent(ds.ev);
     if (ds.char) return showCharacter(ds.char);
@@ -848,7 +906,7 @@
       if (S.filter) { const b = L.latLngBounds([]); S.data.domains.filter(d => d.category.includes(S.filter)).forEach(d => S.polys[d.id] && b.extend(S.polys[d.id].getBounds())); flyToBounds(b); } return; }
     if (ds.issue !== undefined) { stopPlay(); S.issue = +ds.issue; renderIssues(); filterEvents(); if (S.issue) { const ev = S.data.events.find(x => x.issue === S.issue); ev && showEvent(ev); } else { closePanel(); fitAll(); } return; }
     if (ds.style) { applyStyle(ds.style); return; }
-    if (ds.map) { openDrawer(false); if (ds.map !== S.mapId) loadMap(ds.map); return; }
+    if (ds.map) { openDrawer(false); if (ds.map !== S.mapId && (!MAPS.find(m => m.id === ds.map).spoiler || confirm(t('spoilerQ')))) loadMap(ds.map); return; }
     if (ds.action) return drawerAction(ds.action);
     if (ds.mode) { S.routeMode = ds.mode; document.querySelectorAll('.mode').forEach(m => m.classList.toggle('on', m.dataset.mode === ds.mode)); if (S.route) { drawRoute(S.route); renderRouteOut(); } return; }
     if (ds.delimg !== undefined) { const k = uKey(`gallery:${ds.kind}:${ds.id}`); const arr = store.get(k, []); arr.splice(+ds.delimg, 1); store.set(k, arr); reopen(ds.kind, ds.id); return; }
@@ -895,7 +953,7 @@
     const k = cb.dataset.layer; S.layers[k] = cb.checked;
     if (k !== 'events') { cb.checked ? groups[k].addTo(map) : groups[k].remove(); }
     if (k === 'events') filterEvents();
-    if (k === 'labels') refreshLabelDim();
+    if (k === 'labels') { cb.checked ? groups.places.addTo(map) : groups.places.remove(); updateLabelScale(); refreshLabelDim(); renderPlaces(); }
     if (globe.active) globe.setOverlay(globeOverlay());
   });
   const ag = $('#autoGlobe'); ag.checked = S.autoGlobe; ag.onchange = () => { S.autoGlobe = ag.checked; localStorage.setItem('bw:autoGlobe', ag.checked ? '1' : '0'); };

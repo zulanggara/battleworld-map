@@ -279,12 +279,6 @@
     "en": "Madelyne Pryor, Jean Grey's clone who became a demon queen during Inferno."
    }
   },
-  "deadpool": {
-   "lore": {
-    "id": "Wade Wilson, tentara bayaran dengan faktor penyembuhan dan mulut yang tak bisa berhenti bicara.",
-    "en": "Wade Wilson, a mercenary with a healing factor and a mouth that never stops."
-   }
-  },
   "agent-venom": {
    "lore": {
     "id": "Flash Thompson, veteran perang yang bergabung dengan symbiote Venom sebagai agen rahasia.",
@@ -711,6 +705,90 @@
    "def": {
     "id": "Event 9 isu karya Jonathan Hickman & Esad Ribić yang mengakhiri dan memulai ulang multiverse Marvel.",
     "en": "A 9-issue event by Jonathan Hickman & Esad Ribić that ended and restarted the Marvel multiverse."
+   }
+  },
+  {
+   "id": "foundation",
+   "map": "bw2015",
+   "term": {
+    "id": "Foundation",
+    "en": "The Foundation"
+   },
+   "def": {
+    "id": "\"Tangan kiri\" Doom: lembaga sains pimpinan Valeria. Merekalah yang menemukan rakit penyelamat di Utopolis.",
+    "en": "Doom's \"left hand\": the science body led by Valeria. They find the life raft in Utopolis."
+   }
+  },
+  {
+   "id": "voice-unheard",
+   "map": "bw2015",
+   "term": {
+    "id": "Voice Unheard",
+    "en": "Voice Unheard"
+   },
+   "def": {
+    "id": "Gerakan pemberontak bawah tanah pimpinan Black Bolt.",
+    "en": "The underground resistance led by Black Bolt."
+   }
+  },
+  {
+   "id": "annihilation-wave",
+   "map": "bw2015",
+   "term": {
+    "id": "Annihilation Wave",
+    "en": "Annihilation Wave"
+   },
+   "def": {
+    "id": "Gelombang serangga Annihilus yang menelan New Xandar.",
+    "en": "Annihilus's insect horde, which overran New Xandar."
+   }
+  },
+  {
+   "id": "iso-8",
+   "map": "bw2015",
+   "term": {
+    "id": "Iso-8",
+    "en": "Iso-8"
+   },
+   "def": {
+    "id": "Zat sisa penciptaan multiverse baru yang melimpah di bekas Battleworld. Diperebutkan para Elder dalam Contest of Champions.",
+    "en": "A by-product of the new multiverse's creation, abundant on the remains of Battleworld. The Elders fight over it in Contest of Champions."
+   }
+  },
+  {
+   "id": "missing-moment",
+   "map": "bw2015",
+   "term": {
+    "id": "Missing Moment",
+    "en": "Missing Moment"
+   },
+   "def": {
+    "id": "Satu detik cacat dalam multiverse baru yang menyembunyikan Grail di Battleworld. Diburu Kang dan Myrddin (Avengers Vol. 9).",
+    "en": "A flawed second in the new multiverse that hides the Grail on Battleworld. Hunted by Kang and Myrddin (Avengers Vol. 9)."
+   }
+  },
+  {
+   "id": "eighth-cosmos",
+   "map": "bw2015",
+   "term": {
+    "id": "Kosmos Kedelapan",
+    "en": "Eighth Cosmos"
+   },
+   "def": {
+    "id": "Multiverse baru yang dibangun Reed, Franklin, dan Molecule Man setelah Battleworld runtuh.",
+    "en": "The new multiverse built by Reed, Franklin and the Molecule Man after Battleworld fell."
+   }
+  },
+  {
+   "id": "world-heart",
+   "map": "bwmcu",
+   "term": {
+    "id": "World Heart",
+    "en": "World Heart"
+   },
+   "def": {
+    "id": "SPOILER film. Benih yang dipakai Doom versi MCU untuk menumbuhkan Battleworld.",
+    "en": "Film SPOILER. The seed the MCU's Doom uses to grow Battleworld."
    }
   }
  ]

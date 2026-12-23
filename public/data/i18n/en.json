@@ -1,248 +1,873 @@
 {
-  "bw2015": {
-    "title": "Battleworld 2015",
-    "subtitle": "God Emperor Doom's realm — Secret Wars (2015) #1–9",
-    "credit": "Secret Wars (2015) by Jonathan Hickman (writer) & Esad Ribić (artist), colors by Ive Svorcina.",
-    "intro": "After the Incursions destroyed the entire multiverse, Doctor Doom — armed with the Beyonders' power, stolen through Molecule Man — stitched the remnants of reality into a single patchwork planet: Battleworld. Each 'domain' is a fragment of an alternate world led by a Baron and loyal to God Emperor Doom. In the south, the giant wall called the Shield holds back zombies, Ultrons, and other horrors.",
-    "categories": { "pusat": "Seat of Power", "mutan": "Mutants / X-Men", "spider": "Spider-Verse", "hulk": "Hulk & Gamma", "sejarah": "Alternate Eras", "teknologi": "Technology", "sihir": "Magic & Mysticism", "bahaya": "Danger Zone", "pahlawan": "Alternate Heroes" },
-    "domains": {
-      "doomstadt": { "ruler": "God Emperor Doom", "origin": "The capital Doom created himself",
-        "desc": "Capital of Battleworld and center of Doom's religion. Castle Doom stands here, where Doom rules as both god and emperor. From Doomstadt, Sheriff Strange and the Thor Corps keep the law and judge disputes between Barons. The Killiseum arena entertains its people.",
-        "art": "Esad Ribić paints Doomstadt like a classical European canvas: greenish gothic towers, giant statues of Doom, and golden skies that feel like a religious fresco. The emerald-and-bronze palette makes clear the city is Doom's temple." },
-      "hala-field": { "origin": "An airbase for female pilots (Banshee Squadron)",
-        "desc": "The airfield where Carol Danvers and her pilots serve as guardians of the sky. The Carol Corps story centers on their growing suspicion of the 'official history' of Battleworld that Doom teaches.",
-        "art": "David Lopez's clean, bright style: fighter jets, retro military uniforms, and wide blue skies that contrast with Doomstadt's towers." },
-      "weirdworld": { "ruler": "Morgan le Fay (sorceress)", "origin": "A sword-and-sorcery fantasy world",
-        "desc": "A wild land of monsters, magic, and strange ruins. Arkon of Polemachus is lost here, searching for a way home. Weirdworld is known as a place where directions and maps cannot be trusted.",
-        "art": "Mike del Mundo paints Weirdworld in misty, psychedelic digital color: purple, magenta, and toxic green, bizarre creatures, and compositions like a 70s prog-rock album cover." },
-      "sentinel": { "ruler": "The Sentinel regime", "origin": "The 'Days of Future Past' future",
-        "desc": "A dystopian domain where mutants are hunted by Sentinel robots and held in camps. The last X-Men survive as guerrillas, including Kate Pryde and Colossus and their children.",
-        "art": "Cold steel-gray and warning-red tones; giant Sentinel silhouettes dominate the skyline of a ruined city." },
-      "apocalypse": { "ruler": "Apocalypse", "origin": "The 'Age of Apocalypse' reality",
-        "desc": "A territory ruled by En Sabah Nur, where 'only the strong survive' is absolute law. Ordinary humans live in fear while Apocalypse's mutant forces patrol.",
-        "art": "Sharp, expressive art: copper-orange deserts, biomechanical armor, and heavy 90s-style shadows." },
-      "monarchy-m": { "ruler": "King Magneto", "origin": "The 'House of M' reality",
-        "desc": "A kingdom where mutants are the nobility and ordinary humans are second-class citizens. Lehnsherr family intrigue and a struggle for the throne drive its story.",
-        "art": "Royal maroon and gold; grand architecture with the 'M' emblem everywhere." },
-      "bar-sinister": { "ruler": "Baron Mister Sinister", "origin": "A domain of genetic experiments",
-        "desc": "A Victorian-style city populated by mutant clones engineered by Mister Sinister. Sinister is one of the most cunning Barons and often clashes with others before Doom.",
-        "art": "Gothic-Victorian: gas lamps, long coats, and pale faces marked with a red diamond on the forehead." },
-      "westchester": { "origin": "The world of X-Men '92 (the 90s animated series)",
-        "desc": "A domain that feels like the 90s X-Men cartoon: the classic team works as law enforcement, then uncovers a conspiracy behind a mutant 'rehabilitation' program.",
-        "art": "Bright colors and bold lines that imitate Saturday-morning animation cels: Wolverine's leather jacket, Gambit's coat, and over-the-top heroic poses." },
-      "kunlun": { "ruler": "Emperor Zheng Zu", "origin": "A martial-arts empire",
-        "desc": "A mountain empire ruled through martial-arts tournaments. Shang-Chi, the emperor's son, lives as a commoner until he must challenge his own father.",
-        "art": "Misty peaks, red tiered temples, and flowing action panels like a wuxia film." },
-      "arcadia": { "ruler": "Baroness Jennifer Walters (She-Hulk)", "origin": "A paradise island guarded by female heroes",
-        "desc": "A peaceful island protected by A-Force, the women's team led by She-Hulk. Arcadia's peace is shaken when a broken law sends one member to the Shield, and a cosmic being called Singularity appears.",
-        "art": "Jorge Molina draws Arcadia with turquoise seas, sunny beaches, and a Mediterranean-style island city; the heroines' costumes are colorful and dynamic." },
-      "kingjames": { "name": "King James' England", "ruler": "King James", "origin": "The Marvel 1602 reality",
-        "desc": "Elizabethan England in its Marvel 1602 version. Angela and Sera work as hunters of the 'Witchbreed' — beings from the future who are taken for witchcraft.",
-        "art": "Illustrations in the style of 17th-century paintings and woodcuts; some chapters feature different guest artists." },
-      "timely": { "ruler": "Mayor Wilson Fisk", "origin": "The Wild West of 1872",
-        "desc": "A dusty cowboy town controlled by the corrupt Mayor Fisk. Sheriff Steve Rogers keeps the law with a pistol and principles, helped by Red Wolf.",
-        "art": "Sepia western mood: saloons, horses, cowboy hats, and high-noon duels." },
-      "greenland": { "ruler": "Unclear — home to thousands of Hulks", "origin": "Land irradiated by gamma rays",
-        "desc": "A cursed, gamma-polluted region whose inhabitants are almost all Hulks. Gladiator Steve Rogers and Devil Dinosaur are sent from the Killiseum arena to cross Greenland and rescue his friend.",
-        "art": "Glowing neon green, mutated jungle, and hundreds of Hulk silhouettes; a gladiator action style." },
-      "newquack": { "origin": "A city of anthropomorphic animals",
-        "desc": "A film-noir parody city full of talking animals — where the only 'human' is Howard. The most absurd and comedic domain on Battleworld.",
-        "art": "Jim Mahfood's wild cartoon style: rough lines, pop colors, and a silly noir mood." },
-      "utopolis": { "ruler": "Baron Hyperion", "origin": "The world of the Squadron Sinister",
-        "desc": "A domain ruled by the Squadron Sinister — an evil Justice League analog. Hyperion and Nighthawk's ambitions trigger war with neighboring domains.",
-        "art": "Carlos Pacheco's grand classic superhero style: a white-and-blue futuristic city and commanding poses." },
-      "technopolis": { "ruler": "Baron Tony Stark", "origin": "A world where everyone must wear armor",
-        "desc": "A mysterious plague forces every citizen to live inside armor. The rivalry between Tony and Arno Stark leads to a murder mystery and a power struggle.",
-        "art": "A gold-and-red city full of Iron Man-like armor in many designs; a steampunk-tech feel." },
-      "yinsen": { "origin": "A city named after Ho Yinsen",
-        "desc": "The city where Faiza Hussain becomes Captain Britain and leads the Mighty Defenders against the tyranny oppressing its people.",
-        "art": "Alan Davis brings clean classic linework and neat heroic costume design." },
-      "regency": { "ruler": "The Regent (Augustus Roman)", "origin": "The 'Renew Your Vows' world",
-        "desc": "A domain where Peter Parker is still married to Mary Jane and they have a daughter, Annie. The Regent hunts superheroes and absorbs their powers, forcing Peter to choose between family and responsibility.",
-        "art": "Adam Kubert draws dynamic Spider-Man action in a grim, watched-over city." },
-      "manhattan": { "origin": "A merger of the Earth-616 and Ultimate (1610) Manhattans",
-        "desc": "An island city where the main and Ultimate versions of heroes live side by side in mutual suspicion. A farewell to the Ultimate universe after 15 years.",
-        "art": "Mark Bagley — the legendary Ultimate Spider-Man artist — returns with his signature style to say goodbye to the Ultimate universe." },
-      "limbo": { "ruler": "Goblin Queen (Madelyne Pryor) — demon ruler", "origin": "The 'Inferno' demon dimension",
-        "desc": "A region ruled by demons after the Inferno events. Colossus leads a years-long effort to rescue his sister, Illyana, from the demons' grip.",
-        "art": "Blood red and flame orange, jagged rocks, and terrifying demons." },
-      "killville": { "origin": "Inspired by 'Deadpool Kills the Marvel Universe'",
-        "desc": "A small domain whose name references the reality where Deadpool slaughtered the Marvel Universe. It appears more as a name on the map than as a full story.",
-        "art": "Deadpool red and black, a graffiti-covered town sign, and dark humor." },
-      "spider-island": { "ruler": "Spider-Queen", "origin": "The 'Spider-Island' reality — citizens turned into spiders",
-        "desc": "An island where nearly every resident has turned into a spider monster under the Spider-Queen. Agent Venom and the survivors fight to reclaim their humanity.",
-        "art": "Dark purple and webs in every corner; creepy spider-monster designs." },
-      "arachnia": { "origin": "A gathering of Spider-heroes from across universes",
-        "desc": "A domain home to many Spider versions: Spider-Gwen, Spider-Ham, Spider-Man India, Spider-Punk, and more, who realize something is wrong with their memories.",
-        "art": "André Araújo's modern indie style with a pink-and-teal palette; every Spider has a distinctive costume." },
-      "the-shield": { "ruler": "Commander Abigail Brand", "origin": "A giant wall built by Doom",
-        "desc": "A colossal wall stretching across all of southern Battleworld, separating the civilized domains from the Deadlands and Perfection. Criminals and lawbreakers are sentenced here to guard it against waves of zombies, Ultrons, and Annihilus.",
-        "art": "Filipe Andrade draws the Shield with elongated, expressive anatomy: endless stone walls, weary soldiers, and enemy hordes on the horizon." },
-      "deadlands": { "ruler": "None — zombie hordes", "origin": "The Marvel Zombies reality",
-        "desc": "Dead land beyond the Shield, overrun by hungry zombie superheroes. Elsa Bloodstone is stranded here and must survive. In the end, this zombie army plays a role in the great battle.",
-        "art": "Kev Walker uses a rotten gray-green palette, dull skies, and horrifying yet characterful zombie designs." },
-      "perfection": { "ruler": "Ultron", "origin": "The 'Age of Ultron' reality",
-        "desc": "A mechanical territory beyond the Shield ruled by Ultron and his robot army. Perfection wages an eternal war against the neighboring Deadlands.",
-        "art": "Cold metal, straight lines, and glowing red eyes; a sharp contrast with the organic, rotting Deadlands." }
-    },
-    "landmarks": {
-      "castle-doom": { "desc": "Palace and temple of God Emperor Doom. The seat of Battleworld's power and the site of the final battle in Secret Wars #9." },
-      "killiseum": { "desc": "The gladiator arena of Doomstadt. Where Steve Rogers fights in Planet Hulk and where the deadly Ghost Racers races are held." },
-      "thor-hall": { "name": "Thor Corps Hall", "desc": "Headquarters of the Thors — Doom's police, drawn from many versions of Thor across realities." },
-      "sun": { "name": "Battleworld's Sun", "desc": "Battleworld's sun is no ordinary star: it is Johnny Storm (the Human Torch), whom Doom 'made' into the sun." },
-      "underworld": { "name": "Beneath Battleworld", "desc": "Deep below the surface, Molecule Man (Owen Reece) is the source of Doom's power. Black Panther and Namor journey here near the end of the story." },
-      "shield-gate": { "name": "The Shield Gate", "desc": "The main guard post on the Shield, where prisoners and soldiers are sent to hold back attacks from the south." },
-      "raft": { "name": "The Life Raft", "desc": "Reed Richards' life raft and the Cabal's ship carried survivors of Earth-616 and the Ultimate universe through the end of the multiverse, opening on Battleworld eight years later. The position on this map is approximate." }
-    },
-    "events": {
-      "sw1": { "title": "The Last Incursion", "desc": "Earth-616 and Earth-1610 (Ultimate) collide. Heroes and the Cabal battle amid the destruction while Reed Richards launches the life raft. All realities end." },
-      "sw2": { "title": "A New World: Battleworld", "desc": "Readers are introduced to Battleworld — its domains, Barons, the Thor Corps, and Doom worshiped as a god. At the end, the life raft opens." },
-      "sw3": { "title": "The Survivors Emerge", "desc": "The raft's survivors — 616 heroes and the Cabal — begin exploring this strange world and draw the attention of Sheriff Strange and the Thor Corps." },
-      "sw4": { "title": "Truth & Betrayal", "desc": "Strange gathers the survivors and begins to reveal Battleworld's secrets. Doom punishes harshly anyone who threatens his order." },
-      "sw5": { "title": "The Origin of Battleworld", "desc": "Flashback: Doom, Strange, and Molecule Man confront the Beyonders, then Doom seizes their power and creates Battleworld." },
-      "sw6": { "title": "Embers of Rebellion", "desc": "The heroes scatter across domains and rally resistance against Doom." },
-      "sw7": { "title": "The War Begins", "desc": "The rebel forces move, and the Barons must choose to side with Doom or against him." },
-      "sw8": { "title": "The Shield Shakes", "desc": "The fighting spreads to the Shield. A long-dormant power awakens and the southern hordes advance." },
-      "sw9": { "title": "The Final Battle", "desc": "Black Panther and Namor attack Doomstadt. Molecule Man transfers Doom's power to Reed Richards, who then rebuilds the multiverse with Franklin and Valeria." }
-    },
-    "characters": {
-      "doom": { "name": "God Emperor Doom", "desc": "Absolute ruler of Battleworld who stole the Beyonders' power. Worshiped as a god, married to Susan Storm, and raising Franklin & Valeria." },
-      "sue": { "desc": "Doom's empress on Battleworld, with no memory of her old life with Reed." },
-      "valeria": { "desc": "A genius child serving as Doom's science adviser; she grows suspicious when she meets Reed." },
-      "franklin": { "desc": "Sue's son, whose cosmic power later helps rebuild the multiverse." },
-      "strange": { "desc": "Doom's right hand and Battleworld's lawman. The only one who knows the truth about this world's origin." },
-      "thor-corps": { "real": "The Thors", "desc": "Doom's police force made of many versions of Thor from different realities." },
-      "ultimate-thor": { "desc": "A Thor Corps detective in the Thors series, investigating a string of mysterious murders." },
-      "molecule-man": { "desc": "The key to Doom's power; the 'bomb' used by the Beyonders. Hidden beneath Battleworld." },
-      "reed": { "desc": "Leader of the Earth-616 survivors on the life raft, Doom's eternal rival." },
-      "black-panther": { "desc": "King of Wakanda, who plays a key role in the Secret Wars climax." },
-      "namor": { "desc": "King of Atlantis, allied with Black Panther despite their bitter history." },
-      "star-lord": { "desc": "A raft survivor who blends in with Battleworld's citizens." },
-      "miles": { "desc": "The surviving Spider-Man of the Ultimate universe; in the end, he lives on the new Earth-616." },
-      "thanos": { "desc": "A surviving Cabal member who tries to challenge Doom." },
-      "johnny": { "desc": "Turned into Battleworld's sun by Doom." },
-      "thing": { "desc": "In Secret Wars, Ben Grimm has a hidden role connected to the Shield." },
-      "carol-corps": { "desc": "The pilot squadron led by Captain Marvel at Hala Field." },
-      "arkon": { "desc": "Warrior-king of Polemachus, lost in Weirdworld." },
-      "morgan": { "desc": "A powerful sorceress who rules in Weirdworld." },
-      "kate-pryde": { "desc": "Leader of the mutant resistance in the Sentinel Territories." },
-      "apocalypse": { "desc": "An ancient mutant who rules by the principle that only the strong survive." },
-      "magneto": { "desc": "King of the Monarchy of M, leader of the mutant dynasty." },
-      "sinister": { "desc": "Baron of Bar Sinister, a cunning and ambitious geneticist." },
-      "xmen-92": { "desc": "The classic X-Men team in the style of the 90s animated series." },
-      "shang-chi": { "desc": "Master of Kung Fu who challenges his father, Emperor Zheng Zu." },
-      "she-hulk": { "desc": "Baroness of Arcadia and leader of A-Force." },
-      "a-force": { "real": "Medusa, Dazzler, Nico Minoru, Captain Marvel, and more", "desc": "The women's hero team guarding Arcadia." },
-      "singularity": { "desc": "A young cosmic being shaped like a portal who befriends Nico Minoru." },
-      "america-chavez": { "desc": "An A-Force member punished by being sent to the Shield." },
-      "angela": { "desc": "A Witchbreed hunter in King James' England, alongside Sera." },
-      "sheriff-rogers": { "desc": "Timely's honest sheriff, fighting Mayor Fisk's corruption." },
-      "red-wolf": { "desc": "A Cheyenne warrior allied with Sheriff Rogers." },
-      "gladiator-cap": { "name": "Steve Rogers (Gladiator)", "desc": "A Killiseum gladiator who rides Devil Dinosaur into Greenland." },
-      "devil-dinosaur": { "desc": "A red T-Rex who is Steve Rogers' mount and friend." },
-      "howard-human": { "desc": "A 'human' detective in a city of animals." },
-      "hyperion": { "desc": "Utopolis' power-hungry Baron." },
-      "nighthawk": { "desc": "A cunning member of the Squadron Sinister." },
-      "tony-stark": { "desc": "Baron of Technopolis." },
-      "arno-stark": { "desc": "Tony's brother, investigating a mystery in Technopolis." },
-      "faiza": { "desc": "Leader of the Mighty Defenders in Yinsen City." },
-      "peter-mj": { "desc": "The Parker family in the Renew Your Vows world." },
-      "regent": { "desc": "A dictator who absorbs superheroes' powers." },
-      "ultimates": { "real": "Earth-1610 heroes", "desc": "Ultimate universe heroes living alongside their 616 counterparts." },
-      "colossus": { "desc": "Fighting to rescue his sister Illyana from Limbo." },
-      "goblin-queen": { "desc": "The demon queen of the Inferno story." },
-      "deadpool": { "desc": "A wisecracking mercenary; his name is tied to the Killville domain." },
-      "agent-venom": { "desc": "Leader of the survivors on Spider-Island." },
-      "spider-gwen": { "desc": "Spider-Woman of Earth-65, a resident of Arachnia." },
-      "spider-ham": { "desc": "A cute but brave cartoon pig Spider." },
-      "brand": { "desc": "The Shield's tough, pragmatic commander." },
-      "kate-bishop": { "desc": "One of the Shield's defenders in the Siege series." },
-      "elsa": { "desc": "A monster hunter stranded in the Deadlands." },
-      "zombies": { "real": "Zombie superheroes", "desc": "A horde of heroes turned into hungry zombies." },
-      "ultron": { "desc": "The killer AI who rules Perfection." },
-      "hank-pym": { "desc": "Ultron's creator, trapped in the war between Perfection and the Deadlands." }
-    },
-    "sources": ["Marvel Fandom — Battleworld", "Marvel Fandom — Battleworld (Latverion)", "YouTube — Battleworld reference video", "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)"]
+ "bw2015": {
+  "title": "Battleworld 2015",
+  "subtitle": "God Emperor Doom's realm — Secret Wars (2015) #1–9",
+  "credit": "Secret Wars (2015) by Jonathan Hickman (writer) & Esad Ribić (artist), colors by Ive Svorcina.",
+  "intro": "After the Incursions destroyed the multiverse, Doctor Doom took the Beyonders' power through the Molecule Man and stitched the remnants of reality into one planet: Battleworld. The official map in Secret Wars #2 lists 41 numbered domains. Each is led by a Baron under God Emperor Doom. The three most dangerous — the Deadlands, Perfection and New Xandar — are sealed behind the Shield. The layout here follows that numbered map, redrawn procedurally.",
+  "categories": {
+   "pusat": "Seat of Power",
+   "mutan": "Mutants / X-Men",
+   "spider": "Spider-Verse",
+   "hulk": "Hulk & Gamma",
+   "sejarah": "Alternate Eras",
+   "teknologi": "Technology",
+   "sihir": "Magic & Mysticism",
+   "bahaya": "Danger Zone",
+   "pahlawan": "Alternate Heroes"
   },
-  "bw1984": {
-    "title": "Battleworld 1984",
-    "subtitle": "The Beyonder's planet — Marvel Super Heroes Secret Wars (1984) & the Battleworld series (2023–2024)",
-    "credit": "Marvel Super Heroes Secret Wars (1984–85) by Jim Shooter, Mike Zeck & Bob Layton. The Battleworld series (2023–2024) returns to the same setting.",
-    "intro": "The Beyonder, an omnipotent entity from beyond the multiverse, assembled a planet from fragments of other worlds in a distant galaxy, then abducted Earth's heroes and villains to fight there: 'Slay your enemies and all you desire shall be yours!' This map is an interpretation of the key regions in that story.",
-    "categories": { "pahlawan": "Heroes' Territory", "penjahat": "Villains' Territory", "bumi": "Pieces of Earth", "alien": "Alien & Cosmic", "liar": "Wilderness" },
-    "domains": {
-      "heroes-base": { "name": "Heroes' Base", "ruler": "Captain America (field leader)", "origin": "An alien technology complex found by the heroes",
-        "desc": "The heroes' base, full of alien machines. Here Spider-Man finds the machine that gives him a black costume — later revealed to be a symbiote. Tension rises when Magneto joins the heroes' side.",
-        "art": "Mike Zeck draws the base with rounded metal corridors typical of 80s sci-fi, action-packed panels, and bright primary colors." },
-      "doom-citadel": { "name": "Doom's Citadel", "ruler": "Doctor Doom", "origin": "An alien fortress seized by the villains",
-        "desc": "The villains' headquarters, quickly taken over by Doctor Doom. From here Doom plots to steal Galactus' power, and ultimately the Beyonder's. Titania and Volcana are also created here from two Denver residents.",
-        "art": "Sharp towers and a gloomy throne room; Doom in his green cloak dominates every panel." },
-      "denver": { "name": "Denver Suburb", "origin": "Part of Denver, Colorado, transported by the Beyonder",
-        "desc": "A slice of suburban Denver, residents and all, scooped up to Battleworld. Molecule Man, in love with Volcana, eventually carries it back to Earth.",
-        "art": "80s American suburban houses that look out of place in an alien landscape." },
-      "zsaji-village": { "name": "Zsaji's Village", "ruler": "Village elders", "origin": "An alien village from a fragment of another planet",
-        "desc": "A village of friendly Battleworld natives. Zsaji, the healer, tends to wounded heroes and begins a romance with Colossus — one that ends tragically.",
-        "art": "Organic huts, soft-colored forests, and a calmer mood than the battlefields." },
-      "wilds": { "name": "Patchwork Wilds", "origin": "Forests stitched together from several planets",
-        "desc": "A wild forest made of ecosystems from different planets — flora and fauna that were never meant to coexist.",
-        "art": "Strange multicolored vegetation; giant trees beside crystals and alien plants." },
-      "mountain": { "name": "The 150-Billion-Ton Mountains", "origin": "A mountain range lifted and dropped by Molecule Man",
-        "desc": "One of the most iconic moments: Molecule Man lifts a mountain range weighing roughly 150 billion tons and drops it on the heroes. The Hulk holds it up while the others find a way out.",
-        "art": "The iconic panel of the Hulk holding a mountain over his head — one of the most famous images of the 80s." },
-      "galactus-site": { "name": "Taa II — Galactus' Ship", "origin": "The landing site of Galactus' worldship",
-        "desc": "Galactus decides to devour all of Battleworld to sate his hunger. His giant machine stands here — and becomes the target of Doom's ambition.",
-        "art": "Jack Kirby-scale cosmic structures: towers, cables, and purple energy." },
-      "wasteland": { "name": "No Man's Land", "origin": "Deserts and ruins from destroyed worlds",
-        "desc": "A vast desert where heroes and villains clash in the open. Map interpretation: this area represents the uninhabited land between the main bases.",
-        "art": "Orange desert, floating rocks, and a sky where other planets look close." },
-      "crater": { "name": "Battle Crater", "origin": "A crater left by a cosmic battle",
-        "desc": "Interpretation: a devastated zone where the cosmic confrontation at the end of the story takes place, when a god-level Doom fights the Beyonder.",
-        "art": "Scorched gray ground and glowing cracks." }
-    },
-    "landmarks": {
-      "costume-machine": { "name": "Alien Costume Machine", "desc": "The machine that gives Spider-Man a new black costume — actually a symbiote, the beginning of Venom." },
-      "doom-throne": { "name": "Doom's Throne", "desc": "The throne room where Doom, having seized the Beyonder's power, reigns as a god — briefly." },
-      "beyonder-sky": { "name": "The Beyonder's Message", "desc": "The Beyonder summons all the 'players' and makes his promise: slay your enemies and all your desires will come true." },
-      "hulk-holds": { "name": "Hulk Holds the Mountain", "desc": "The spot where the Hulk holds up the mountains so his friends can survive." }
-    },
-    "events": {
-      "msh1": { "title": "The Beyonder's Summons", "desc": "Earth's heroes and villains are abducted to Battleworld and hear the Beyonder's promise." },
-      "msh3": { "title": "Titania & Volcana Are Born", "desc": "Doom gives powers to two Denver residents, who become Titania and Volcana." },
-      "msh4": { "title": "The Mountain Falls", "desc": "Molecule Man drops a mountain range on the heroes; the Hulk holds it up." },
-      "msh8": { "title": "The Black Costume", "desc": "Spider-Man gets a black costume from an alien machine in the heroes' base." },
-      "msh9": { "title": "Galactus Hungers", "desc": "Galactus begins moving to devour Battleworld." },
-      "msh10": { "title": "Doom Becomes a God", "desc": "Doom seizes the Beyonder's power and becomes an all-powerful being." },
-      "msh12": { "title": "Home to Earth", "desc": "The power returns to the Beyonder; the heroes go home — except the Thing, who chooses to stay on Battleworld for a while." }
-    },
-    "characters": {
-      "cap": { "desc": "Field leader of the heroes on Battleworld." },
-      "spider-man": { "desc": "Gets the black costume (symbiote) on Battleworld." },
-      "thing": { "desc": "Discovers he can change back to human on Battleworld; chooses to stay at the end." },
-      "wolverine": { "desc": "An X-Man also abducted by the Beyonder." },
-      "she-hulk-84": { "desc": "Takes the Thing's place in the Fantastic Four after this story." },
-      "hulk": { "desc": "Holds up the 150-billion-ton mountain range." },
-      "captain-marvel-monica": { "desc": "An Avenger who joins the fight." },
-      "reed": { "desc": "The heroes' scientist." },
-      "magneto": { "desc": "Placed by the Beyonder on the heroes' side, causing tension." },
-      "colossus-84": { "desc": "Falls in love with Zsaji." },
-      "torch": { "desc": "A Fantastic Four member on Battleworld." },
-      "wasp": { "desc": "An Avenger who briefly fights alone in the wilds." },
-      "doom": { "name": "Doctor Doom", "desc": "Takes control of the villains and finally steals the Beyonder's power." },
-      "ultron": { "desc": "A killer robot on the villains' side." },
-      "molecule-man": { "desc": "Drops a mountain and carries Denver home." },
-      "absorbing-man": { "desc": "A villain who absorbs the properties of matter." },
-      "enchantress": { "desc": "An Asgardian sorceress on the villains' side." },
-      "doc-ock": { "desc": "A Spider-Man foe on the villains' side." },
-      "wrecking-crew": { "desc": "A gang of wreckers." },
-      "titania": { "desc": "A Denver resident given superpowers by Doom." },
-      "volcana": { "desc": "A Denver resident given powers; Molecule Man's love." },
-      "zsaji": { "desc": "A healer from the alien village; her romance with Colossus ends tragically." },
-      "lizard": { "desc": "A reptilian villain who was also abducted." },
-      "galactus": { "desc": "The Devourer of Worlds who wants to consume Battleworld." },
-      "kang": { "real": "Kang the Conqueror", "desc": "The time conqueror taken out by Doom early in the story." },
-      "klaw": { "desc": "A villain made of sound who attaches himself to Doom." },
-      "beyonder": { "desc": "The entity from beyond the multiverse who created Battleworld." }
-    },
-    "sources": ["Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)", "Marvel Fandom — Battleworld", "Marvel Fandom — Battleworld (Latverion)", "YouTube — Battleworld reference video"]
-  }
+  "domains": {
+   "doomstadt": {
+    "ruler": "God Emperor Doom",
+    "origin": "The capital Doom created himself",
+    "desc": "Capital of Battleworld and center of Doom's religion. Castle Doom stands here, where Doom rules as both god and emperor. From Doomstadt, Sheriff Strange and the Thor Corps keep the law and judge disputes between Barons. The Killiseum arena entertains its people.",
+    "art": "Esad Ribić paints Doomstadt like a classical European canvas: greenish gothic towers, giant statues of Doom, and golden skies that feel like a religious fresco. The emerald-and-bronze palette makes clear the city is Doom's temple."
+   },
+   "hala-field": {
+    "origin": "An airbase for female pilots (Banshee Squadron)",
+    "desc": "Home of the Banshee Squadron, led by Captain Marvel. Ordered to shoot down a ship, Carol finds its survivor is human: Jim Rhodes, from Limbo. She begins to doubt Doom, and with her squadron modifies an aircraft to fly beyond Battleworld's sky.",
+    "art": "David Lopez's clean, bright style: fighter jets, retro military uniforms, and wide blue skies that contrast with Doomstadt's towers.",
+    "ruler": "Baroness Jacqueline Cochran"
+   },
+   "weirdworld": {
+    "ruler": "Witch Queen le Fay (Morgan le Fay)",
+    "origin": "A sword-and-sorcery fantasy world",
+    "desc": "A wild land of monsters, magic, and strange ruins. Arkon of Polemachus is lost here, searching for a way home. Weirdworld is known as a place where directions and maps cannot be trusted.",
+    "art": "Mike del Mundo paints Weirdworld in misty, psychedelic digital color: purple, magenta, and toxic green, bizarre creatures, and compositions like a 70s prog-rock album cover."
+   },
+   "sentinel": {
+    "ruler": "President Robert Kelly",
+    "origin": "The 'Days of Future Past' future",
+    "desc": "A dystopian domain where mutants are hunted by Sentinel robots and held in camps. The last X-Men survive as guerrillas, including Kate Pryde and Colossus and their children.",
+    "art": "Cold steel-gray and warning-red tones; giant Sentinel silhouettes dominate the skyline of a ruined city."
+   },
+   "apocalypse": {
+    "ruler": "Unknown (formerly Apocalypse)",
+    "origin": "The 'Age of Apocalypse' reality",
+    "desc": "Once several kingdoms held by the Horsemen, now all conquered by Apocalypse. Since Doom forbids him to attack his neighbors, he crushes his own domain even harder. Cypher is hunted for what he knows about a virus that could wipe out all mutants, while Magneto's X-Men fight back. The territory runs past the edge of the map: its west and east are connected.",
+    "art": "Sharp, expressive art: copper-orange deserts, biomechanical armor, and heavy 90s-style shadows."
+   },
+   "monarchy-m": {
+    "ruler": "King Erik Magnus (Magneto), briefly usurped by Pietro Magnus",
+    "origin": "The 'House of M' reality",
+    "desc": "A mutant kingdom Erik Magnus built after taking it from the humans. The Red Guard hunts the Human Resistance Movement, but the greater threat is internal: Prince Pietro allies with Namor of Atlantis to wage war on the House of Magnus.",
+    "art": "Royal maroon and gold; grand architecture with the 'M' emblem everywhere."
+   },
+   "bar-sinister": {
+    "ruler": "Baron Mister Sinister",
+    "origin": "A domain of genetic experiments",
+    "desc": "The remains of a world dominated by Mister Sinister and his army of clones. The Thors once dragged him from here to Doomstadt for trial. In his kitchen, the cook Matt Murdock (Fare-Devil) plans to poison the Baron, unaware that Sinister already knows.",
+    "art": "Gothic-Victorian: gas lamps, long coats, and pale faces marked with a red diamond on the forehead."
+   },
+   "westchester": {
+    "origin": "The world of X-Men '92 (the 90s animated series)",
+    "desc": "A domain that feels like the 90s X-Men cartoon: the classic team works as law enforcement, then uncovers a conspiracy behind a mutant 'rehabilitation' program.",
+    "art": "Bright colors and bold lines that imitate Saturday-morning animation cels: Wolverine's leather jacket, Gambit's coat, and over-the-top heroic poses.",
+    "ruler": "Baron Robert Kelly"
+   },
+   "kunlun": {
+    "ruler": "Emperor Shang-Chi (formerly Emperor Zheng Zu)",
+    "origin": "A martial-arts empire",
+    "desc": "A mountain empire ruled through martial-arts tournaments. Shang-Chi, the emperor's son, lives as a commoner until he must challenge his own father.",
+    "art": "Misty peaks, red tiered temples, and flowing action panels like a wuxia film."
+   },
+   "arcadia": {
+    "ruler": "Baroness She-Hulk (Jennifer Walters)",
+    "origin": "A paradise island guarded by female heroes",
+    "desc": "A peaceful island protected by A-Force, the women's team led by She-Hulk. Arcadia's peace is shaken when a broken law sends one member to the Shield, and a cosmic being called Singularity appears.",
+    "art": "Jorge Molina draws Arcadia with turquoise seas, sunny beaches, and a Mediterranean-style island city; the heroines' costumes are colorful and dynamic."
+   },
+   "kingjames": {
+    "name": "King James' England",
+    "ruler": "King Charles I (formerly King James)",
+    "origin": "The Marvel 1602 reality",
+    "desc": "Elizabethan England in its Marvel 1602 version. Angela and Sera work as hunters of the 'Witchbreed' — beings from the future who are taken for witchcraft.",
+    "art": "Illustrations in the style of 17th-century paintings and woodcuts; some chapters feature different guest artists."
+   },
+   "greenland": {
+    "ruler": "Unknown (formerly the Red King)",
+    "origin": "Land irradiated by gamma rays",
+    "desc": "The largest domain on Battleworld. A.I.M.'s gamma bombs turned it into a wasteland ruled by every kind of Hulk. Doom sends the gladiator Steve Rogers (the Captain) and his T. rex, the Devil, to kill the Red King, who holds Bucky captive. Doc Green becomes their guide.",
+    "art": "Glowing neon green, mutated jungle, and hundreds of Hulk silhouettes; a gladiator action style."
+   },
+   "newquack": {
+    "origin": "A city of anthropomorphic animals",
+    "desc": "A film-noir parody city full of talking animals — where the only 'human' is Howard. The most absurd and comedic domain on Battleworld.",
+    "art": "Jim Mahfood's wild cartoon style: rough lines, pop colors, and a silly noir mood.",
+    "ruler": "Unknown"
+   },
+   "utopolis": {
+    "ruler": "Unknown (formerly King Hyperion)",
+    "origin": "The world of the Squadron Sinister",
+    "desc": "A domain ruled by the Squadron Sinister — an evil Justice League analog. Hyperion and Nighthawk's ambitions trigger war with neighboring domains.",
+    "art": "Carlos Pacheco's grand classic superhero style: a white-and-blue futuristic city and commanding poses."
+   },
+   "technopolis": {
+    "ruler": "Baroness Kiri Oshiro (formerly Howard Stark, then Tony & Pepper Stark)",
+    "origin": "A world where everyone must wear armor",
+    "desc": "A mysterious plague forces every citizen to live inside armor. The rivalry between Tony and Arno Stark leads to a murder mystery and a power struggle.",
+    "art": "A gold-and-red city full of Iron Man-like armor in many designs; a steampunk-tech feel."
+   },
+   "regency": {
+    "ruler": "Unknown (formerly the Regent)",
+    "origin": "The 'Renew Your Vows' world",
+    "desc": "A domain where Peter Parker is still married to Mary Jane and they have a daughter, Annie. The Regent hunts superheroes and absorbs their powers, forcing Peter to choose between family and responsibility.",
+    "art": "Adam Kubert draws dynamic Spider-Man action in a grim, watched-over city."
+   },
+   "manhattan": {
+    "origin": "A merger of the Earth-616 and Ultimate (1610) Manhattans",
+    "desc": "An island city where the main and Ultimate versions of heroes live side by side in mutual suspicion. A farewell to the Ultimate universe after 15 years.",
+    "art": "Mark Bagley — the legendary Ultimate Spider-Man artist — returns with his signature style to say goodbye to the Ultimate universe.",
+    "ruler": "Baron Black Bolt (formerly Queen Medusa)"
+   },
+   "limbo": {
+    "ruler": "Baroness Madelyne Pryor (formerly Scott Summers, Darkchild)",
+    "origin": "The 'Inferno' demon dimension",
+    "desc": "A divided New York: part is safe under Baron Scott Summers and the X-Men, while the area around the Empire State Building belongs to demons and Darkchild. Every year Colossus leads a force to free his sister, and every year he fails. Madelyne Pryor, the domain's former ruler, offers an alliance.",
+    "art": "Blood red and flame orange, jagged rocks, and terrifying demons."
+   },
+   "killville": {
+    "origin": "A world of assassins",
+    "desc": "A world where M.O.D.O.K. has murdered every superhero and ordinary people live amid a war between assassins. Patrolling his border, M.O.D.O.K. finds a Thor who has crashed out of the sky, and falls for her.",
+    "art": "Brutal action comedy: grimy streets, neon signs, and M.O.D.O.K.'s giant face.",
+    "ruler": "Baron M.O.D.O.K. (formerly Karl Mordo)"
+   },
+   "spider-island": {
+    "ruler": "Baron Spider-Man (formerly the Spider-Queen)",
+    "origin": "The 'Spider-Island' reality — citizens turned into spiders",
+    "desc": "An island where nearly every resident has turned into a spider monster under the Spider-Queen. Agent Venom and the survivors fight to reclaim their humanity.",
+    "art": "Dark purple and webs in every corner; creepy spider-monster designs."
+   },
+   "arachnia": {
+    "origin": "A gathering of Spider-heroes from across universes",
+    "desc": "A New York much like Earth-616's, except that Spider-Man vanished after Gwen Stacy's death and her killer, Norman Osborn, became mayor. Spider-heroes from other worlds — Gwen Stacy, Spider-Ham, Pavitr Prabhakar, Anya Corazon, Billy Braddock — live here with vague memories of their past lives.",
+    "art": "André Araújo's modern indie style with a pink-and-teal palette; every Spider has a distinctive costume.",
+    "ruler": "Unknown (formerly Mayor Norman Osborn)"
+   },
+   "the-shield": {
+    "ruler": "None (formerly Abigail Brand & Nick Fury)",
+    "origin": "A giant wall built by Doom",
+    "desc": "A colossal wall stretching across all of southern Battleworld, separating the civilized domains from the Deadlands and Perfection. Criminals and lawbreakers are sentenced here to guard it against waves of zombies, Ultrons, and Annihilus.",
+    "art": "Filipe Andrade draws the Shield with elongated, expressive anatomy: endless stone walls, weary soldiers, and enemy hordes on the horizon."
+   },
+   "deadlands": {
+    "ruler": "Outside Doom's jurisdiction",
+    "origin": "The Marvel Zombies reality",
+    "desc": "Dead land beyond the Shield, overrun by hungry zombie superheroes. Elsa Bloodstone is stranded here and must survive. In the end, this zombie army plays a role in the great battle.",
+    "art": "Kev Walker uses a rotten gray-green palette, dull skies, and horrifying yet characterful zombie designs."
+   },
+   "perfection": {
+    "ruler": "Lord Ultron (outside Doom's jurisdiction)",
+    "origin": "The 'Age of Ultron' reality",
+    "desc": "A mechanical territory beyond the Shield ruled by Ultron and his robot army. Perfection wages an eternal war against the neighboring Deadlands.",
+    "art": "Cold metal, straight lines, and glowing red eyes; a sharp contrast with the organic, rotting Deadlands."
+   },
+   "dystopia": {
+    "ruler": "Unknown (formerly the Maestro)",
+    "origin": "A bleak future ruled by the Maestro",
+    "desc": "The Maestro — an old, cruel Hulk — rules this city with an iron fist and exiles dissenters to neighboring Greenland. Resistance comes from the Rebels led by the Thing, who shelters those the Maestro casts out. Beyond the city lies a dead desert called the Wastes.",
+    "art": "A walled ruin of a city with the Maestro's green castle towering at its center, ringed by dry desert."
+   },
+   "egyptia": {
+    "ruler": "The goddess Khonshu",
+    "origin": "Ancient Egypt ruled by a moon deity",
+    "desc": "A domain split into an upper and a lower kingdom. In the lower one, mutants are enslaved to build pyramids for Khonshu. Wolverine and his allies plot to kill the goddess but are turned into werewolves instead. Black Panther and Namor also find themselves here for a time.",
+    "art": "Pyramids, temples and full-moon nights along the Nile."
+   },
+   "valley-doom": {
+    "ruler": "Governor Roxxon",
+    "origin": "The Wild West of 1872",
+    "desc": "A dusty frontier valley whose story centers on the town of Timely. Sheriff Steve Rogers upholds the law against Mayor Wilson Fisk and the Roxxon company, which owns the dam and the silver mines, with help from Red Wolf.",
+    "art": "Sepia western mood: saloons, horses, cowboy hats, and high-noon duels."
+   },
+   "new-mars": {
+    "ruler": "Unknown",
+    "origin": "Little is known",
+    "desc": "Little is known about this domain. The insurgent group Voice Unheard used it as a back door into the Warzone to deliver medical supplies. Queen Medusa ambushed them here, and Black Bolt surrendered in exchange for his allies' freedom.",
+    "art": "Rust-colored plains that evoke the surface of Mars."
+   },
+   "doomgard": {
+    "ruler": "Unknown",
+    "origin": "Home of the Thors",
+    "desc": "Where the Thor Corps, Battleworld's police, operates. Candidates from every domain are tested in its halls: whoever can lift Mjolnir becomes a new Thor. From here Ultimate Thor (Thorlief) investigates a string of murders whose victims all turn out to be versions of Jane Foster.",
+    "art": "Grand Norse halls mixed with the mood of a detective-drama precinct."
+   },
+   "higher-avalon": {
+    "ruler": "Baron Brian Braddock (formerly Jamie Braddock)",
+    "origin": "Realm of the Braddock family",
+    "desc": "Brian Braddock accuses Mister Sinister of conspiring with King Hyperion. At the trial in Doomstadt the real traitor turns out to be his own brother, Jamie. Jamie is exiled to the Shield and Brian becomes Baron.",
+    "art": "A green land of knights with an Arthurian feel."
+   },
+   "marville": {
+    "ruler": "Unknown",
+    "origin": "A town of kid-sized heroes",
+    "desc": "Home to child versions of the Avengers and the X-Men, forever competing: food trucks, dodgeball, and winning over the new twins in town, Zachary and Zoe. It always ends the same way: in a fight.",
+    "art": "Skottie Young's cartooning: big heads, wild expressions, cheerful color."
+   },
+   "agamotto": {
+    "ruler": "Unknown (formerly Sheriff Strange)",
+    "origin": "Strange's secret Sanctum Sanctorum",
+    "desc": "The secret isle where Sheriff Strange keeps the memory of the lost Earth-616. He hides the life raft with the 616 survivors here, and it is here that Black Panther and Namor later collect the Siege Courageous and the Infinity Gauntlet he left behind.",
+    "art": "A tiny island of artifacts and mystic light just off Doomstadt's coast."
+   },
+   "city": {
+    "ruler": "Several Barons: Korvac, Simon Williams, Ho Yinsen, Big Boss Hill",
+    "origin": "A cluster of city-domains",
+    "desc": "One number on the map, but several domains inside: Baron Korvac's Forest Hills, Wonder Man's Holy Wood, peaceful Yinsen City, and repressive Mondo City. The Thors destroy Forest Hills and Holy Wood, while Yinsen City and Mondo City end up merging after the story of Faiza Hussain's Captain Britain.",
+    "art": "From tidy suburbia to a lawman megacity in the style of British sci-fi."
+   },
+   "warzone": {
+    "ruler": "Baroness She-Hulk (formerly President Tony Stark)",
+    "origin": "A Civil War that never ended",
+    "desc": "An America split in two. An explosion at Prison 42 killed 15 million people in St. Louis, and the civil war never stopped. The Iron in the east belongs to President Stark, the Blue in the west to General Rogers. Between them gapes a chasm called the Divide.",
+    "art": "Futuristic industry on one side, free badlands on the other, with a chasm between."
+   },
+   "far-east": {
+    "ruler": "Unknown",
+    "origin": "Asia in the age of propeller-plane adventure",
+    "desc": "An Asian-themed domain where pilot Karl Kaufmann meets Clementine Franklin-Cox, who has missed her train to Singapore. A storm throws their flight off course and into the Valley of Flame.",
+    "art": "Busy ports, jungle, and an old Bristol biplane."
+   },
+   "valley-flame": {
+    "ruler": "Unknown",
+    "origin": "A prehistoric jungle",
+    "desc": "A primeval jungle full of dinosaurs. Karl and Clemmie are attacked by Pteranodons, chased by a Tyrannosaurus, and captured by an Amazon tribe. Clemmie is welcomed in; Karl fares far worse.",
+    "art": "Old-school jungle adventure with Garth Ennis's dark humor."
+   },
+   "hydra-empire": {
+    "ruler": "United Confederacy of Hydra (Arnim Zola)",
+    "origin": "A world that Hydra won",
+    "desc": "A city Hydra founded from the start. Nomad (Ian Rogers) arrives by the Infinite Elevator, frees prisoners from a bio-factory, and faces Captain Hydra, Leopold Zola, who turns out to be another version of himself.",
+    "art": "New York under skull-and-tentacle banners and jetpack patrols."
+   },
+   "nueva-2099": {
+    "ruler": "Baron Miguel Stone (formerly Tyler Stone)",
+    "origin": "Nueva York in the year 2099",
+    "desc": "A future city run by the Alchemax corporation. The Avengers of 2099 work for Alchemax; the Defenders refuse and are automatically outlaws. Both must brace for the coming of something called the Dweller.",
+    "art": "Neon towers and flying cars in classic Marvel 2099 style."
+   },
+   "wastelands": {
+    "ruler": "Unknown",
+    "origin": "America after the villains won",
+    "desc": "A barren America carved up by supervillains. An aged Logan, long unwilling to fight, leaves home after finding the head of an Ultron and defies the borders between domains.",
+    "art": "Empty highways, red skies, and Andrea Sorrentino's experimental page layouts."
+   },
+   "mutopia": {
+    "ruler": "Unknown",
+    "origin": "Mutants as the dominant species",
+    "desc": "Humanity is dwindling and mutants are celebrities. After Professor X's death, Magneto runs the Atom Institute and secretly keeps Jean Grey inside a Phoenix Egg. Cyclops gathers former X-Men Emma Frost and Wolverine to free her.",
+    "art": "A stylish, strange city with New X-Men energy."
+   },
+   "new-xandar": {
+    "ruler": "Unknown (formerly Adam Warlock)",
+    "origin": "A world overrun by the Annihilation Wave",
+    "desc": "One of the three domains beyond the Shield. The Nova Corps failed to stop Annihilus's insect wave. The Bakian family survives, and their daughter Anwen finds the Mind Gem. Thanos hunts the full set of Infinity Gems from the shadows.",
+    "art": "Ruined cities crawling with giant insects."
+   }
+  },
+  "landmarks": {
+   "castle-doom": {
+    "desc": "Palace and temple of God Emperor Doom. The seat of Battleworld's power and the site of the final battle in Secret Wars #9."
+   },
+   "killiseum": {
+    "desc": "The gladiator arena of Doomstadt. Where Steve Rogers fights in Planet Hulk and where the deadly Ghost Racers races are held."
+   },
+   "thor-hall": {
+    "name": "Thor Corps Hall",
+    "desc": "Headquarters of the Thors — Doom's police, drawn from many versions of Thor across realities."
+   },
+   "sun": {
+    "name": "Battleworld's Sun",
+    "desc": "Battleworld's sun is no ordinary star: it is Johnny Storm (the Human Torch), whom Doom 'made' into the sun."
+   },
+   "underworld": {
+    "name": "Molecule Man's Chamber",
+    "desc": "Beneath the Molecule Man statue in Castle Doom's garden, stairs lead to Owen Reece, the battery behind Doom's power. The two Spider-Men find him first; Reed and Doom fight their final battle here."
+   },
+   "shield-gate": {
+    "name": "The Shield Gate",
+    "desc": "The main guard post on the Shield, where prisoners and soldiers are sent to hold back attacks from the south."
+   },
+   "raft": {
+    "name": "Life Raft",
+    "desc": "The raft of the Cabal and the Maker, found half-buried in Utopolis by the Foundation, with Miles Morales stowed away inside. Strange had already hidden the 616 heroes' raft on the Isle of Agamotto three years earlier."
+   },
+   "knowhere": {
+    "desc": "Battleworld's \"moon\": a giant Celestial's head. Legend says the Celestial came to claim Battleworld, and Doom destroyed it and left the head floating as a reminder."
+   }
+  },
+  "events": {
+   "sw1": {
+    "title": "The Last Incursion",
+    "desc": "Earth-616 and Earth-1610 (Ultimate) collide. Heroes and the Cabal battle amid the destruction while Reed Richards launches the life raft. All realities end."
+   },
+   "sw2": {
+    "title": "A New World: Battleworld",
+    "desc": "A new Thor is sworn in at Doomgard. Mister Sinister is tried at Castle Doom, where Jamie Braddock is exposed as the traitor. In Utopolis the Foundation finds a life raft; the Cabal emerges and kills Old Man Thor."
+   },
+   "sw3": {
+    "title": "The Survivors Emerge",
+    "desc": "Strange takes Miles Morales to the Isle of Agamotto and opens the second raft, holding the heroes of Earth-616. They learn that eight years have passed."
+   },
+   "sw4": {
+    "title": "Truth & Betrayal",
+    "desc": "The heroes help the Thors fight the Cabal in Utopolis. Doom arrives and kills Cyclops, and when Strange uses his magic to send the newcomers to safety, Doom kills him too."
+   },
+   "sw5": {
+    "title": "The Origin of Battleworld",
+    "desc": "After Strange's funeral, Doom visits the Molecule Man beneath his garden. A flashback shows how they beat the Beyonders and took their power."
+   },
+   "sw6": {
+    "title": "The Prophet & the Waking Shield",
+    "desc": "Three weeks later, revolt spreads across the domains under \"the Prophet\". The two Spider-Men find the source of Doom's power, Black Panther and Namor inherit the Infinity Gauntlet, and Thanos persuades the Thing — the true form of the Shield — to rise."
+   },
+   "sw7": {
+    "title": "The Siege of Castle Doom",
+    "desc": "The Prophet, revealed as Maximus, storms Doomstadt. Sinister turns traitor and is cut down by Apocalypse, the Thor Corps turns on Doom, and the Maestro arrives with his Worldbreakers."
+   },
+   "sw8": {
+    "title": "The Castle Falls",
+    "desc": "The Thing faces Franklin's Galactus, then yields. Yggdrasill becomes a giant Groot and brings the castle down. Doom kills Thanos, and Black Panther's army of zombies arrives."
+   },
+   "sw9": {
+    "title": "The Final Battle",
+    "desc": "T'Challa's fight with Doom turns out to be a diversion. In the Molecule Man's chamber, Reed and Doom fight as equals until Doom admits Reed would have done better. The power passes on, Battleworld collapses, and the multiverse is reborn."
+   }
+  },
+  "characters": {
+   "doom": {
+    "name": "God Emperor Doom",
+    "desc": "Absolute ruler of Battleworld who stole the Beyonders' power. Worshiped as a god, married to Susan Storm, and raising Franklin & Valeria."
+   },
+   "sue": {
+    "desc": "Doom's empress on Battleworld, with no memory of her old life with Reed."
+   },
+   "valeria": {
+    "desc": "A genius child serving as Doom's science adviser; she grows suspicious when she meets Reed."
+   },
+   "franklin": {
+    "desc": "Sue's son, whose cosmic power later helps rebuild the multiverse."
+   },
+   "strange": {
+    "desc": "Doom's right hand and Battleworld's lawman. The only one who knows the truth about this world's origin."
+   },
+   "thor-corps": {
+    "real": "The Thors",
+    "desc": "Doom's police force made of many versions of Thor from different realities."
+   },
+   "ultimate-thor": {
+    "desc": "A Thor Corps detective in the Thors series, investigating a string of mysterious murders."
+   },
+   "molecule-man": {
+    "desc": "The key to Doom's power; the 'bomb' used by the Beyonders. Hidden beneath Battleworld."
+   },
+   "reed": {
+    "desc": "Leader of the Earth-616 survivors on the life raft, Doom's eternal rival."
+   },
+   "black-panther": {
+    "desc": "King of Wakanda, who plays a key role in the Secret Wars climax."
+   },
+   "namor": {
+    "desc": "King of Atlantis, allied with Black Panther despite their bitter history."
+   },
+   "star-lord": {
+    "desc": "A raft survivor who blends in with Battleworld's citizens."
+   },
+   "miles": {
+    "desc": "The surviving Spider-Man of the Ultimate universe; in the end, he lives on the new Earth-616."
+   },
+   "thanos": {
+    "desc": "A surviving Cabal member who tries to challenge Doom."
+   },
+   "johnny": {
+    "desc": "Turned into Battleworld's sun by Doom."
+   },
+   "thing": {
+    "desc": "In Secret Wars, Ben Grimm has a hidden role connected to the Shield."
+   },
+   "carol-corps": {
+    "desc": "The pilot squadron led by Captain Marvel at Hala Field."
+   },
+   "arkon": {
+    "desc": "Warrior-king of Polemachus, lost in Weirdworld."
+   },
+   "morgan": {
+    "desc": "A powerful sorceress who rules in Weirdworld."
+   },
+   "kate-pryde": {
+    "desc": "Leader of the mutant resistance in the Sentinel Territories."
+   },
+   "apocalypse": {
+    "desc": "An ancient mutant who rules by the principle that only the strong survive."
+   },
+   "magneto": {
+    "desc": "King of the Monarchy of M, leader of the mutant dynasty."
+   },
+   "sinister": {
+    "desc": "Baron of Bar Sinister, a cunning and ambitious geneticist."
+   },
+   "xmen-92": {
+    "desc": "The classic X-Men team in the style of the 90s animated series."
+   },
+   "shang-chi": {
+    "desc": "Master of Kung Fu who challenges his father, Emperor Zheng Zu."
+   },
+   "she-hulk": {
+    "desc": "Baroness of Arcadia and leader of A-Force."
+   },
+   "a-force": {
+    "real": "Medusa, Dazzler, Nico Minoru, Captain Marvel, and more",
+    "desc": "The women's hero team guarding Arcadia."
+   },
+   "singularity": {
+    "desc": "A young cosmic being shaped like a portal who befriends Nico Minoru."
+   },
+   "america-chavez": {
+    "desc": "An A-Force member punished by being sent to the Shield."
+   },
+   "angela": {
+    "desc": "A Witchbreed hunter in King James' England, alongside Sera."
+   },
+   "sheriff-rogers": {
+    "desc": "Timely's honest sheriff, fighting Mayor Fisk's corruption."
+   },
+   "red-wolf": {
+    "desc": "A Cheyenne warrior allied with Sheriff Rogers."
+   },
+   "gladiator-cap": {
+    "name": "Steve Rogers (Gladiator)",
+    "desc": "A Killiseum gladiator who rides Devil Dinosaur into Greenland."
+   },
+   "devil-dinosaur": {
+    "desc": "A red T-Rex who is Steve Rogers' mount and friend."
+   },
+   "howard-human": {
+    "desc": "A 'human' detective in a city of animals."
+   },
+   "hyperion": {
+    "desc": "Utopolis' power-hungry Baron."
+   },
+   "nighthawk": {
+    "desc": "A cunning member of the Squadron Sinister."
+   },
+   "tony-stark": {
+    "desc": "Baron of Technopolis."
+   },
+   "arno-stark": {
+    "desc": "Tony's brother, investigating a mystery in Technopolis."
+   },
+   "faiza": {
+    "desc": "Leader of the Mighty Defenders in Yinsen City."
+   },
+   "peter-mj": {
+    "desc": "The Parker family in the Renew Your Vows world."
+   },
+   "regent": {
+    "desc": "A dictator who absorbs superheroes' powers."
+   },
+   "ultimates": {
+    "real": "Earth-1610 heroes",
+    "desc": "Ultimate universe heroes living alongside their 616 counterparts."
+   },
+   "colossus": {
+    "desc": "Fighting to rescue his sister Illyana from Limbo."
+   },
+   "goblin-queen": {
+    "desc": "The demon queen of the Inferno story."
+   },
+   "agent-venom": {
+    "desc": "Leader of the survivors on Spider-Island."
+   },
+   "spider-gwen": {
+    "desc": "Spider-Woman of Earth-65, a resident of Arachnia."
+   },
+   "spider-ham": {
+    "desc": "A cute but brave cartoon pig Spider."
+   },
+   "brand": {
+    "desc": "The Shield's tough, pragmatic commander."
+   },
+   "kate-bishop": {
+    "desc": "One of the Shield's defenders in the Siege series."
+   },
+   "elsa": {
+    "desc": "A monster hunter stranded in the Deadlands."
+   },
+   "zombies": {
+    "real": "Zombie superheroes",
+    "desc": "A horde of heroes turned into hungry zombies."
+   },
+   "ultron": {
+    "desc": "The killer AI who rules Perfection."
+   },
+   "hank-pym": {
+    "desc": "Ultron's creator, trapped in the war between Perfection and the Deadlands."
+   },
+   "maestro": {
+    "desc": "Baron of Dystopia: a future Hulk, both genius and tyrant. After Battleworld falls, he pieces it back together with the ISO-Sphere in Contest of Champions."
+   },
+   "thing-rebel": {
+    "desc": "Rebel leader who takes in the people the Maestro casts out."
+   },
+   "ruby-summers": {
+    "desc": "A Dystopia rebel tricked by the Maestro when he disguises himself as Odin."
+   },
+   "khonshu": {
+    "desc": "The moon goddess who rules Egyptia and enslaves mutants."
+   },
+   "black-bolt": {
+    "desc": "Leader of the Voice Unheard, the underground movement against Doom, and later Baron of Manhattan."
+   },
+   "medusa": {
+    "desc": "Ruler of New Attilan in the Kingdom of Manhattan, loyal to Doom.",
+    "name": "Queen Medusa"
+   },
+   "brian-braddock": {
+    "desc": "Baron of Higher Avalon after his brother's treachery is exposed."
+   },
+   "jamie-braddock": {
+    "desc": "Former Baron of Higher Avalon. Exiled to the Shield, he dies and rises as a zombie."
+   },
+   "little-avx": {
+    "desc": "Kid versions of the heroes, forever competing in Marville.",
+    "name": "Little Avengers & X-Men"
+   },
+   "korvac": {
+    "desc": "Baron of Forest Hills, uneasy ally of the ambitious Wonder Man."
+   },
+   "wonder-man": {
+    "desc": "Baron of Holy Wood who wants both domains under his own rule."
+   },
+   "stark-cw": {
+    "desc": "Leader of the Iron in the Warzone.",
+    "name": "President Stark"
+   },
+   "rogers-cw": {
+    "desc": "Leader of the Blue in the Warzone.",
+    "name": "General Rogers"
+   },
+   "karl-kaufman": {
+    "desc": "An adventurer pilot who crashes in the Valley of Flame."
+   },
+   "clemmie": {
+    "desc": "Karl's passenger, far tougher than she looks, who is welcomed by the Amazons."
+   },
+   "nomad": {
+    "desc": "A fighter stranded in the Hydra Empire who stays to save its prisoners."
+   },
+   "leopold-zola": {
+    "desc": "A version of Nomad raised by Arnim Zola as Hydra's weapon."
+   },
+   "miguel-stone": {
+    "desc": "Head of Alchemax and Baron of 2099."
+   },
+   "cap-2099": {
+    "desc": "A member of the 2099 Avengers who survives an attempt on her life."
+   },
+   "old-logan": {
+    "desc": "The aged Wolverine of the Wastelands who crosses the domain borders."
+   },
+   "cyclops-old": {
+    "desc": "Leads the old X-Men to free Jean Grey from the Atom Institute."
+   },
+   "anwen": {
+    "desc": "A young survivor of New Xandar who finds the Mind Gem and becomes a Nova."
+   },
+   "modok": {
+    "desc": "Baron of Killville, an assassin with an ego as big as his head."
+   },
+   "red-king": {
+    "desc": "Baron of Greenland and lord of the Mud Kingdom."
+   },
+   "doc-green": {
+    "desc": "A brilliant Hulk who guides the Captain across Greenland."
+   }
+  },
+  "sources": [
+   "Marvel Fandom — Battleworld",
+   "Marvel Fandom — Battleworld (Latverion)",
+   "YouTube — Battleworld reference video",
+   "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)",
+   "Marvel Fandom — Secret Wars (2015)"
+  ]
+ },
+ "bw1984": {
+  "title": "Battleworld 1984",
+  "subtitle": "The Beyonder's planet — Marvel Super Heroes Secret Wars (1984) & the Battleworld series (2023–2024)",
+  "credit": "Marvel Super Heroes Secret Wars (1984–85) by Jim Shooter, Mike Zeck & Bob Layton. The Battleworld series (2023–2024) returns to the same setting.",
+  "intro": "The Beyonder, an omnipotent entity from beyond the multiverse, assembled a planet from fragments of other worlds in a distant galaxy, then abducted Earth's heroes and villains to fight there: 'Slay your enemies and all you desire shall be yours!' This map is an interpretation of the key regions in that story.",
+  "categories": {
+   "pahlawan": "Heroes' Territory",
+   "penjahat": "Villains' Territory",
+   "bumi": "Pieces of Earth",
+   "alien": "Alien & Cosmic",
+   "liar": "Wilderness"
+  },
+  "domains": {
+   "heroes-base": {
+    "name": "Heroes' Base",
+    "ruler": "Captain America (field leader)",
+    "origin": "An alien technology complex found by the heroes",
+    "desc": "The heroes' base, full of alien machines. Here Spider-Man finds the machine that gives him a black costume — later revealed to be a symbiote. Tension rises when Magneto joins the heroes' side.",
+    "art": "Mike Zeck draws the base with rounded metal corridors typical of 80s sci-fi, action-packed panels, and bright primary colors."
+   },
+   "doom-citadel": {
+    "name": "Doom's Citadel",
+    "ruler": "Doctor Doom",
+    "origin": "An alien fortress seized by the villains",
+    "desc": "The villains' headquarters, quickly taken over by Doctor Doom. From here Doom plots to steal Galactus' power, and ultimately the Beyonder's. Titania and Volcana are also created here from two Denver residents.",
+    "art": "Sharp towers and a gloomy throne room; Doom in his green cloak dominates every panel."
+   },
+   "denver": {
+    "name": "Denver Suburb",
+    "origin": "Part of Denver, Colorado, transported by the Beyonder",
+    "desc": "A slice of suburban Denver, residents and all, scooped up to Battleworld. Molecule Man, in love with Volcana, eventually carries it back to Earth.",
+    "art": "80s American suburban houses that look out of place in an alien landscape."
+   },
+   "zsaji-village": {
+    "name": "Zsaji's Village",
+    "ruler": "Village elders",
+    "origin": "An alien village from a fragment of another planet",
+    "desc": "A village of friendly Battleworld natives. Zsaji, the healer, tends to wounded heroes and begins a romance with Colossus — one that ends tragically.",
+    "art": "Organic huts, soft-colored forests, and a calmer mood than the battlefields."
+   },
+   "wilds": {
+    "name": "Patchwork Wilds",
+    "origin": "Forests stitched together from several planets",
+    "desc": "A wild forest made of ecosystems from different planets — flora and fauna that were never meant to coexist.",
+    "art": "Strange multicolored vegetation; giant trees beside crystals and alien plants."
+   },
+   "mountain": {
+    "name": "The 150-Billion-Ton Mountains",
+    "origin": "A mountain range lifted and dropped by Molecule Man",
+    "desc": "One of the most iconic moments: Molecule Man lifts a mountain range weighing roughly 150 billion tons and drops it on the heroes. The Hulk holds it up while the others find a way out.",
+    "art": "The iconic panel of the Hulk holding a mountain over his head — one of the most famous images of the 80s."
+   },
+   "galactus-site": {
+    "name": "Taa II — Galactus' Ship",
+    "origin": "The landing site of Galactus' worldship",
+    "desc": "Galactus decides to devour all of Battleworld to sate his hunger. His giant machine stands here — and becomes the target of Doom's ambition.",
+    "art": "Jack Kirby-scale cosmic structures: towers, cables, and purple energy."
+   },
+   "wasteland": {
+    "name": "No Man's Land",
+    "origin": "Deserts and ruins from destroyed worlds",
+    "desc": "A vast desert where heroes and villains clash in the open. Map interpretation: this area represents the uninhabited land between the main bases.",
+    "art": "Orange desert, floating rocks, and a sky where other planets look close."
+   },
+   "crater": {
+    "name": "Battle Crater",
+    "origin": "A crater left by a cosmic battle",
+    "desc": "Interpretation: a devastated zone where the cosmic confrontation at the end of the story takes place, when a god-level Doom fights the Beyonder.",
+    "art": "Scorched gray ground and glowing cracks."
+   }
+  },
+  "landmarks": {
+   "costume-machine": {
+    "name": "Alien Costume Machine",
+    "desc": "The machine that gives Spider-Man a new black costume — actually a symbiote, the beginning of Venom."
+   },
+   "doom-throne": {
+    "name": "Doom's Throne",
+    "desc": "The throne room where Doom, having seized the Beyonder's power, reigns as a god — briefly."
+   },
+   "beyonder-sky": {
+    "name": "The Beyonder's Message",
+    "desc": "The Beyonder summons all the 'players' and makes his promise: slay your enemies and all your desires will come true."
+   },
+   "hulk-holds": {
+    "name": "Hulk Holds the Mountain",
+    "desc": "The spot where the Hulk holds up the mountains so his friends can survive."
+   }
+  },
+  "events": {
+   "msh1": {
+    "title": "The Beyonder's Summons",
+    "desc": "Earth's heroes and villains are abducted to Battleworld and hear the Beyonder's promise."
+   },
+   "msh3": {
+    "title": "Titania & Volcana Are Born",
+    "desc": "Doom gives powers to two Denver residents, who become Titania and Volcana."
+   },
+   "msh4": {
+    "title": "The Mountain Falls",
+    "desc": "Molecule Man drops a mountain range on the heroes; the Hulk holds it up."
+   },
+   "msh8": {
+    "title": "The Black Costume",
+    "desc": "Spider-Man gets a black costume from an alien machine in the heroes' base."
+   },
+   "msh9": {
+    "title": "Galactus Hungers",
+    "desc": "Galactus begins moving to devour Battleworld."
+   },
+   "msh10": {
+    "title": "Doom Becomes a God",
+    "desc": "Doom seizes the Beyonder's power and becomes an all-powerful being."
+   },
+   "msh12": {
+    "title": "Home to Earth",
+    "desc": "The power returns to the Beyonder; the heroes go home — except the Thing, who chooses to stay on Battleworld for a while."
+   }
+  },
+  "characters": {
+   "cap": {
+    "desc": "Field leader of the heroes on Battleworld."
+   },
+   "spider-man": {
+    "desc": "Gets the black costume (symbiote) on Battleworld."
+   },
+   "thing": {
+    "desc": "Discovers he can change back to human on Battleworld; chooses to stay at the end."
+   },
+   "wolverine": {
+    "desc": "An X-Man also abducted by the Beyonder."
+   },
+   "she-hulk-84": {
+    "desc": "Takes the Thing's place in the Fantastic Four after this story."
+   },
+   "hulk": {
+    "desc": "Holds up the 150-billion-ton mountain range."
+   },
+   "captain-marvel-monica": {
+    "desc": "An Avenger who joins the fight."
+   },
+   "reed": {
+    "desc": "The heroes' scientist."
+   },
+   "magneto": {
+    "desc": "Placed by the Beyonder on the heroes' side, causing tension."
+   },
+   "colossus-84": {
+    "desc": "Falls in love with Zsaji."
+   },
+   "torch": {
+    "desc": "A Fantastic Four member on Battleworld."
+   },
+   "wasp": {
+    "desc": "An Avenger who briefly fights alone in the wilds."
+   },
+   "doom": {
+    "name": "Doctor Doom",
+    "desc": "Takes control of the villains and finally steals the Beyonder's power."
+   },
+   "ultron": {
+    "desc": "A killer robot on the villains' side."
+   },
+   "molecule-man": {
+    "desc": "Drops a mountain and carries Denver home."
+   },
+   "absorbing-man": {
+    "desc": "A villain who absorbs the properties of matter."
+   },
+   "enchantress": {
+    "desc": "An Asgardian sorceress on the villains' side."
+   },
+   "doc-ock": {
+    "desc": "A Spider-Man foe on the villains' side."
+   },
+   "wrecking-crew": {
+    "desc": "A gang of wreckers."
+   },
+   "titania": {
+    "desc": "A Denver resident given superpowers by Doom."
+   },
+   "volcana": {
+    "desc": "A Denver resident given powers; Molecule Man's love."
+   },
+   "zsaji": {
+    "desc": "A healer from the alien village; her romance with Colossus ends tragically."
+   },
+   "lizard": {
+    "desc": "A reptilian villain who was also abducted."
+   },
+   "galactus": {
+    "desc": "The Devourer of Worlds who wants to consume Battleworld."
+   },
+   "kang": {
+    "real": "Kang the Conqueror",
+    "desc": "The time conqueror taken out by Doom early in the story."
+   },
+   "klaw": {
+    "desc": "A villain made of sound who attaches himself to Doom."
+   },
+   "beyonder": {
+    "desc": "The entity from beyond the multiverse who created Battleworld."
+   }
+  },
+  "sources": [
+   "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)",
+   "Marvel Fandom — Battleworld",
+   "Marvel Fandom — Battleworld (Latverion)",
+   "YouTube — Battleworld reference video"
+  ]
+ },
+ "bwmcu": {
+  "title": "Battleworld MCU",
+  "subtitle": "Avengers: Doomsday (2026) — contains spoilers",
+  "credit": "Avengers: Doomsday (2026), Marvel Studios. Data from the Marvel Cinematic Universe Wiki.",
+  "intro": "SPOILERS. The film version of Battleworld: Doom creates it from the World Heart and the pure soul of James Rogers after the final incursion. Unlike the comics, here Doom deliberately destroys the multiverse himself. Only four places have been named so far. Their shape and position on this map are invented.",
+  "categories": {
+   "pusat": "Seat of Power",
+   "liar": "Wild Lands"
+  },
+  "domains": {
+   "mcu-doomstadt": {
+    "ruler": "God Emperor Doom",
+    "origin": "Doom's capital",
+    "desc": "Doom's seat of power, marked by Doomstadt Tower. The Fantastic Four, their memories replaced, enforce his will; Reed Richards serves as his herald.",
+    "art": "A colossal tower at the heart of the capital."
+   },
+   "mcu-avalon": {
+    "ruler": "Unknown",
+    "origin": "Land of the witchbreed",
+    "desc": "Named in Reed Richards's sermon as the home of the witchbreed. Little else is known.",
+    "art": "No visual description in the source yet."
+   },
+   "mcu-savage-land": {
+    "ruler": "Unknown",
+    "origin": "Land of the red demons",
+    "desc": "A wild region inhabited by red demons, according to the same sermon.",
+    "art": "No visual description in the source yet."
+   },
+   "mcu-helios": {
+    "ruler": "Unknown",
+    "origin": "The fighting pits",
+    "desc": "Known for its fighting pits. Doom condemns Steve Rogers to be a gladiator here.",
+    "art": "Gladiatorial fighting pits."
+   }
+  },
+  "landmarks": {
+   "mcu-tower": {
+    "desc": "The main tower of Doomstadt."
+   }
+  },
+  "events": {},
+  "characters": {
+   "mcu-doom": {
+    "desc": "Creator and ruler of the film version of Battleworld.",
+    "name": "God Emperor Doom"
+   },
+   "mcu-reed": {
+    "desc": "Doom's herald after the \"Awakening\"."
+   },
+   "mcu-sue": {
+    "desc": "One of Doom's enforcers."
+   },
+   "mcu-johnny": {
+    "desc": "One of Doom's enforcers."
+   },
+   "mcu-ben": {
+    "desc": "One of Doom's enforcers."
+   },
+   "mcu-franklin": {
+    "desc": "Listed as a resident of Battleworld."
+   },
+   "mcu-steve": {
+    "desc": "Condemned to fight as a gladiator in Helios."
+   }
+  },
+  "sources": [
+   "MCU Wiki — Battleworld"
+  ]
+ }
 }

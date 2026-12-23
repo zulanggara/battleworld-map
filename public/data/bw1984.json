@@ -1,164 +1,582 @@
 {
-  "id": "bw1984",
-  "title": "Battleworld 1984",
-  "subtitle": "Planet ciptaan Beyonder — Marvel Super Heroes Secret Wars (1984) & seri Battleworld (2023–2024)",
-  "credit": "Marvel Super Heroes Secret Wars (1984–85) oleh Jim Shooter, Mike Zeck & Bob Layton. Seri Battleworld (2023–2024) kembali ke latar yang sama.",
-  "intro": "Beyonder, entitas mahakuasa dari luar multiverse, merangkai planet dari potongan-potongan dunia lain di galaksi jauh, lalu menculik para pahlawan dan penjahat Bumi untuk bertarung di sana: 'Kalahkan musuhmu, dan semua yang kau inginkan akan menjadi milikmu!' Peta ini adalah interpretasi wilayah-wilayah penting dalam kisah tersebut.",
-  "generator": { "seed": 1984, "points": 5200, "R": 215, "noise": 0.26, "rx": 540, "ry": 540, "shield": null },
-  "categories": {
-    "pahlawan": "Wilayah Pahlawan",
-    "penjahat": "Wilayah Penjahat",
-    "bumi": "Potongan Bumi",
-    "alien": "Alien & Kosmik",
-    "liar": "Alam Liar"
-  },
-  "domains": [
+ "id": "bw1984",
+ "title": "Battleworld 1984",
+ "subtitle": "Planet ciptaan Beyonder — Marvel Super Heroes Secret Wars (1984) & seri Battleworld (2023–2024)",
+ "credit": "Marvel Super Heroes Secret Wars (1984–85) oleh Jim Shooter, Mike Zeck & Bob Layton. Seri Battleworld (2023–2024) kembali ke latar yang sama.",
+ "intro": "Beyonder, entitas mahakuasa dari luar multiverse, merangkai planet dari potongan-potongan dunia lain di galaksi jauh, lalu menculik para pahlawan dan penjahat Bumi untuk bertarung di sana: 'Kalahkan musuhmu, dan semua yang kau inginkan akan menjadi milikmu!' Peta ini adalah interpretasi wilayah-wilayah penting dalam kisah tersebut.",
+ "generator": {
+  "seed": 1984,
+  "points": 5200,
+  "R": 215,
+  "noise": 0.26,
+  "rx": 540,
+  "ry": 540,
+  "shield": null
+ },
+ "categories": {
+  "pahlawan": "Wilayah Pahlawan",
+  "penjahat": "Wilayah Penjahat",
+  "bumi": "Potongan Bumi",
+  "alien": "Alien & Kosmik",
+  "liar": "Alam Liar"
+ },
+ "domains": [
+  {
+   "id": "heroes-base",
+   "name": "Markas Pahlawan",
+   "seed": [
+    380,
+    560
+   ],
+   "labelAt": [
+    385,
+    525
+   ],
+   "w": 0.85,
+   "zone": "north",
+   "biome": "tech",
+   "color": "#2f6fb0",
+   "category": [
+    "pahlawan",
+    "alien"
+   ],
+   "ruler": "Captain America (pemimpin lapangan)",
+   "origin": "Kompleks teknologi alien yang ditemukan para pahlawan",
+   "series": [
     {
-      "id": "heroes-base", "name": "Markas Pahlawan", "seed": [380, 560], "labelAt": [385, 525], "w": 0.85, "zone": "north",
-      "biome": "tech", "color": "#2f6fb0", "category": ["pahlawan", "alien"],
-      "ruler": "Captain America (pemimpin lapangan)",
-      "origin": "Kompleks teknologi alien yang ditemukan para pahlawan",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984) #1–12", "creators": "Jim Shooter, Mike Zeck & Bob Layton" }],
-      "characters": ["cap", "spider-man", "thing", "wolverine", "she-hulk-84", "hulk", "captain-marvel-monica", "reed", "magneto"],
-      "desc": "Basis para pahlawan, penuh mesin alien. Di sinilah Spider-Man menemukan mesin yang memberinya kostum hitam — yang kelak ternyata symbiote. Ketegangan internal muncul ketika Magneto ikut bergabung di pihak pahlawan.",
-      "art": "Mike Zeck menggambar markas dengan lorong-lorong logam bulat khas sci-fi 80-an, panel padat aksi dan warna primer yang cerah."
-    },
-    {
-      "id": "doom-citadel", "name": "Benteng Doom", "seed": [650, 600], "labelAt": [655, 560], "w": 0.85, "zone": "north",
-      "biome": "city", "color": "#3f7a45", "category": ["penjahat"],
-      "ruler": "Doctor Doom",
-      "origin": "Benteng alien yang direbut para penjahat",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter, Mike Zeck & Bob Layton" }],
-      "characters": ["doom", "ultron", "molecule-man", "absorbing-man", "enchantress", "doc-ock", "wrecking-crew", "titania", "volcana"],
-      "desc": "Markas para penjahat yang segera dikuasai Doctor Doom. Dari sini Doom merencanakan pencurian kekuatan Galactus, dan akhirnya kekuatan Beyonder sendiri. Titania dan Volcana juga diciptakan di sini dari dua warga Denver.",
-      "art": "Menara-menara tajam dan ruang takhta suram; Doom berjubah hijau mendominasi setiap panel."
-    },
-    {
-      "id": "denver", "name": "Pinggiran Denver", "seed": [505, 420], "w": 0.6, "zone": "north",
-      "biome": "plains", "color": "#c49a2c", "category": ["bumi"],
-      "ruler": "—",
-      "origin": "Sebagian kota Denver, Colorado, yang dipindahkan Beyonder",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter dkk." }],
-      "characters": ["volcana", "titania", "molecule-man"],
-      "desc": "Sepotong pinggiran kota Denver lengkap dengan penghuninya, ikut tercomot ke Battleworld. Molecule Man yang jatuh cinta pada Volcana akhirnya membawa kawasan ini pulang ke Bumi.",
-      "art": "Rumah-rumah suburban Amerika 80-an yang tampak janggal di tengah lanskap alien."
-    },
-    {
-      "id": "zsaji-village", "name": "Desa Zsaji", "seed": [245, 380], "w": 0.7, "zone": "north",
-      "biome": "forest", "color": "#6b8e3a", "category": ["alien"],
-      "ruler": "Para tetua desa",
-      "origin": "Desa alien dari potongan planet lain",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter dkk." }],
-      "characters": ["zsaji", "colossus-84", "torch"],
-      "desc": "Desa penduduk asli Battleworld yang ramah. Zsaji, sang penyembuh, merawat para pahlawan yang terluka dan menjalin kisah cinta dengan Colossus — yang berakhir tragis.",
-      "art": "Gubuk-gubuk organik, hutan berwarna lembut, dan nuansa lebih tenang dibanding medan perang lainnya."
-    },
-    {
-      "id": "wilds", "name": "Hutan Tambal-Sulam", "seed": [190, 660], "w": 0.95, "zone": "north",
-      "biome": "jungle", "color": "#2c8c7a", "category": ["liar"],
-      "ruler": "—",
-      "origin": "Gabungan hutan dari berbagai planet",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter dkk." }],
-      "characters": ["lizard", "wasp"],
-      "desc": "Hutan liar hasil jahitan ekosistem planet-planet berbeda — flora dan fauna yang tidak seharusnya hidup berdampingan.",
-      "art": "Vegetasi aneh beraneka warna; pohon raksasa bersebelahan dengan kristal dan tanaman alien.",
-      "verify": true
-    },
-    {
-      "id": "mountain", "name": "Pegunungan 150 Miliar Ton", "seed": [395, 770], "w": 0.75, "zone": "north",
-      "biome": "mountain", "color": "#8a7356", "category": ["liar"],
-      "ruler": "—",
-      "origin": "Pegunungan yang diangkat dan dijatuhkan Molecule Man",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984) #4", "creators": "Jim Shooter, Mike Zeck & Bob Layton" }],
-      "characters": ["molecule-man", "hulk", "reed"],
-      "desc": "Salah satu momen paling ikonik: Molecule Man mengangkat pegunungan seberat sekitar 150 miliar ton dan menjatuhkannya ke para pahlawan. Hulk menahan beban itu sementara yang lain mencari jalan selamat.",
-      "art": "Panel ikonik Hulk menopang gunung di atas kepalanya — salah satu gambar paling terkenal era 80-an."
-    },
-    {
-      "id": "galactus-site", "name": "Taa II — Kapal Galactus", "seed": [815, 775], "w": 0.85, "zone": "north",
-      "biome": "magic", "color": "#7a4fa3", "category": ["alien"],
-      "ruler": "Galactus",
-      "origin": "Situs pendaratan kapal-dunia Galactus",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter dkk." }],
-      "characters": ["galactus"],
-      "desc": "Galactus memutuskan untuk memakan seluruh Battleworld demi rasa laparnya. Mesin raksasanya berdiri di sini — dan menjadi target ambisi Doom.",
-      "art": "Struktur kosmik berskala raksasa ala Jack Kirby: menara, kabel, dan energi ungu."
-    },
-    {
-      "id": "wasteland", "name": "Tanah Tak Bertuan", "seed": [790, 385], "w": 0.95, "zone": "north",
-      "biome": "wasteland", "color": "#b5652e", "category": ["liar"],
-      "ruler": "—",
-      "origin": "Gurun dan reruntuhan dari dunia-dunia yang hancur",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984)", "creators": "Jim Shooter dkk." }],
-      "characters": ["kang", "klaw"],
-      "desc": "Gurun luas medan pertempuran terbuka antara pahlawan dan penjahat. Interpretasi peta: kawasan ini mewakili wilayah tak berpenghuni di antara basis-basis utama.",
-      "art": "Gurun jingga, batu-batu melayang, dan langit dengan planet-planet lain yang tampak dekat.",
-      "verify": true
-    },
-    {
-      "id": "crater", "name": "Kawah Pertempuran", "seed": [540, 225], "w": 0.8, "zone": "north",
-      "biome": "dead", "color": "#6c7a89", "category": ["liar"],
-      "ruler": "—",
-      "origin": "Kawah bekas pertarungan kosmik",
-      "series": [{ "title": "Marvel Super Heroes Secret Wars (1984) #10–12", "creators": "Jim Shooter dkk." }],
-      "characters": ["beyonder", "doom"],
-      "desc": "Interpretasi: wilayah luluh lantak tempat konfrontasi kosmik di akhir kisah, ketika Doom — yang telah menjadi setara dewa — bertarung dengan Beyonder.",
-      "art": "Tanah hangus kelabu dan retakan bercahaya.",
-      "verify": true
+     "title": "Marvel Super Heroes Secret Wars (1984) #1–12",
+     "creators": "Jim Shooter, Mike Zeck & Bob Layton"
     }
-  ],
-  "landmarks": [
-    { "id": "costume-machine", "name": "Mesin Kostum Alien", "at": [360, 590], "icon": "core", "domain": "heroes-base",
-      "desc": "Mesin yang memberi Spider-Man kostum hitam baru — ternyata makhluk symbiote, cikal bakal Venom.", "characters": ["spider-man"] },
-    { "id": "doom-throne", "name": "Takhta Doom", "at": [668, 625], "icon": "castle", "domain": "doom-citadel",
-      "desc": "Ruang takhta tempat Doom yang telah merampas kekuatan Beyonder bersemayam sebagai dewa — sebentar.", "characters": ["doom"] },
-    { "id": "beyonder-sky", "name": "Pesan Beyonder di Langit", "at": [500, 975], "icon": "sun", "domain": null,
-      "desc": "Beyonder memanggil semua 'pemain' dan menyampaikan janjinya: kalahkan musuhmu, dan semua keinginanmu akan terkabul.", "characters": ["beyonder"] },
-    { "id": "hulk-holds", "name": "Hulk Menahan Gunung", "at": [400, 745], "icon": "mountain", "domain": "mountain",
-      "desc": "Titik di mana Hulk menahan beban pegunungan agar teman-temannya bisa selamat.", "characters": ["hulk"] }
-  ],
-  "events": [
-    { "id": "msh1", "issue": 1, "title": "Panggilan Beyonder", "loc": "beyonder-sky", "desc": "Para pahlawan dan penjahat Bumi diculik ke Battleworld dan mendengar janji Beyonder." },
-    { "id": "msh3", "issue": 3, "title": "Titania & Volcana Lahir", "loc": "doom-citadel", "desc": "Doom memberi kekuatan kepada dua warga Denver yang menjadi Titania dan Volcana.", "verify": true },
-    { "id": "msh4", "issue": 4, "title": "Gunung Dijatuhkan", "loc": "hulk-holds", "desc": "Molecule Man menjatuhkan pegunungan ke para pahlawan; Hulk menahannya." },
-    { "id": "msh8", "issue": 8, "title": "Kostum Hitam", "loc": "costume-machine", "desc": "Spider-Man memperoleh kostum hitam dari mesin alien di markas pahlawan." },
-    { "id": "msh9", "issue": 9, "title": "Galactus Lapar", "loc": "galactus-site", "desc": "Galactus mulai bergerak untuk memakan Battleworld.", "verify": true },
-    { "id": "msh10", "issue": 10, "title": "Doom Menjadi Dewa", "loc": "doom-throne", "desc": "Doom merampas kekuatan Beyonder dan menjadi entitas mahakuasa." },
-    { "id": "msh12", "issue": 12, "title": "Pulang ke Bumi", "loc": "heroes-base", "desc": "Kekuatan kembali ke Beyonder; para pahlawan pulang — kecuali The Thing, yang memilih tinggal sejenak di Battleworld." }
-  ],
-  "characters": {
-    "cap": { "name": "Captain America", "real": "Steve Rogers", "desc": "Pemimpin lapangan para pahlawan di Battleworld." },
-    "spider-man": { "name": "Spider-Man", "real": "Peter Parker", "desc": "Mendapat kostum hitam (symbiote) di Battleworld." },
-    "thing": { "name": "The Thing", "real": "Ben Grimm", "desc": "Menemukan bahwa di Battleworld ia bisa berubah kembali menjadi manusia; memilih tinggal di akhir kisah." },
-    "wolverine": { "name": "Wolverine", "real": "Logan", "desc": "Anggota X-Men yang ikut diculik Beyonder." },
-    "she-hulk-84": { "name": "She-Hulk", "real": "Jennifer Walters", "desc": "Menggantikan Thing di Fantastic Four setelah kisah ini." },
-    "hulk": { "name": "Hulk", "real": "Bruce Banner", "desc": "Menahan pegunungan 150 miliar ton." },
-    "captain-marvel-monica": { "name": "Captain Marvel", "real": "Monica Rambeau", "desc": "Anggota Avengers yang ikut bertempur." },
-    "reed": { "name": "Mister Fantastic", "real": "Reed Richards", "desc": "Ilmuwan pihak pahlawan." },
-    "magneto": { "name": "Magneto", "real": "Magneto", "desc": "Ditempatkan Beyonder di pihak pahlawan, memicu ketegangan." },
-    "colossus-84": { "name": "Colossus", "real": "Piotr Rasputin", "desc": "Jatuh cinta pada Zsaji." },
-    "torch": { "name": "Human Torch", "real": "Johnny Storm", "desc": "Anggota Fantastic Four di Battleworld." },
-    "wasp": { "name": "Wasp", "real": "Janet van Dyne", "desc": "Anggota Avengers yang sempat bertarung sendirian di alam liar." },
-    "doom": { "name": "Doctor Doom", "real": "Victor von Doom", "desc": "Menguasai para penjahat dan akhirnya mencuri kekuatan Beyonder." },
-    "ultron": { "name": "Ultron", "real": "Ultron", "desc": "Robot pembunuh di pihak penjahat." },
-    "molecule-man": { "name": "Molecule Man", "real": "Owen Reece", "desc": "Menjatuhkan gunung dan membawa Denver pulang." },
-    "absorbing-man": { "name": "Absorbing Man", "real": "Carl Creel", "desc": "Penjahat yang menyerap sifat materi." },
-    "enchantress": { "name": "Enchantress", "real": "Amora", "desc": "Penyihir Asgard di pihak penjahat." },
-    "doc-ock": { "name": "Doctor Octopus", "real": "Otto Octavius", "desc": "Musuh Spider-Man di pihak penjahat." },
-    "wrecking-crew": { "name": "Wrecking Crew", "real": "Wrecker, Thunderball, Bulldozer, Piledriver", "desc": "Kawanan perusak." },
-    "titania": { "name": "Titania", "real": "Mary MacPherran", "desc": "Warga Denver yang diberi kekuatan super oleh Doom." },
-    "volcana": { "name": "Volcana", "real": "Marsha Rosenberg", "desc": "Warga Denver yang diberi kekuatan; kekasih Molecule Man." },
-    "zsaji": { "name": "Zsaji", "real": "Zsaji", "desc": "Penyembuh dari desa alien; kisah cintanya dengan Colossus berakhir tragis." },
-    "lizard": { "name": "Lizard", "real": "Curt Connors", "desc": "Penjahat reptil yang ikut diculik." },
-    "galactus": { "name": "Galactus", "real": "Galan", "desc": "Pemakan Dunia yang ingin melahap Battleworld." },
-    "kang": { "name": "Kang", "real": "Kang sang Penakluk", "desc": "Penakluk waktu yang dihabisi Doom di awal kisah.", "verify": true },
-    "klaw": { "name": "Klaw", "real": "Ulysses Klaue", "desc": "Penjahat berwujud suara yang menempel pada Doom." },
-    "beyonder": { "name": "Beyonder", "real": "Beyonder", "desc": "Entitas dari luar multiverse yang menciptakan Battleworld." }
+   ],
+   "characters": [
+    "cap",
+    "spider-man",
+    "thing",
+    "wolverine",
+    "she-hulk-84",
+    "hulk",
+    "captain-marvel-monica",
+    "reed",
+    "magneto"
+   ],
+   "desc": "Basis para pahlawan, penuh mesin alien. Di sinilah Spider-Man menemukan mesin yang memberinya kostum hitam — yang kelak ternyata symbiote. Ketegangan internal muncul ketika Magneto ikut bergabung di pihak pahlawan.",
+   "art": "Mike Zeck menggambar markas dengan lorong-lorong logam bulat khas sci-fi 80-an, panel padat aksi dan warna primer yang cerah."
   },
-  "sources": [
-    { "label": "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)", "url": "https://www.marvel.com/comics/series/36528/marvel_super_heroes_secret_wars_battleworld_2023_2024" },
-    { "label": "Marvel Fandom — Battleworld", "url": "https://marvel.fandom.com/wiki/Battleworld" },
-    { "label": "Marvel Fandom — Battleworld (Latverion)", "url": "https://marvel.fandom.com/wiki/Battleworld_(Latverion)" },
-    { "label": "YouTube — video referensi Battleworld", "url": "https://youtu.be/3FQRDW3IaZ4" }
-  ]
+  {
+   "id": "doom-citadel",
+   "name": "Benteng Doom",
+   "seed": [
+    650,
+    600
+   ],
+   "labelAt": [
+    655,
+    560
+   ],
+   "w": 0.85,
+   "zone": "north",
+   "biome": "city",
+   "color": "#3f7a45",
+   "category": [
+    "penjahat"
+   ],
+   "ruler": "Doctor Doom",
+   "origin": "Benteng alien yang direbut para penjahat",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter, Mike Zeck & Bob Layton"
+    }
+   ],
+   "characters": [
+    "doom",
+    "ultron",
+    "molecule-man",
+    "absorbing-man",
+    "enchantress",
+    "doc-ock",
+    "wrecking-crew",
+    "titania",
+    "volcana"
+   ],
+   "desc": "Markas para penjahat yang segera dikuasai Doctor Doom. Dari sini Doom merencanakan pencurian kekuatan Galactus, dan akhirnya kekuatan Beyonder sendiri. Titania dan Volcana juga diciptakan di sini dari dua warga Denver.",
+   "art": "Menara-menara tajam dan ruang takhta suram; Doom berjubah hijau mendominasi setiap panel."
+  },
+  {
+   "id": "denver",
+   "name": "Pinggiran Denver",
+   "seed": [
+    505,
+    420
+   ],
+   "w": 0.6,
+   "zone": "north",
+   "biome": "plains",
+   "color": "#c49a2c",
+   "category": [
+    "bumi"
+   ],
+   "ruler": "—",
+   "origin": "Sebagian kota Denver, Colorado, yang dipindahkan Beyonder",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "volcana",
+    "titania",
+    "molecule-man"
+   ],
+   "desc": "Sepotong pinggiran kota Denver lengkap dengan penghuninya, ikut tercomot ke Battleworld. Molecule Man yang jatuh cinta pada Volcana akhirnya membawa kawasan ini pulang ke Bumi.",
+   "art": "Rumah-rumah suburban Amerika 80-an yang tampak janggal di tengah lanskap alien."
+  },
+  {
+   "id": "zsaji-village",
+   "name": "Desa Zsaji",
+   "seed": [
+    245,
+    380
+   ],
+   "w": 0.7,
+   "zone": "north",
+   "biome": "forest",
+   "color": "#6b8e3a",
+   "category": [
+    "alien"
+   ],
+   "ruler": "Para tetua desa",
+   "origin": "Desa alien dari potongan planet lain",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "zsaji",
+    "colossus-84",
+    "torch"
+   ],
+   "desc": "Desa penduduk asli Battleworld yang ramah. Zsaji, sang penyembuh, merawat para pahlawan yang terluka dan menjalin kisah cinta dengan Colossus — yang berakhir tragis.",
+   "art": "Gubuk-gubuk organik, hutan berwarna lembut, dan nuansa lebih tenang dibanding medan perang lainnya."
+  },
+  {
+   "id": "wilds",
+   "name": "Hutan Tambal-Sulam",
+   "seed": [
+    190,
+    660
+   ],
+   "w": 0.95,
+   "zone": "north",
+   "biome": "jungle",
+   "color": "#2c8c7a",
+   "category": [
+    "liar"
+   ],
+   "ruler": "—",
+   "origin": "Gabungan hutan dari berbagai planet",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "lizard",
+    "wasp"
+   ],
+   "desc": "Hutan liar hasil jahitan ekosistem planet-planet berbeda — flora dan fauna yang tidak seharusnya hidup berdampingan.",
+   "art": "Vegetasi aneh beraneka warna; pohon raksasa bersebelahan dengan kristal dan tanaman alien.",
+   "verify": true
+  },
+  {
+   "id": "mountain",
+   "name": "Pegunungan 150 Miliar Ton",
+   "seed": [
+    395,
+    770
+   ],
+   "w": 0.75,
+   "zone": "north",
+   "biome": "mountain",
+   "color": "#8a7356",
+   "category": [
+    "liar"
+   ],
+   "ruler": "—",
+   "origin": "Pegunungan yang diangkat dan dijatuhkan Molecule Man",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984) #4",
+     "creators": "Jim Shooter, Mike Zeck & Bob Layton"
+    }
+   ],
+   "characters": [
+    "molecule-man",
+    "hulk",
+    "reed"
+   ],
+   "desc": "Salah satu momen paling ikonik: Molecule Man mengangkat pegunungan seberat sekitar 150 miliar ton dan menjatuhkannya ke para pahlawan. Hulk menahan beban itu sementara yang lain mencari jalan selamat.",
+   "art": "Panel ikonik Hulk menopang gunung di atas kepalanya — salah satu gambar paling terkenal era 80-an."
+  },
+  {
+   "id": "galactus-site",
+   "name": "Taa II — Kapal Galactus",
+   "seed": [
+    815,
+    775
+   ],
+   "w": 0.85,
+   "zone": "north",
+   "biome": "magic",
+   "color": "#7a4fa3",
+   "category": [
+    "alien"
+   ],
+   "ruler": "Galactus",
+   "origin": "Situs pendaratan kapal-dunia Galactus",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "galactus"
+   ],
+   "desc": "Galactus memutuskan untuk memakan seluruh Battleworld demi rasa laparnya. Mesin raksasanya berdiri di sini — dan menjadi target ambisi Doom.",
+   "art": "Struktur kosmik berskala raksasa ala Jack Kirby: menara, kabel, dan energi ungu."
+  },
+  {
+   "id": "wasteland",
+   "name": "Tanah Tak Bertuan",
+   "seed": [
+    790,
+    385
+   ],
+   "w": 0.95,
+   "zone": "north",
+   "biome": "wasteland",
+   "color": "#b5652e",
+   "category": [
+    "liar"
+   ],
+   "ruler": "—",
+   "origin": "Gurun dan reruntuhan dari dunia-dunia yang hancur",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984)",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "kang",
+    "klaw"
+   ],
+   "desc": "Gurun luas medan pertempuran terbuka antara pahlawan dan penjahat. Interpretasi peta: kawasan ini mewakili wilayah tak berpenghuni di antara basis-basis utama.",
+   "art": "Gurun jingga, batu-batu melayang, dan langit dengan planet-planet lain yang tampak dekat.",
+   "verify": true
+  },
+  {
+   "id": "crater",
+   "name": "Kawah Pertempuran",
+   "seed": [
+    540,
+    225
+   ],
+   "w": 0.8,
+   "zone": "north",
+   "biome": "dead",
+   "color": "#6c7a89",
+   "category": [
+    "liar"
+   ],
+   "ruler": "—",
+   "origin": "Kawah bekas pertarungan kosmik",
+   "series": [
+    {
+     "title": "Marvel Super Heroes Secret Wars (1984) #10–12",
+     "creators": "Jim Shooter dkk."
+    }
+   ],
+   "characters": [
+    "beyonder",
+    "doom"
+   ],
+   "desc": "Interpretasi: wilayah luluh lantak tempat konfrontasi kosmik di akhir kisah, ketika Doom — yang telah menjadi setara dewa — bertarung dengan Beyonder.",
+   "art": "Tanah hangus kelabu dan retakan bercahaya.",
+   "verify": true
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "costume-machine",
+   "name": "Mesin Kostum Alien",
+   "at": [
+    360,
+    590
+   ],
+   "icon": "core",
+   "domain": "heroes-base",
+   "desc": "Mesin yang memberi Spider-Man kostum hitam baru — ternyata makhluk symbiote, cikal bakal Venom.",
+   "characters": [
+    "spider-man"
+   ]
+  },
+  {
+   "id": "doom-throne",
+   "name": "Takhta Doom",
+   "at": [
+    668,
+    625
+   ],
+   "icon": "castle",
+   "domain": "doom-citadel",
+   "desc": "Ruang takhta tempat Doom yang telah merampas kekuatan Beyonder bersemayam sebagai dewa — sebentar.",
+   "characters": [
+    "doom"
+   ]
+  },
+  {
+   "id": "beyonder-sky",
+   "name": "Pesan Beyonder di Langit",
+   "at": [
+    500,
+    975
+   ],
+   "icon": "sun",
+   "domain": null,
+   "desc": "Beyonder memanggil semua 'pemain' dan menyampaikan janjinya: kalahkan musuhmu, dan semua keinginanmu akan terkabul.",
+   "characters": [
+    "beyonder"
+   ]
+  },
+  {
+   "id": "hulk-holds",
+   "name": "Hulk Menahan Gunung",
+   "at": [
+    400,
+    745
+   ],
+   "icon": "mountain",
+   "domain": "mountain",
+   "desc": "Titik di mana Hulk menahan beban pegunungan agar teman-temannya bisa selamat.",
+   "characters": [
+    "hulk"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "msh1",
+   "issue": 1,
+   "title": "Panggilan Beyonder",
+   "loc": "beyonder-sky",
+   "desc": "Para pahlawan dan penjahat Bumi diculik ke Battleworld dan mendengar janji Beyonder."
+  },
+  {
+   "id": "msh3",
+   "issue": 3,
+   "title": "Titania & Volcana Lahir",
+   "loc": "doom-citadel",
+   "desc": "Doom memberi kekuatan kepada dua warga Denver yang menjadi Titania dan Volcana.",
+   "verify": true
+  },
+  {
+   "id": "msh4",
+   "issue": 4,
+   "title": "Gunung Dijatuhkan",
+   "loc": "hulk-holds",
+   "desc": "Molecule Man menjatuhkan pegunungan ke para pahlawan; Hulk menahannya."
+  },
+  {
+   "id": "msh8",
+   "issue": 8,
+   "title": "Kostum Hitam",
+   "loc": "costume-machine",
+   "desc": "Spider-Man memperoleh kostum hitam dari mesin alien di markas pahlawan."
+  },
+  {
+   "id": "msh9",
+   "issue": 9,
+   "title": "Galactus Lapar",
+   "loc": "galactus-site",
+   "desc": "Galactus mulai bergerak untuk memakan Battleworld.",
+   "verify": true
+  },
+  {
+   "id": "msh10",
+   "issue": 10,
+   "title": "Doom Menjadi Dewa",
+   "loc": "doom-throne",
+   "desc": "Doom merampas kekuatan Beyonder dan menjadi entitas mahakuasa."
+  },
+  {
+   "id": "msh12",
+   "issue": 12,
+   "title": "Pulang ke Bumi",
+   "loc": "heroes-base",
+   "desc": "Kekuatan kembali ke Beyonder; para pahlawan pulang — kecuali The Thing, yang memilih tinggal sejenak di Battleworld."
+  }
+ ],
+ "characters": {
+  "cap": {
+   "name": "Captain America",
+   "real": "Steve Rogers",
+   "desc": "Pemimpin lapangan para pahlawan di Battleworld."
+  },
+  "spider-man": {
+   "name": "Spider-Man",
+   "real": "Peter Parker",
+   "desc": "Mendapat kostum hitam (symbiote) di Battleworld."
+  },
+  "thing": {
+   "name": "The Thing",
+   "real": "Ben Grimm",
+   "desc": "Menemukan bahwa di Battleworld ia bisa berubah kembali menjadi manusia; memilih tinggal di akhir kisah."
+  },
+  "wolverine": {
+   "name": "Wolverine",
+   "real": "Logan",
+   "desc": "Anggota X-Men yang ikut diculik Beyonder."
+  },
+  "she-hulk-84": {
+   "name": "She-Hulk",
+   "real": "Jennifer Walters",
+   "desc": "Menggantikan Thing di Fantastic Four setelah kisah ini."
+  },
+  "hulk": {
+   "name": "Hulk",
+   "real": "Bruce Banner",
+   "desc": "Menahan pegunungan 150 miliar ton."
+  },
+  "captain-marvel-monica": {
+   "name": "Captain Marvel",
+   "real": "Monica Rambeau",
+   "desc": "Anggota Avengers yang ikut bertempur."
+  },
+  "reed": {
+   "name": "Mister Fantastic",
+   "real": "Reed Richards",
+   "desc": "Ilmuwan pihak pahlawan."
+  },
+  "magneto": {
+   "name": "Magneto",
+   "real": "Magneto",
+   "desc": "Ditempatkan Beyonder di pihak pahlawan, memicu ketegangan."
+  },
+  "colossus-84": {
+   "name": "Colossus",
+   "real": "Piotr Rasputin",
+   "desc": "Jatuh cinta pada Zsaji."
+  },
+  "torch": {
+   "name": "Human Torch",
+   "real": "Johnny Storm",
+   "desc": "Anggota Fantastic Four di Battleworld."
+  },
+  "wasp": {
+   "name": "Wasp",
+   "real": "Janet van Dyne",
+   "desc": "Anggota Avengers yang sempat bertarung sendirian di alam liar."
+  },
+  "doom": {
+   "name": "Doctor Doom",
+   "real": "Victor von Doom",
+   "desc": "Menguasai para penjahat dan akhirnya mencuri kekuatan Beyonder."
+  },
+  "ultron": {
+   "name": "Ultron",
+   "real": "Ultron",
+   "desc": "Robot pembunuh di pihak penjahat."
+  },
+  "molecule-man": {
+   "name": "Molecule Man",
+   "real": "Owen Reece",
+   "desc": "Menjatuhkan gunung dan membawa Denver pulang."
+  },
+  "absorbing-man": {
+   "name": "Absorbing Man",
+   "real": "Carl Creel",
+   "desc": "Penjahat yang menyerap sifat materi."
+  },
+  "enchantress": {
+   "name": "Enchantress",
+   "real": "Amora",
+   "desc": "Penyihir Asgard di pihak penjahat."
+  },
+  "doc-ock": {
+   "name": "Doctor Octopus",
+   "real": "Otto Octavius",
+   "desc": "Musuh Spider-Man di pihak penjahat."
+  },
+  "wrecking-crew": {
+   "name": "Wrecking Crew",
+   "real": "Wrecker, Thunderball, Bulldozer, Piledriver",
+   "desc": "Kawanan perusak."
+  },
+  "titania": {
+   "name": "Titania",
+   "real": "Mary MacPherran",
+   "desc": "Warga Denver yang diberi kekuatan super oleh Doom."
+  },
+  "volcana": {
+   "name": "Volcana",
+   "real": "Marsha Rosenberg",
+   "desc": "Warga Denver yang diberi kekuatan; kekasih Molecule Man."
+  },
+  "zsaji": {
+   "name": "Zsaji",
+   "real": "Zsaji",
+   "desc": "Penyembuh dari desa alien; kisah cintanya dengan Colossus berakhir tragis."
+  },
+  "lizard": {
+   "name": "Lizard",
+   "real": "Curt Connors",
+   "desc": "Penjahat reptil yang ikut diculik."
+  },
+  "galactus": {
+   "name": "Galactus",
+   "real": "Galan",
+   "desc": "Pemakan Dunia yang ingin melahap Battleworld."
+  },
+  "kang": {
+   "name": "Kang",
+   "real": "Kang sang Penakluk",
+   "desc": "Penakluk waktu yang dihabisi Doom di awal kisah.",
+   "verify": true
+  },
+  "klaw": {
+   "name": "Klaw",
+   "real": "Ulysses Klaue",
+   "desc": "Penjahat berwujud suara yang menempel pada Doom."
+  },
+  "beyonder": {
+   "name": "Beyonder",
+   "real": "Beyonder",
+   "desc": "Entitas dari luar multiverse yang menciptakan Battleworld."
+  }
+ },
+ "sources": [
+  {
+   "label": "Marvel.com — Marvel Super Heroes Secret Wars: Battleworld (2023–2024)",
+   "url": "https://www.marvel.com/comics/series/36528/marvel_super_heroes_secret_wars_battleworld_2023_2024"
+  },
+  {
+   "label": "Marvel Fandom — Battleworld",
+   "url": "https://marvel.fandom.com/wiki/Battleworld"
+  },
+  {
+   "label": "Marvel Fandom — Battleworld (Latverion)",
+   "url": "https://marvel.fandom.com/wiki/Battleworld_(Latverion)"
+  },
+  {
+   "label": "YouTube — video referensi Battleworld",
+   "url": "https://youtu.be/3FQRDW3IaZ4"
+  }
+ ],
+ "kmPerUnit": 30
 }

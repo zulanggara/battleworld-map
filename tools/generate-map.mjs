@@ -4,8 +4,9 @@
 // Jalankan: npm run build:map   (deterministik: hasil sama setiap kali)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { Delaunay } from 'd3-delaunay';
+import * as L15 from './layout-2015.mjs';
 
-const MAPS = process.argv.slice(2).length ? process.argv.slice(2) : ['bw2015', 'bw1984'];
+const MAPS = process.argv.slice(2).length ? process.argv.slice(2) : ['bw2015', 'bw1984', 'bwmcu'];
 const SIZE = 1000, PAD = 120;
 
 function mulberry32(a) {
@@ -26,6 +27,7 @@ const r1 = v => Math.round(v * 10) / 10;
 
 function generate(mapId) {
   const data = JSON.parse(readFileSync(`public/data/${mapId}.json`, 'utf8'));
+  if (data.generator.layout) return generateLayout(mapId, data);
   const G = data.generator, rnd = mulberry32(G.seed), noise = makeNoise(G.seed);
   const doms = data.domains.filter(d => d.seed);
   const shieldDom = data.domains.find(d => d.zone === 'shield');
@@ -86,6 +88,12 @@ function generate(mapId) {
     for (let i = 0; i < N; i++) owner[i] = next[i];
   }
 
+  build({ mapId, data, pts, vor, owner, nb, doms, shieldDom });
+}
+
+// Merakit poligon, label, tempat, dan ketetanggaan dari penugasan sel. period = dunia menyambung (3 salinan sel).
+function build({ mapId, data, pts, vor, owner, nb, doms, shieldDom, period, places = {}, landmarks = {} }) {
+  const N = pts.length, inMid = c => !period || (c >= 0 && c < period);
   // 4) kumpulkan tepi batas (tepi Voronoi antara dua pemilik berbeda)
   const key = p => `${p[0].toFixed(3)},${p[1].toFixed(3)}`;
   const vtx = new Map(); // key -> [x,y]
@@ -136,11 +144,11 @@ function generate(mapId) {
     }
     return p;
   };
-  for (const c of chains) c.sm = chaikin(c.pts, c.closed);
+  for (const c of chains) c.sm = chaikin(c.pts, c.closed, period ? 2 : 3);
 
   // 7) rakit cincin poligon per domain
   const ids = [...doms.map(d => d.id), ...(shieldDom ? [shieldDom.id] : [])];
-  const geo = { id: mapId, size: SIZE, domains: {}, adjacency: [], coast: [] };
+  const geo = { id: mapId, size: SIZE, ...(period ? { period } : {}), domains: {}, adjacency: [], places: [], landmarks: { ...landmarks } };
   const ringArea = r => { let a = 0; for (let i = 0; i < r.length - 1; i++) a += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return a / 2; };
   for (const id of ids) {
     const mine = chains.filter(c => c.pair.includes(id));
@@ -154,27 +162,97 @@ function generate(mapId) {
         if (!nx) break; done.add(nx);
         if (nx.s === end) { ring.push(...nx.sm.slice(1)); end = nx.e; } else { ring.push(...nx.sm.slice().reverse().slice(1)); end = nx.s; }
       }
+      if (period && end !== c.s) continue; // cincin terpotong di tepi salinan terluar
       rings.push(ring);
     }
-    const kept = rings.filter(r => Math.abs(ringArea(r)) > 120).map(r => r.map(p => [r1(p[0]), r1(p[1])]));
+    const midX = r => r.reduce((t, p) => t + p[0], 0) / r.length;
+    const kept = rings.filter(r => Math.abs(ringArea(r)) > (period ? 60 : 120) && inMid(midX(r))).map(r => r.map(p => [r1(p[0]), r1(p[1])]));
     // titik label: sel milik domain yang paling jauh dari batas, condong ke pusat
-    const cells = []; for (let i = 0; i < N; i++) if (owner[i] === id) cells.push(i);
+    const inR = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > p[1]) !== (yj > p[1]) && p[0] < (xj - xi) * (p[1] - yi) / (yj - yi) + xi) c = !c; } return c; };
+    const cells = []; for (let i = 0; i < N; i++) if (owner[i] === id && (!period || kept.some(r => inR(pts[i], r)))) cells.push(i);
     const depth = new Map(); let frontier = cells.filter(i => nb(i).some(j => owner[j] !== id));
     frontier.forEach(i => depth.set(i, 0));
     while (frontier.length) { const nf = []; for (const i of frontier) for (const j of nb(i)) if (owner[j] === id && !depth.has(j)) { depth.set(j, depth.get(i) + 1); nf.push(j); } frontier = nf; }
     const dom = data.domains.find(d => d.id === id);
     let best = cells[0], bs = -Infinity;
-    for (const i of cells) { const d0 = depth.get(i) ?? 0; const pen = dom.seed ? Math.hypot(pts[i][0] - dom.seed[0], pts[i][1] - dom.seed[1]) / 60 : 0; const s = Math.min(d0, 6) - pen * 0.5; if (s > bs) { bs = s; best = i; } }
+    for (const i of cells) { const d0 = depth.get(i) ?? 0; const pen = dom.seed ? Math.hypot(pts[i][0] - dom.seed[0], pts[i][1] - dom.seed[1]) / 60 : 0; const s = Math.min(d0, period ? 99 : 6) - pen * 0.5; if (s > bs) { bs = s; best = i; } }
     let area = 0; for (const r of kept) area += Math.abs(ringArea(r));
-    geo.domains[id] = { rings: kept, label: best != null ? [r1(pts[best][0]), r1(pts[best][1])] : dom.seed, area: Math.round(area), cells: cells.length };
+    if (!cells.length) { const n = owner.filter(o => o === id).length; console.error(`  !! ${id}: kosong (sel mentah ${n}, cincin ${rings.length})`); continue; }
+    const at = pts[best], ax = labelAxis(at, kept, dom, inR);
+    geo.domains[id] = { rings: kept, label: [r1(ax.x), r1(ax.y)], rot: ax.rot, len: Math.round(ax.len), hgt: Math.round(ax.hgt), area: Math.round(area), cells: cells.length };
+    // tempat & landmark: titik saling berjauhan, tidak menimpa nama domain
+    const names = [...(data.landmarks || []).filter(l => l.domain === id && !l.at).map(l => ({ lm: l.id })), ...(places[id] || []).map((n, i) => ({ n, t: i ? 2 : 1 }))];
+    if (names.length) {
+      const taken = []; for (let k = -2; k <= 2; k++) taken.push([ax.x + Math.cos(ax.rot * Math.PI / 180) * ax.len * k / 5.5, ax.y + Math.sin(ax.rot * Math.PI / 180) * ax.len * k / 5.5]);
+      let cand = cells.filter(i => (depth.get(i) ?? 0) >= 1); if (cand.length < names.length) cand = cells;
+      for (const nm of names) { let bi = cand[0], bd = -1;
+        for (const i of cand) { let m = 1e9; for (const t of taken) m = Math.min(m, Math.hypot((t[0] - pts[i][0]) * 0.75, t[1] - pts[i][1])); m = Math.min(m, 26 + ((i * 7919) % 97) / 40); if (m > bd) { bd = m; bi = i; } }
+        const p = [r1(pts[bi][0]), r1(pts[bi][1])]; taken.push(p);
+        if (nm.lm) geo.landmarks[nm.lm] = p; else geo.places.push([id, nm.n, p[0], p[1], nm.t]); }
+    }
     if (!kept.length) console.warn(`  ! domain ${id} tidak punya wilayah`);
   }
   // 8) ketetanggaan antar domain (untuk fitur rute)
   const adjCount = {};
-  for (const e of bEdges) { if (e.pair.includes('ocean')) continue; const k = e.pair.join('|'); adjCount[k] = (adjCount[k] || 0) + 1; }
+  for (const e of bEdges) { if (e.pair.includes('ocean') || !inMid(vtx.get(e.a)[0])) continue; const k = e.pair.join('|'); adjCount[k] = (adjCount[k] || 0) + 1; }
   geo.adjacency = Object.entries(adjCount).filter(([, n]) => n >= 2).map(([k, n]) => [...k.split('|'), n]);
   writeFileSync(`public/data/${mapId}.geo.json`, JSON.stringify(geo));
   console.log(`${mapId}: ${Object.keys(geo.domains).length} domain, ${geo.adjacency.length} perbatasan, ${chains.length} rantai`);
   for (const [id, d] of Object.entries(geo.domains)) console.log(`  ${id.padEnd(16)} sel=${String(d.cells).padStart(4)} cincin=${d.rings.length}`);
+}
+
+// Sumbu label ala peta Azgaar: arah terpanjang yang masih muat di dalam wilayah, dibatasi ±25°.
+function labelAxis(at, rings, dom, inR) {
+  const inside = p => rings.some(r => inR(p, r)); let best = { score: -1 };
+  const run = (p, dx, dy) => { let d = 0; while (d < 400 && inside([p[0] + dx * d, p[1] + dy * d])) d += 2; return d; };
+  const cands = []; for (let i = -4; i <= 4; i++) for (let j = -4; j <= 4; j++) { const p = [at[0] + i * 7, at[1] + j * 7]; if (inside(p)) cands.push(p); }
+  if (!cands.length) cands.push(at);
+  for (const p of cands) for (let a = -25; a <= 25; a += 5) {
+    const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), f = run(p, c, s), b = run(p, -c, -s), u = run(p, -s, c), d = run(p, s, -c);
+    const len = 2 * Math.min(f, b) + Math.abs(f - b) * 0.3, hgt = 2 * Math.min(u, d), score = Math.min(len, hgt * 3.4) + len * 0.12 - Math.abs(a) * 0.7;
+    if (score > best.score) best = { score, x: p[0], y: p[1], rot: a, len: 2 * Math.min(f, b), hgt };
+  }
+  return best;
+}
+
+// Peta 2015: penugasan sel dari tata letak resmi, di dunia silinder (tepi kiri menyambung ke kanan).
+function generateLayout(mapId, data) {
+  const G = data.generator, P = L15.PERIOD, n = G.points, rnd = mulberry32(G.seed), raw = makeNoise(G.seed);
+  const noise = (x, y) => { x = ((x % P) + P) % P; const t = x < P - 160 ? 0 : (x - P + 160) / 160, k = t * t * (3 - 2 * t); return k ? raw(x, y) * (1 - k) + raw(x - P, y) * k : raw(x, y); };
+  let base = Array.from({ length: n }, () => [rnd() * P, rnd() * SIZE]);
+  const tile = b => [-P, 0, P].flatMap(dx => b.map(p => [p[0] + dx, p[1]])), box = [-P, 0, 2 * P, SIZE];
+  for (let k = 0; k < 2; k++) { const v = Delaunay.from(tile(base)).voronoi(box);
+    base = base.map((p, i) => { const c = v.cellPolygon(n + i); let x = 0, y = 0; for (let j = 0; j < c.length - 1; j++) { x += c[j][0]; y += c[j][1]; } return [((x / (c.length - 1)) % P + P) % P, y / (c.length - 1)]; }); }
+  const pts = tile(base), delaunay = Delaunay.from(pts), vor = delaunay.voronoi(box), nbs = pts.map((_, i) => [...delaunay.neighbors(i)]), nb = i => nbs[i];
+  const doms = data.domains.filter(d => L15.LAYOUT[d.id]), shieldDom = data.domains.find(d => d.zone === 'shield');
+  const shieldY = x => L15.SHIELD.y + L15.SHIELD.amp * Math.cos((x - 500) / P * 2 * Math.PI);
+  const score = (x, y, zone) => { let id = null, s = Infinity, isl = Infinity;
+    const wx = x + noise(x + 300, y + 90) * 16, wy = y + noise(x + 70, y + 400) * 16;
+    for (const d of doms) { if (zone && d.zone !== zone) continue; let m = Infinity;
+      for (const b of L15.LAYOUT[d.id]) { let dx = Math.abs(wx - b.x); if (dx > P / 2) dx = P - dx; m = Math.min(m, Math.hypot(dx * Math.max(b.sx, .6), wy - b.y) - b.r); }
+      if (m < s) { s = m; id = d.id; } if (L15.ISLANDS.includes(d.id)) isl = Math.min(isl, m); }
+    return { id, s, isl }; };
+  const mid = base.map(([x, y]) => {
+    if (y < 150 || y > 850) return 'ocean';
+    const dy = y - shieldY(x);
+    if (Math.abs(dy) < L15.SHIELD.half) { const q = score(x, y); return q.s < 9 ? shieldDom.id : 'ocean'; }
+    const q = score(x, y, dy < 0 ? 'south' : 'north'), coast = 6 + noise(x * 2.2, y * 2.2) * 9;
+    if (q.s > coast) return 'ocean';
+    if (!L15.ISLANDS.includes(q.id) && q.isl < 11) return 'ocean';
+    return q.id; });
+  let owner = pts.map((_, i) => mid[i % n]);
+  const sync = o => { for (let i = 0; i < n; i++) o[i] = o[2 * n + i] = o[n + i]; return o; };
+  for (let pass = 0; pass < 3; pass++) { const next = owner.slice();
+    for (let i = n; i < 2 * n; i++) { if (owner[i] === shieldDom.id) continue; const cnt = {}; let same = 0;
+      for (const j of nb(i)) { cnt[owner[j]] = (cnt[owner[j]] || 0) + 1; if (owner[j] === owner[i]) same++; }
+      if (same <= 1) { const m = Object.entries(cnt).filter(([k]) => k !== shieldDom.id).sort((a, b) => b[1] - a[1])[0]; if (m) next[i] = m[0]; } }
+    owner = sync(next); }
+  // gumpalan kecil (danau liar / eksklave) dilebur ke tetangga terbanyak
+  const seen = new Set();
+  for (let i = n; i < 2 * n; i++) { if (seen.has(i % n)) continue; const comp = [i], id = owner[i], border = {}; seen.add(i % n);
+    for (let q = 0; q < comp.length; q++) for (const j of nb(n + comp[q] % n)) { if (owner[j] === id) { if (!seen.has(j % n)) { seen.add(j % n); comp.push(j); } } else border[owner[j]] = (border[owner[j]] || 0) + 1; }
+    if (comp.length < (id === 'ocean' ? 40 : 9) && id !== shieldDom.id) { const m = Object.entries(border).filter(([k]) => k !== shieldDom.id).sort((a, b) => b[1] - a[1])[0]; if (m) comp.forEach(c => { owner[n + c % n] = m[0]; }); } }
+  sync(owner);
+  build({ mapId, data, pts, vor, owner, nb, doms, shieldDom, period: P, places: L15.PLACES, landmarks: L15.LANDMARKS });
 }
 for (const m of MAPS) generate(m);
